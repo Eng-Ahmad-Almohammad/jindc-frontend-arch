@@ -13,7 +13,8 @@
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "next": "15.5.3",
-    "@jindc/ui": "workspace:*"
+    "@jindc/ui": "workspace:*",
+    "@radix-ui/react-slot": "^1.2.3"
   },
   "devDependencies": {
     "@jindc/tailwind-config": "workspace:*",

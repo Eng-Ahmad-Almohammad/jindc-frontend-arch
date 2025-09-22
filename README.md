@@ -1,135 +1,307 @@
-# Turborepo starter
+# JINDC Frontend Monorepo
 
-This Turborepo starter is maintained by the Turborepo core team.
+A modern monorepo setup with Next.js applications and shared packages, featuring Tailwind CSS v4, shadcn/ui components, and TypeScript.
 
-## Using this example
-
-Run the following command:
-
-```sh
-npx create-turbo@latest
-```
-
-## What's inside?
-
-This Turborepo includes the following packages/apps:
-
-### Apps and Packages
-
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
-
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
+## 📁 Project Structure
 
 ```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build
-yarn dlx turbo build
-pnpm exec turbo build
+jindc-frontend/
+├── apps/
+│   ├── public/          # Public-facing Next.js app
+│   └── admins/          # Admin dashboard Next.js app
+├── packages/
+│   ├── ui/              # Shared UI components (shadcn/ui)
+│   ├── tailwind-config/ # Shared Tailwind CSS configuration
+│   ├── typescript-config/ # Shared TypeScript configurations
+│   └── eslint-config/   # Shared ESLint configurations
+└── package.json         # Root workspace configuration
 ```
 
-You can build a specific package by using a [filter](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters):
+## 🚀 Getting Started
 
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build --filter=docs
+### Prerequisites
 
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build --filter=docs
-yarn exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-```
+- **Node.js** 18+
+- **pnpm** 9.0+ (preferred package manager)
 
-### Develop
+### Installation
 
-To develop all apps and packages, run the following command:
+```bash
+# Clone the repository
+git clone <your-repo-url>
+cd jindc-frontend
 
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev
-yarn exec turbo dev
-pnpm exec turbo dev
+# Install dependencies for all packages
+pnpm install
 ```
 
-You can develop a specific package by using a [filter](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters):
+### Running the Applications
 
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev --filter=web
+#### Development Mode
 
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev --filter=web
-yarn exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-```
+```bash
+# Run all apps in development mode
+pnpm run dev
 
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo login
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo login
-yarn exec turbo login
-pnpm exec turbo login
+# Run specific app
+cd apps/public && pnpm run dev    # Public app on http://localhost:3001
+cd apps/admins && pnpm run dev    # Admin app on http://localhost:3000
 ```
 
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
+#### Production Build
 
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
+```bash
+# Build all apps
+pnpm run build
+
+# Build specific app
+cd apps/public && pnpm run build
+cd apps/admins && pnpm run build
+
+# Start production server
+cd apps/public && pnpm run start
+```
+
+#### Other Commands
+
+```bash
+# Lint all packages
+pnpm run lint
+
+# Type checking
+pnpm run check-types
+
+# Format code
+pnpm run format
+```
+
+## 🎨 Styling & Design System
+
+### Tailwind CSS v4 Configuration
+
+The project uses **Tailwind CSS v4** with centralized configuration in `packages/tailwind-config/base.css`.
+
+#### Brand Colors Available
+
+```css
+/* Use these classes in your components */
+bg-brand-50   /* Lightest blue */
+bg-brand-100
+bg-brand-200
+bg-brand-300
+bg-brand-400
+bg-brand-500  /* Primary brand blue */
+bg-brand-600
+bg-brand-700
+bg-brand-800
+bg-brand-900  /* Darkest blue */
+```
+
+#### shadcn/ui Colors
+
+```css
+bg-primary      /* Primary button color */
+bg-secondary    /* Secondary button color */
+bg-destructive  /* Red destructive actions */
+bg-muted        /* Muted backgrounds */
+bg-accent       /* Accent color */
+```
+
+### Adding Custom Colors
+
+Edit `packages/tailwind-config/base.css`:
+
+```css
+@theme inline {
+  /* Add your custom colors */
+  --color-custom-50: #f0f9ff;
+  --color-custom-500: #3b82f6;
+  --color-custom-900: #1e3a8a;
+}
+```
+
+## 🧩 UI Components (shadcn/ui)
+
+### Adding New Components
+
+From any app directory:
+
+```bash
+cd apps/public  # or apps/admins
+pnpm dlx shadcn@canary add button
+pnpm dlx shadcn@canary add card
+pnpm dlx shadcn@canary add input
+```
+
+Components are installed to `packages/ui/src/components/` and shared across all apps.
+
+### Using Components
+
+```tsx
+import { Button } from '@jindc/ui/components/button';
+
+export default function MyPage() {
+  return (
+    <div>
+      <Button variant="destructive">Delete</Button>
+      <Button variant="default">Save</Button>
+    </div>
+  );
+}
+```
+
+## ⚙️ App-Specific Customization
+
+### Adding App-Specific Styles
+
+Each app can have its own CSS customizations:
+
+**`apps/public/src/app/globals.css`:**
+
+```css
+@import 'tailwindcss';
+@import '@jindc/tailwind-config/base.css';
+
+/* Public app specific styles */
+.public-header {
+  background: linear-gradient(to right, #3b82f6, #1d4ed8);
+}
+```
+
+**`apps/admins/src/app/globals.css`:**
+
+```css
+@import 'tailwindcss';
+@import '@jindc/tailwind-config/base.css';
+
+/* Admin app specific styles */
+.admin-sidebar {
+  background: var(--color-muted);
+}
+```
+
+### App-Specific Components
+
+Create app-specific components in each app's `src/components/` directory:
 
 ```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo link
+apps/public/src/components/
+├── Header.tsx          # Public app header
+├── Footer.tsx          # Public app footer
+└── ProductCard.tsx     # Public-specific component
 
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo link
-yarn exec turbo link
-pnpm exec turbo link
+apps/admins/src/components/
+├── AdminSidebar.tsx    # Admin sidebar
+├── UserTable.tsx       # Admin-specific table
+└── Dashboard.tsx       # Admin dashboard
 ```
 
-## Useful Links
+### Environment Variables
 
-Learn more about the power of Turborepo:
+Create `.env.local` files in each app:
 
-- [Tasks](https://turborepo.com/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.com/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.com/docs/reference/configuration)
-- [CLI Usage](https://turborepo.com/docs/reference/command-line-reference)
+**`apps/public/.env.local`:**
+
+```env
+NEXT_PUBLIC_API_URL=https://api.example.com
+NEXT_PUBLIC_APP_NAME="Public App"
+```
+
+**`apps/admins/.env.local`:**
+
+```env
+NEXT_PUBLIC_API_URL=https://admin-api.example.com
+NEXT_PUBLIC_APP_NAME="Admin Dashboard"
+```
+
+### Configuration Files
+
+Each app can customize its configuration:
+
+**TypeScript (`apps/public/tsconfig.json`):**
+
+```json
+{
+  "extends": "../../packages/typescript-config/nextjs.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@ui/*": ["../../packages/ui/src/*"]
+    }
+  }
+}
+```
+
+**ESLint (`apps/public/eslint.config.mjs`):**
+
+```javascript
+import { nextjsConfig } from '../../packages/eslint-config/next.js';
+
+export default [
+  ...nextjsConfig,
+  {
+    // App-specific ESLint rules
+    rules: {
+      'no-console': 'warn', // Allow console in public app
+    },
+  },
+];
+```
+
+**Next.js (`apps/public/next.config.ts`):**
+
+```typescript
+import type { NextConfig } from 'next';
+
+const nextConfig: NextConfig = {
+  // Public app specific configuration
+  images: {
+    domains: ['public-images.example.com'],
+  },
+  experimental: {
+    turbopack: true,
+  },
+};
+
+export default nextConfig;
+```
+
+## 🔧 Development Tools
+
+### Available Scripts
+
+| Command                | Description                        |
+| ---------------------- | ---------------------------------- |
+| `pnpm run dev`         | Start all apps in development mode |
+| `pnpm run build`       | Build all apps for production      |
+| `pnpm run lint`        | Run ESLint on all packages         |
+| `pnpm run format`      | Format code with Prettier          |
+| `pnpm run check-types` | Run TypeScript type checking       |
+
+### Adding Dependencies
+
+```bash
+# Add to specific app
+cd apps/public
+pnpm add lodash
+pnpm add -D @types/lodash
+
+# Add to shared UI package
+cd packages/ui
+pnpm add lucide-react
+
+# Add to workspace root (affects all packages)
+pnpm add -w typescript
+```
+
+## 📖 Additional Resources
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Tailwind CSS v4 Documentation](https://tailwindcss.com/docs)
+- [shadcn/ui Documentation](https://ui.shadcn.com)
+- [Turborepo Documentation](https://turbo.build/repo/docs)
+
+---
+
+**Happy coding! 🚀**

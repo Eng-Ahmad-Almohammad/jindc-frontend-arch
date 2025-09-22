@@ -1,5 +1,5 @@
 import Image from 'next/image';
-
+import { Button } from '@jindc/ui/components/button';
 export default function Home(): React.ReactElement {
   return (
     <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
@@ -49,6 +49,7 @@ export default function Home(): React.ReactElement {
           >
             Read our docs
           </a>
+          <Button variant="default">Click me</Button>
         </div>
       </main>
       <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">

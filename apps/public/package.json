@@ -5,19 +5,20 @@
   "scripts": {
     "dev": "next dev --turbopack -p 3001",
     "build": "next build --turbopack",
-    "start": "next start",
+    "start": "next start -p 3001",
     "lint": "eslint --max-warnings 0",
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
-    "react": "19.1.0",
-    "react-dom": "19.1.0",
+    "@jindc/ui": "workspace:*",
+    "@radix-ui/react-slot": "^1.2.3",
     "next": "15.5.3",
-    "@jindc/ui": "workspace:*"
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
   },
   "devDependencies": {
+    "@jindc/eslint-config": "workspace:*",
     "@jindc/tailwind-config": "workspace:*",
-    "@jindc/typescript-config": "workspace:*",
-    "@jindc/eslint-config": "workspace:*"
+    "@jindc/typescript-config": "workspace:*"
   }
 }
