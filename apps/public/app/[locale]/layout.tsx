@@ -1,0 +1,55 @@
+import type { Metadata } from 'next';
+import { Geist, Geist_Mono } from 'next/font/google';
+import './globals.css';
+import { dir } from 'i18next';
+import i18nConfig from '@/i18nConfig';
+import initTranslations from '@/app/i18n';
+import TranslationsProvider from '@/components/TranslationsProvider';
+
+const geistSans = Geist({
+  variable: '--font-geist-sans',
+  subsets: ['latin'],
+});
+
+const geistMono = Geist_Mono({
+  variable: '--font-geist-mono',
+  subsets: ['latin'],
+});
+
+export const metadata: Metadata = {
+  title: 'JINDC Public',
+  description: 'JINDC Public App with internationalization',
+};
+
+export function generateStaticParams() {
+  return i18nConfig.locales.map((locale) => ({ locale }));
+}
+
+const i18nNamespaces = ['common'];
+
+export default async function RootLayout({
+  children,
+  params,
+}: Readonly<{
+  params: Promise<{ locale: string }>;
+  children: React.ReactNode;
+}>): Promise<React.ReactElement> {
+  const { locale } = await params;
+  const { resources } = await initTranslations(locale, i18nNamespaces);
+
+  return (
+    <html lang={locale} dir={dir(locale)}>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
+        <TranslationsProvider
+          namespaces={i18nNamespaces}
+          locale={locale}
+          resources={resources}
+        >
+          {children}
+        </TranslationsProvider>
+      </body>
+    </html>
+  );
+}

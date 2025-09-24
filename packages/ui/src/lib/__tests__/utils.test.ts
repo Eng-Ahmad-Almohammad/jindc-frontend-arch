@@ -7,7 +7,13 @@ describe('cn utility function', () => {
   });
 
   it('handles conditional classes', () => {
-    const result = cn('flex', true && 'items-center', false && 'hidden');
+    const shouldShow = true;
+    const shouldHide = false;
+    const result = cn(
+      'flex',
+      shouldShow && 'items-center',
+      shouldHide && 'hidden'
+    );
     expect(result).toBe('flex items-center');
   });
 
