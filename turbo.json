@@ -13,6 +13,38 @@
     "check-types": {
       "dependsOn": ["^check-types"]
     },
+    "test": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "src/**/*.{ts,tsx}",
+        "**/*.test.{ts,tsx}",
+        "**/*.spec.{ts,tsx}",
+        "jest.config.js",
+        "jest.setup.js"
+      ]
+    },
+    "test:watch": {
+      "cache": false,
+      "persistent": true
+    },
+    "test:coverage": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "src/**/*.{ts,tsx}",
+        "**/*.test.{ts,tsx}",
+        "**/*.spec.{ts,tsx}",
+        "jest.config.js",
+        "jest.setup.js"
+      ],
+      "outputs": ["coverage/**"]
+    },
+    "coverage:check": {
+      "dependsOn": ["test:coverage"],
+      "inputs": ["coverage/**", "scripts/check-coverage.js"]
+    },
+    "test:ci": {
+      "dependsOn": ["test:coverage", "coverage:check"]
+    },
     "dev": {
       "cache": false,
       "persistent": true

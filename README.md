@@ -267,17 +267,192 @@ const nextConfig: NextConfig = {
 export default nextConfig;
 ```
 
+## 🧪 Testing & Coverage
+
+### Testing Framework
+
+This project uses **Jest** with **Testing Library** for comprehensive testing across the monorepo.
+
+#### Test Structure
+
+```
+apps/admins/src/app/__tests__/     # Admin app tests
+apps/public/src/app/__tests__/     # Public app tests
+packages/ui/src/components/__tests__/ # UI component tests
+packages/ui/src/lib/__tests__/     # Utility function tests
+```
+
+#### Running Tests
+
+```bash
+# Run all tests once
+pnpm test
+
+# Run tests in watch mode (development)
+pnpm test:watch
+
+# Run tests with coverage reports
+pnpm test:coverage
+
+# CI/CD command (tests + coverage validation)
+pnpm test:ci
+```
+
+#### Individual Workspace Testing
+
+```bash
+# Test specific workspace
+cd apps/admins && pnpm test
+cd packages/ui && pnpm test:watch
+```
+
+### Coverage Requirements
+
+**🎯 All code must maintain ≥90% coverage across:**
+
+- **Lines**: 90%
+- **Functions**: 90%
+- **Branches**: 90%
+- **Statements**: 90%
+
+#### Coverage Validation
+
+The build will **automatically fail** if any workspace drops below 90% coverage:
+
+```bash
+# This command will exit with code 1 if coverage < 90%
+pnpm test:ci
+
+# Check exit code
+echo $?  # 0 = success, 1 = failed coverage
+```
+
+#### Coverage Reports
+
+Generated in each workspace:
+
+```
+packages/ui/coverage/
+├── index.html              # Visual coverage report
+├── lcov.info              # For CI tools (Codecov, etc.)
+└── coverage-summary.json  # Machine-readable summary
+
+apps/admins/coverage/       # Same structure
+apps/public/coverage/       # Same structure
+```
+
+#### Coverage Exclusions
+
+The following files are automatically excluded from coverage requirements:
+
+- `*.d.ts` - TypeScript definition files
+- `*.stories.{ts,tsx}` - Storybook stories
+- `layout.tsx` - Next.js layout files
+- `globals.css` - CSS files
+
+### Writing Tests
+
+#### Component Testing Example
+
+```tsx
+// packages/ui/src/components/__tests__/Button.test.tsx
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { Button } from '../Button';
+
+describe('Button', () => {
+  it('calls onClick when clicked', async () => {
+    const handleClick = jest.fn();
+    const user = userEvent.setup();
+
+    render(<Button onClick={handleClick}>Click me</Button>);
+
+    await user.click(screen.getByRole('button'));
+    expect(handleClick).toHaveBeenCalled();
+  });
+});
+```
+
+#### Page Testing Example
+
+```tsx
+// apps/public/src/app/__tests__/page.test.tsx
+import { render, screen } from '@testing-library/react';
+import Home from '../page';
+
+// Mock Next.js Image component
+jest.mock('next/image', () => ({
+  __esModule: true,
+  default: ({ src, alt, priority, ...props }: any) => (
+    <img src={src} alt={alt} {...props} />
+  ),
+}));
+
+describe('Home Page', () => {
+  it('renders main content', () => {
+    render(<Home />);
+    expect(screen.getByAltText('Next.js logo')).toBeInTheDocument();
+  });
+});
+```
+
+### CI/CD Integration
+
+#### GitHub Actions Example
+
+```yaml
+name: CI/CD
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'pnpm'
+      - run: pnpm install
+      - run: pnpm test:ci # Fails if coverage < 90%
+```
+
+#### Exit Codes for CI/CD
+
+- `pnpm test:ci` returns:
+  - **Exit 0**: All tests pass ✅ AND coverage ≥ 90% ✅
+  - **Exit 1**: Tests fail ❌ OR coverage < 90% ❌
+
+#### Coverage Enforcement
+
+```bash
+# Example CI script
+pnpm test:ci
+if [ $? -eq 0 ]; then
+  echo "✅ Tests and coverage passed!"
+  pnpm build
+else
+  echo "❌ Tests failed or coverage too low!"
+  exit 1
+fi
+```
+
 ## 🔧 Development Tools
 
 ### Available Scripts
 
-| Command                | Description                        |
-| ---------------------- | ---------------------------------- |
-| `pnpm run dev`         | Start all apps in development mode |
-| `pnpm run build`       | Build all apps for production      |
-| `pnpm run lint`        | Run ESLint on all packages         |
-| `pnpm run format`      | Format code with Prettier          |
-| `pnpm run check-types` | Run TypeScript type checking       |
+| Command                   | Description                                    |
+| ------------------------- | ---------------------------------------------- |
+| `pnpm run dev`            | Start all apps in development mode             |
+| `pnpm run build`          | Build all apps for production                  |
+| `pnpm run lint`           | Run ESLint on all packages                     |
+| `pnpm run format`         | Format code with Prettier                      |
+| `pnpm run check-types`    | Run TypeScript type checking                   |
+| `pnpm run test`           | Run all tests across workspaces                |
+| `pnpm run test:watch`     | Run tests in watch mode                        |
+| `pnpm run test:coverage`  | Run tests with coverage reports                |
+| `pnpm run coverage:check` | Validate coverage against thresholds           |
+| `pnpm run test:ci`        | **CI/CD command: Tests + Coverage validation** |
 
 ### Adding Dependencies
 
