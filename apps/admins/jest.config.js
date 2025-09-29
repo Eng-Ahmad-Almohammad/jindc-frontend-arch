@@ -14,11 +14,14 @@ module.exports = {
   ],
   collectCoverageFrom: [
     'app/**/*.{ts,tsx}',
+    'components/**/*.{ts,tsx}',
     '!app/**/*.d.ts',
     '!app/**/*.stories.{ts,tsx}',
     '!app/**/layout.tsx',
     '!app/globals.css',
     '!app/i18n.ts',
+    '!app/**/__tests__/**',
+    '!components/**/__tests__/**',
   ],
   coverageThreshold: {
     global: {

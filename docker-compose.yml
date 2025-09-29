@@ -1,0 +1,22 @@
+services:
+  admins:
+    build:
+      context: .
+      target: admins_runner
+    ports:
+      - '3000:3000'
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    restart: unless-stopped
+
+  public:
+    build:
+      context: .
+      target: public_runner
+    ports:
+      - '3001:3001'
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+    restart: unless-stopped

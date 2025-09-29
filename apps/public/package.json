@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack -p 3001",
-    "build": "next build --turbopack",
+    "build": "next build",
     "start": "next start -p 3001",
     "lint": "eslint --max-warnings 0",
     "check-types": "tsc --noEmit",
@@ -13,11 +13,7 @@
     "test:coverage": "jest --coverage"
   },
   "dependencies": {
-    "@jindc/ui": "workspace:*",
-    "@radix-ui/react-slot": "^1.2.3",
-    "next": "15.5.3",
-    "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "@jindc/ui": "workspace:*"
   },
   "devDependencies": {
     "@jindc/eslint-config": "workspace:*",
