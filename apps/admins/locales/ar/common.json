@@ -1,5 +1,5 @@
 {
-  "welcome": "مرحباً بك في لوحة التحكم",
+  "Dashboards": "لوحات التحكم",
   "greeting": "أتمنى لك يوماً رائعاً في إدارة تطبيقك!",
   "getStarted": "ابدأ بتحرير",
   "saveChanges": "احفظ وشاهد تغييراتك فوراً.",
@@ -8,5 +8,13 @@
   "clickMe": "اضغط هنا",
   "learn": "تعلم",
   "examples": "أمثلة",
-  "goToNextjs": "اذهب إلى nextjs.org ←"
+  "goToNextjs": "اذهب إلى nextjs.org ←",
+  "Name": "الاسم",
+  "Link": "الرابط",
+  "Description": "الوصف",
+  "Status": "الحالة",
+  "Add Dashboard": "إضافة لوحة تحكم",
+  "Edit": "تعديل",
+  "Submit": "إرسال",
+  "Close": "إغلاق"
 }

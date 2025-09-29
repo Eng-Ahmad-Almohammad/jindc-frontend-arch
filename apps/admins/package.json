@@ -16,8 +16,8 @@
     "@jindc/ui": "workspace:*"
   },
   "devDependencies": {
+    "@jindc/eslint-config": "workspace:*",
     "@jindc/tailwind-config": "workspace:*",
-    "@jindc/typescript-config": "workspace:*",
-    "@jindc/eslint-config": "workspace:*"
+    "@jindc/typescript-config": "workspace:*"
   }
 }
