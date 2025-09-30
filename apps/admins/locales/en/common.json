@@ -1,5 +1,5 @@
 {
-  "welcome": "Welcome to Admin Dashboard",
+  "Dashboards": "Dashboards",
   "greeting": "Have a great day managing your app!",
   "getStarted": "Get started by editing",
   "saveChanges": "Save and see your changes instantly.",
@@ -8,5 +8,13 @@
   "clickMe": "Click me",
   "learn": "Learn",
   "examples": "Examples",
-  "goToNextjs": "Go to nextjs.org →"
+  "goToNextjs": "Go to nextjs.org →",
+  "Name": "Name",
+  "Link": "Link",
+  "Description": "Description",
+  "Status": "Status",
+  "Add Dashboard": "Add Dashboard",
+  "Edit": "Edit",
+    "Submit": "Submit",
+  "Close": "Close"
 }

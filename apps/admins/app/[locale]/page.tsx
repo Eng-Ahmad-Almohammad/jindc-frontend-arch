@@ -1,123 +1,188 @@
-import Image from 'next/image';
+'use client';
+import * as React from 'react';
+
+import { DataTable } from '@/components/DataTable';
+import { CellContext, ColumnDef } from '@tanstack/react-table';
+import { PlusIcon, SearchIcon } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@jindc/ui/components/dialog';
 import { Button } from '@jindc/ui/components/button';
-import initTranslations from '@/app/i18n';
-import LanguageChanger from '@/components/LanguageChanger';
-import ExampleClientComponent from '@/components/ExampleClientComponent';
+import { Input } from '@jindc/ui/components/input';
+import { AddDashboardModal } from '@/components/AddDashboardModal';
+export type DataItem = {
+  id: string;
+  name: string;
+  link: string;
+  description: string;
+  active: boolean;
+};
 
-const i18nNamespaces = ['common'];
+// Sample data
+const sampleData: DataItem[] = [
+  {
+    id: '1',
+    name: 'Unicode Test',
+    link: 'https://example.com/unicode-test',
+    description: 'Testing Unicode characters and symbols',
+    active: true,
+  },
+  {
+    id: '2',
+    name: 'Featured Charts',
+    link: 'https://example.com/featured-charts',
+    description: 'Collection of featured data visualizations',
+    active: true,
+  },
+  {
+    id: '3',
+    name: 'Video Game Sales',
+    link: 'https://example.com/video-game-sales',
+    description: 'Analysis of video game sales data',
+    active: false,
+  },
+  {
+    id: '4',
+    name: 'Sales Dashboard',
+    link: 'https://example.com/sales-dashboard',
+    description: 'Comprehensive sales performance metrics',
+    active: true,
+  },
+  {
+    id: '5',
+    name: 'FCC New Coder Survey 2018',
+    link: 'https://example.com/fcc-survey',
+    description: 'Free Code Camp developer survey results',
+    active: true,
+  },
+  {
+    id: '6',
+    name: 'Slack Dashboard',
+    link: 'https://example.com/slack-dashboard',
+    description: 'Team communication and productivity metrics',
+    active: false,
+  },
+  {
+    id: '7',
+    name: 'COVID Vaccine Dashboard',
+    link: 'https://example.com/covid-vaccine',
+    description: 'Global COVID-19 vaccination tracking',
+    active: true,
+  },
+  {
+    id: '8',
+    name: 'deck.gl Demo',
+    link: 'https://example.com/deckgl-demo',
+    description: 'Interactive data visualization examples',
+    active: true,
+  },
+  {
+    id: '9',
+    name: 'Misc Charts',
+    link: 'https://example.com/misc-charts',
+    description: 'Various chart types and examples',
+    active: false,
+  },
+  {
+    id: '10',
+    name: 'USA Births Names',
+    link: 'https://example.com/usa-births',
+    description: 'US baby name statistics and trends',
+    active: true,
+  },
+  {
+    id: '11',
+    name: "World Bank's Data",
+    link: 'https://example.com/world-bank',
+    description: 'Global economic and development indicators',
+    active: true,
+  },
+];
 
-export default async function Home({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<React.ReactElement> {
-  const { locale } = await params;
-  const { t } = await initTranslations(locale, i18nNamespaces);
+export default function Home() {
+  const { t } = useTranslation('common');
+  const [globalFilter, setGlobalFilter] = React.useState('');
+
+  const columns: ColumnDef<DataItem>[] = [
+    { accessorKey: 'name', header: t('Name') },
+    { accessorKey: 'link', header: t('Link') },
+    { accessorKey: 'description', header: t('Description') },
+    {
+      accessorKey: 'active',
+      header: t('Status'),
+      cell: (ctx: CellContext<DataItem, unknown>) =>
+        ctx.row.original.active ? 'Active' : 'Not Active',
+    },
+    {
+      accessorKey: 'action',
+      header: t('Action'),
+      cell: (ctx: CellContext<DataItem, unknown>) => (
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button>{t('Edit')}</Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>{t('Edit')}</DialogTitle>
+            </DialogHeader>
+            <AddDashboardModal data={ctx.row.original} />
+            <DialogClose asChild>
+              <Button>{t('Close')}</Button>
+            </DialogClose>
+          </DialogContent>
+        </Dialog>
+      ),
+    },
+  ];
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <div className="flex justify-between items-center w-full">
-          <Image
-            className="dark:invert"
-            src="/next.svg"
-            alt="Next.js logo"
-            width={180}
-            height={38}
-            priority
-          />
-          <LanguageChanger />
-        </div>
-
+    <div className="font-sans grid grid-rows-[20px_1fr_20px]  min-h-screen p-8 pb-20 gap-16 sm:p-20">
+      <main className="flex flex-col gap-[32px] row-start-2 sm:items-start">
         <h1 className="text-4xl font-bold text-center sm:text-left">
-          {t('welcome')}
+          {t('Dashboards')}
         </h1>
-        <ExampleClientComponent />
-
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            {t('getStarted')}{' '}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">{t('saveChanges')}</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            {t('deployNow')}
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {t('readDocs')}
-          </a>
-          <Button variant="destructive">{t('clickMe')}</Button>
+        {/* Header */}
+        <div className="flex w-full items-center justify-between mb-6">
+          <div className="flex items-center w-[20rem]">
+            <div className="relative w-full">
+              <SearchIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-5 text-gray-400" />
+              <Input
+                placeholder={t('Search')}
+                value={globalFilter ?? ''}
+                onChange={(event) =>
+                  setGlobalFilter(String(event.target.value))
+                }
+                className="pl-10 w-full"
+              />
+            </div>
+          </div>
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button className="bg-black hover:bg-blue-700">
+                <PlusIcon className="h-4 w-4 mr-2" /> {t('Add Dashboard')}
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>{t('Add Dashboard')}</DialogTitle>
+              </DialogHeader>
+              <AddDashboardModal />
+              <DialogClose asChild>
+                <Button>{t('Close')}</Button>
+              </DialogClose>
+            </DialogContent>
+          </Dialog>
+          {/* <Button className="bg-blue-600 hover:bg-blue-700">
+            <PlusIcon className="h-4 w-4 mr-2" /> {t('Add Dashboard')}
+          </Button> */}
         </div>
+        <DataTable data={sampleData} columns={columns} />
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          {t('learn')}
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          {t('examples')}
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          {t('goToNextjs')}
-        </a>
-      </footer>
     </div>
   );
 }
