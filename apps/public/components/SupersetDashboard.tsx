@@ -7,12 +7,12 @@ export default function SupersetDashboard() {
   useEffect(() => {
     embedDashboard({
       id: 'f194f985-e6d4-4b30-a07a-f29f1ebe99aa', // Updated to use embedded_dashboard_id from API
-      supersetDomain: 'http://localhost:8088',
+      supersetDomain: process.env.NEXT_PUBLIC_BASE_SUPERSET_API || '',
       mountPoint: document.getElementById('my-superset-container')!,
       fetchGuestToken: async () => {
         try {
           const response = await fetch(
-            'http://localhost:8000/api/v1/dashboards/guest-token/',
+            `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/dashboards/guest-token/`,
             {
               method: 'POST',
               headers: {

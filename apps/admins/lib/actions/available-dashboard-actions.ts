@@ -1,6 +1,6 @@
 import { AvailableDashboard, ApiError } from '../types/available-dashboard';
 
-const API_BASE_URL = 'http://localhost:8000/api/v1/dashboards';
+const API_BASE_URL = `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/dashboards`;
 
 export class AvailableDashboardApiError extends Error {
   constructor(

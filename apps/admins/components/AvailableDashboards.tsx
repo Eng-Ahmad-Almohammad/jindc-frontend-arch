@@ -174,7 +174,7 @@ export default function AvailableDashboards() {
             <div className="aspect-video bg-gradient-to-br from-blue-50 to-indigo-100 relative overflow-hidden">
               {dashboard.thumbnail_url ? (
                 <Image
-                  src={`http://localhost:8088${dashboard.thumbnail_url}`}
+                  src={`${process.env.NEXT_PUBLIC_BASE_SUPERSET_API}${dashboard.thumbnail_url}`}
                   alt={dashboard.dashboard_title}
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-300"
@@ -248,7 +248,7 @@ export default function AvailableDashboards() {
                     className="flex-1 bg-blue-600 hover:bg-blue-700 text-white transition-colors"
                     onClick={() =>
                       window.open(
-                        `http://localhost:8088${dashboard.url}`,
+                        `${process.env.NEXT_PUBLIC_BASE_SUPERSET_API}${dashboard.url}`,
                         '_blank'
                       )
                     }

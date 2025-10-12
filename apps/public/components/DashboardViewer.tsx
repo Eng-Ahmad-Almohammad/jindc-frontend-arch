@@ -36,7 +36,7 @@ export default function DashboardViewer({
 
       await embedDashboard({
         id: dashboard.embed_uuid,
-        supersetDomain: 'http://localhost:8088',
+        supersetDomain: process.env.NEXT_PUBLIC_BASE_SUPERSET_API || '',
         mountPoint: document.getElementById('superset-dashboard-container')!,
         fetchGuestToken: async () => {
           return tokenData.token;
