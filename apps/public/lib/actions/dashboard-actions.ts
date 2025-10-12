@@ -1,0 +1,92 @@
+import {
+  PublishedDashboard,
+  SupersetGuestToken,
+  ApiError,
+} from '../types/dashboard';
+
+const API_BASE_URL = 'http://localhost:8000/api/v1/dashboards';
+
+export class DashboardApiError extends Error {
+  constructor(
+    message: string,
+    public status: number,
+    public errors?: ApiError
+  ) {
+    super(message);
+    this.name = 'DashboardApiError';
+  }
+}
+
+async function handleApiResponse<T>(response: Response): Promise<T> {
+  if (!response.ok) {
+    let errorData: ApiError;
+    try {
+      errorData = await response.json();
+    } catch {
+      errorData = { error: 'Unknown error occurred' };
+    }
+
+    throw new DashboardApiError(
+      errorData.detail || errorData.error || `HTTP ${response.status}`,
+      response.status,
+      errorData
+    );
+  }
+
+  return response.json();
+}
+
+export async function getPublishedDashboards(): Promise<PublishedDashboard[]> {
+  try {
+    const response = await fetch(`${API_BASE_URL}/published/`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      cache: 'no-store', // Ensure fresh data
+    });
+
+    return await handleApiResponse<PublishedDashboard[]>(response);
+  } catch (error) {
+    console.error('Failed to fetch published dashboards:', error);
+    throw error;
+  }
+}
+
+export async function getPublishedDashboard(
+  dashboardId: string
+): Promise<PublishedDashboard> {
+  try {
+    const response = await fetch(`${API_BASE_URL}/published/${dashboardId}/`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      cache: 'no-store',
+    });
+
+    return await handleApiResponse<PublishedDashboard>(response);
+  } catch (error) {
+    console.error(`Failed to fetch published dashboard ${dashboardId}:`, error);
+    throw error;
+  }
+}
+
+export async function generateGuestToken(
+  supersetId: string
+): Promise<SupersetGuestToken> {
+  try {
+    const response = await fetch(`${API_BASE_URL}/${supersetId}/embed-token/`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      cache: 'no-store',
+    });
+
+    return await handleApiResponse<SupersetGuestToken>(response);
+  } catch (error) {
+    console.error(`Failed to generate guest token for ${supersetId}:`, error);
+    throw error;
+  }
+}

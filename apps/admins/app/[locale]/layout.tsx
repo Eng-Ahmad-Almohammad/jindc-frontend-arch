@@ -6,6 +6,7 @@ import i18nConfig from '@/i18nConfig';
 import initTranslations from '@/app/i18n';
 import TranslationsProvider from '@/components/TranslationsProvider';
 import NavBar from '@/components/NavBar';
+import { Toaster } from '@jindc/ui/components/sonner';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -50,6 +51,7 @@ export default async function RootLayout({
         >
           <NavBar />
           {children}
+          <Toaster />
         </TranslationsProvider>
       </body>
     </html>

@@ -1,59 +1,73 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import Home from '../page';
 
-// Mock react-i18next to avoid complex setup in tests
-jest.mock('react-i18next', () => ({
-  useTranslation: () => ({
-    t: (key: string) => key,
-  }),
-  I18nextProvider: ({ children }: { children: React.ReactNode }) => children,
-}));
+// Mock the dashboard components
+jest.mock('@/components/PublishedDashboards', () => {
+  return function MockPublishedDashboards() {
+    return (
+      <div data-testid="published-dashboards">Published Dashboards Content</div>
+    );
+  };
+});
+
+jest.mock('@/components/AvailableDashboards', () => {
+  return function MockAvailableDashboards() {
+    return (
+      <div data-testid="available-dashboards">Available Dashboards Content</div>
+    );
+  };
+});
+
+jest.mock('@/components/DashboardNavigation', () => {
+  return function MockDashboardNavigation({
+    activeTab,
+    onTabChange,
+  }: {
+    activeTab: string;
+    onTabChange: (tab: 'published' | 'available') => void;
+  }) {
+    return (
+      <div data-testid="dashboard-navigation">
+        <button onClick={() => onTabChange('published')}>
+          Published Dashboards
+        </button>
+        <button onClick={() => onTabChange('available')}>
+          Available Dashboards
+        </button>
+        <div>Active Tab: {activeTab}</div>
+      </div>
+    );
+  };
+});
 
 describe('Admin Home Page', () => {
-  it('renders the main heading', () => {
+  it('renders the dashboard navigation', () => {
     render(<Home />);
-    expect(screen.getByText('Dashboards')).toBeInTheDocument();
+    expect(screen.getByTestId('dashboard-navigation')).toBeInTheDocument();
   });
 
-  it('renders table column headers', () => {
+  it('renders Published Dashboards by default', () => {
     render(<Home />);
-    expect(screen.getByText('Name')).toBeInTheDocument();
-    expect(screen.getByText('Link')).toBeInTheDocument();
-    expect(screen.getByText('Description')).toBeInTheDocument();
-    expect(screen.getByText('Status')).toBeInTheDocument();
-    expect(screen.getByText('Action')).toBeInTheDocument();
+    expect(screen.getByTestId('published-dashboards')).toBeInTheDocument();
   });
 
-  it('renders search input with translated placeholder', () => {
+  it('shows the navigation buttons', () => {
     render(<Home />);
-    const input = screen.getByPlaceholderText('Search');
-    expect(input).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /Published Dashboards/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /Available Dashboards/i })
+    ).toBeInTheDocument();
   });
 
-  it('renders Add Dashboard button', () => {
-    render(<Home />);
-    const addBtn = screen.getByRole('button', { name: /Add Dashboard/ });
-    expect(addBtn).toBeInTheDocument();
-  });
-
-  it('renders Edit action buttons in rows', () => {
-    render(<Home />);
-    const editButtons = screen.getAllByRole('button', { name: /Edit/ });
-    expect(editButtons.length).toBeGreaterThan(0);
-  });
-
-  it('shows both Active and Not Active statuses', () => {
-    render(<Home />);
-    expect(screen.getByText('Active')).toBeInTheDocument();
-    expect(screen.getByText('Not Active')).toBeInTheDocument();
-  });
-
-  it('opens the Edit dialog when Edit is clicked', () => {
-    render(<Home />);
-    const editButtons = screen.getAllByRole('button', { name: /Edit/ });
-    expect(editButtons.length).toBeGreaterThan(0);
-    fireEvent.click(editButtons[0]!);
-    expect(screen.getByText('Edit')).toBeInTheDocument();
+  it('wraps content in QueryClientProvider', async () => {
+    const { container } = render(<Home />);
+    await waitFor(() => {
+      expect(
+        container.querySelector('[data-testid="published-dashboards"]')
+      ).toBeInTheDocument();
+    });
   });
 });

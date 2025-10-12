@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack -p 3001",
+    "dev": "next dev -p 3001",
     "build": "next build",
     "start": "next start -p 3001",
     "lint": "eslint --max-warnings 0",
@@ -13,7 +13,14 @@
     "test:coverage": "jest --coverage"
   },
   "dependencies": {
-    "@jindc/ui": "workspace:*"
+    "@amcharts/amcharts4": "^4.10.40",
+    "@amcharts/amcharts5": "^5.14.2",
+    "flexmonster": "latest",
+    "highcharts-react-official": "^3.2.3",
+    "react-flexmonster": "latest",
+    "@jindc/ui": "workspace:*",
+    "maplibre-gl": "^5.8.0",
+    "echarts": "6.0.0"
   },
   "devDependencies": {
     "@jindc/eslint-config": "workspace:*",
