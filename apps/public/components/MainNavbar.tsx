@@ -27,6 +27,7 @@ export default function MainNavbar(): React.ReactElement {
   const [fontScale, setFontScale] = useState(1);
   const [isHighContrast, setIsHighContrast] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isGrayscale, setIsGrayscale] = useState(false);
   useEffect(() => {
     // Apply font scale using CSS zoom for better layout stability
     const style = document.createElement('style');
@@ -56,9 +57,55 @@ export default function MainNavbar(): React.ReactElement {
     setFontScale(1);
     setTheme('light');
     setIsHighContrast(false);
+    setIsGrayscale(false);
+
+    // Clear localStorage values
+    localStorage.removeItem('fontScale');
+    localStorage.removeItem('isGrayscale');
+    localStorage.removeItem('isHighContrast');
   };
 
   useEffect(() => setMounted(true), []);
+
+  // Load saved accessibility settings from localStorage on mount
+  useEffect(() => {
+    if (!mounted) return;
+
+    const savedFontScale = localStorage.getItem('fontScale');
+    const savedIsGrayscale = localStorage.getItem('isGrayscale');
+    const savedIsHighContrast = localStorage.getItem('isHighContrast');
+
+    if (savedFontScale) {
+      setFontScale(parseFloat(savedFontScale));
+    }
+    if (savedIsGrayscale) {
+      setIsGrayscale(savedIsGrayscale === 'true');
+    }
+    if (savedIsHighContrast) {
+      setIsHighContrast(savedIsHighContrast === 'true');
+    }
+  }, [mounted]);
+
+  // Save font scale to localStorage when it changes
+  useEffect(() => {
+    if (mounted) {
+      localStorage.setItem('fontScale', fontScale.toString());
+    }
+  }, [fontScale, mounted]);
+
+  // Save grayscale setting to localStorage when it changes
+  useEffect(() => {
+    if (mounted) {
+      localStorage.setItem('isGrayscale', isGrayscale.toString());
+    }
+  }, [isGrayscale, mounted]);
+
+  // Save high contrast setting to localStorage when it changes
+  useEffect(() => {
+    if (mounted) {
+      localStorage.setItem('isHighContrast', isHighContrast.toString());
+    }
+  }, [isHighContrast, mounted]);
 
   // Scroll event listener to change header background
   useEffect(() => {
@@ -111,7 +158,6 @@ export default function MainNavbar(): React.ReactElement {
       path: '/services',
     },
   };
-  const [isGrayscale, setIsGrayscale] = useState(false);
 
   useEffect(() => {
     if (!mounted) return;
@@ -195,7 +241,7 @@ export default function MainNavbar(): React.ReactElement {
         <div className="flex h-full items-center justify-between ">
           <div className="flex items-center gap-2">
             <div className="flex items-center">
-              <Image src="/logo.png" alt="logo" width={86} height={80} />
+              <Image src="/DOSLogo.png" alt="logo" width={86} height={80} />
             </div>
             <div className="flex items-center gap-4">
               <div className="flex gap-2">

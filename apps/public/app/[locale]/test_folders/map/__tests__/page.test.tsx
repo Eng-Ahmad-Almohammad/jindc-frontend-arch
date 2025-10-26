@@ -1,6 +1,6 @@
 import React from 'react';
 import { render } from '@testing-library/react';
-import JordanMapPopulation from '../page';
+import JordanMapPopulation from '../../test_folders/map/page';
 
 // Mock maplibre-gl
 jest.mock('maplibre-gl', () => ({
