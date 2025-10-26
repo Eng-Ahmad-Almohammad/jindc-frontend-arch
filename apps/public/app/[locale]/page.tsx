@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import LanguageChanger from '@/components/LanguageChanger';
 import DashboardList from '@/components/DashboardList';
 import DashboardViewer from '@/components/DashboardViewer';
+import CategoryCards from '@/components/CategoryCards';
 import { PublishedDashboard } from '@/lib/types/dashboard';
 
 // Create a client
@@ -29,10 +30,10 @@ const queryClient = new QueryClient({
   },
 });
 
-type ViewMode = 'list' | 'viewer';
+type ViewMode = 'list' | 'viewer' | 'categories';
 
 function DashboardApp() {
-  const [viewMode, setViewMode] = useState<ViewMode>('list');
+  const [viewMode, setViewMode] = useState<ViewMode>('categories');
   const [selectedDashboard, setSelectedDashboard] =
     useState<PublishedDashboard | null>(null);
 
@@ -56,24 +57,14 @@ function DashboardApp() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <div className="flex items-center">
-              <h1 className="text-2xl font-bold text-gray-900">
-                Dashboard Portal
-              </h1>
-            </div>
-            <LanguageChanger />
-          </div>
-        </div>
-      </div>
-
+    <div className="min-h-screen ">
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <DashboardList onDashboardClick={handleDashboardClick} />
+        {viewMode === 'categories' ? (
+          <CategoryCards />
+        ) : (
+          <DashboardList onDashboardClick={handleDashboardClick} />
+        )}
       </div>
     </div>
   );

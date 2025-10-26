@@ -5,7 +5,9 @@ import { dir } from 'i18next';
 import i18nConfig from '@/i18nConfig';
 import initTranslations from '@/app/i18n';
 import TranslationsProvider from '@/components/TranslationsProvider';
-import { Toaster } from '@jindc/ui/components/sonner';
+import { Toaster } from 'react-hot-toast';
+import MainNavbar from '@/components/MainNavbar';
+import { ThemeProvider } from 'next-themes';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -26,7 +28,7 @@ export function generateStaticParams() {
   return i18nConfig.locales.map((locale) => ({ locale }));
 }
 
-const i18nNamespaces = ['common'];
+const i18nNamespaces = ['common', 'layout'];
 
 export default async function RootLayout({
   children,
@@ -41,16 +43,19 @@ export default async function RootLayout({
   return (
     <html lang={locale} dir={dir(locale)}>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[var(--background)]`}
       >
-        <TranslationsProvider
-          namespaces={i18nNamespaces}
-          locale={locale}
-          resources={resources}
-        >
-          {children}
-          <Toaster />
-        </TranslationsProvider>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <TranslationsProvider
+            namespaces={i18nNamespaces}
+            locale={locale}
+            resources={resources}
+          >
+            <MainNavbar />
+            {children}
+            <Toaster />
+          </TranslationsProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

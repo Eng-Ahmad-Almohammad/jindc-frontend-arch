@@ -1,12 +1,12 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import type { AvailableDataset } from '../types/available-dataset';
-
 const API_BASE_URL = `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/dashboards`;
 
 interface PublishDatasetPayload {
   superset_id: number;
   selected_columns: string[];
   selected_metrics: string[];
+  category: string;
 }
 
 export function useAvailableDatasets() {
@@ -71,6 +71,9 @@ export function usePublishDataset() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['available-datasets'] });
       queryClient.invalidateQueries({ queryKey: ['published-datasets'] });
+      // Invalidate category tree and contents to refresh the folder structure
+      queryClient.invalidateQueries({ queryKey: ['category-tree'] });
+      queryClient.invalidateQueries({ queryKey: ['category-contents'] });
     },
   });
 }

@@ -27,6 +27,7 @@ const FlexmonsterPivot = dynamic(() => import('./PivotWrapper'), {
   loading: () => <p>Loading Flexmonster...</p>,
 });
 export default function DatasetViewer({ datasetId }: DatasetViewerProps) {
+  console.log('Dataset ID 2:', datasetId);
   const { data: datasets } = usePublicDatasets();
   const fetchData = useDatasetData(datasetId);
   const [data, setData] = useState<Record<string, unknown>[]>([]);

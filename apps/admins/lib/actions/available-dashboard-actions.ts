@@ -68,18 +68,18 @@ export async function getAvailableDashboard(
   }
 }
 
-export async function publishDashboard(
-  supersetId: number
-): Promise<{ success: boolean; message: string }> {
+export async function publishDashboard(payload: {
+  superset_id: number;
+  category: string;
+}): Promise<{ success: boolean; message: string }> {
+  console.log('payload.category', payload.category);
   try {
     const response = await fetch(`${API_BASE_URL}/publish/`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({
-        superset_id: supersetId,
-      }),
+      body: JSON.stringify(payload),
     });
 
     if (!response.ok) {
@@ -99,7 +99,7 @@ export async function publishDashboard(
 
     return { success: true, message: 'Dashboard published successfully' };
   } catch (error) {
-    console.error(`Failed to publish dashboard ${supersetId}:`, error);
+    console.error(`Failed to publish dashboard ${payload.superset_id}:`, error);
     throw error;
   }
 }

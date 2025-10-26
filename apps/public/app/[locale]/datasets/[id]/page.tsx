@@ -20,7 +20,7 @@ export default function DatasetPage() {
         },
       })
   );
-
+  console.log('Dataset ID:', datasetId);
   return (
     <QueryClientProvider client={queryClient}>
       <div className="min-h-screen bg-gray-50">

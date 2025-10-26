@@ -1,16 +1,10 @@
 import type { NextConfig } from 'next';
+import { getImageRemotePatterns } from './lib/utils/image-config';
 
 const nextConfig: NextConfig = {
   output: 'standalone',
   images: {
-    remotePatterns: [
-      {
-        protocol: 'http',
-        hostname: 'localhost',
-        port: '8088',
-        pathname: '/api/v1/dashboard/**',
-      },
-    ],
+    remotePatterns: getImageRemotePatterns(),
   },
 };
 

@@ -17,6 +17,7 @@ export default function DashboardViewer({
   dashboard,
   onBack,
 }: DashboardViewerProps) {
+  console.log('DashboardViewer dashboard:', dashboard);
   const [isEmbedding, setIsEmbedding] = useState(false);
   const [embedError, setEmbedError] = useState<string | null>(null);
 

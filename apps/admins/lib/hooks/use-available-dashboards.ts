@@ -7,7 +7,6 @@ import {
   publishDashboard,
   AvailableDashboardApiError,
 } from '../actions/available-dashboard-actions';
-
 // Query Keys
 export const availableDashboardKeys = {
   all: ['available-dashboards'] as const,
@@ -63,6 +62,9 @@ export function usePublishDashboard() {
       });
       // Also invalidate published dashboards to show the newly published one
       queryClient.invalidateQueries({ queryKey: ['published-dashboards'] });
+      // Invalidate category tree and contents to refresh the folder structure
+      queryClient.invalidateQueries({ queryKey: ['category-tree'] });
+      queryClient.invalidateQueries({ queryKey: ['category-contents'] });
     },
     onError: (error) => {
       console.error('Failed to publish dashboard:', error);

@@ -7,8 +7,9 @@ import AvailableDashboards from '@/components/AvailableDashboards';
 import DatasetNavigation from '@/components/DatasetNavigation';
 import PublishedDatasets from '@/components/PublishedDatasets';
 import AvailableDatasets from '@/components/AvailableDatasets';
+import MainCategoryContent from '@/components/MainCategoryContent';
 import { Button } from '@jindc/ui/components/button';
-import { LayoutDashboard, Database } from 'lucide-react';
+import { LayoutDashboard, Database, Folder } from 'lucide-react';
 
 // Create a client
 const queryClient = new QueryClient({
@@ -36,7 +37,7 @@ const queryClient = new QueryClient({
 
 function DashboardContent() {
   const [activeSection, setActiveSection] = React.useState<
-    'dashboards' | 'datasets'
+    'dashboards' | 'datasets' | 'main-category'
   >('dashboards');
   const [dashboardTab, setDashboardTab] = React.useState<
     'published' | 'available'
@@ -65,6 +66,14 @@ function DashboardContent() {
           >
             <Database className="h-4 w-4" />
             Datasets
+          </Button>
+          <Button
+            variant={activeSection === 'main-category' ? 'default' : 'ghost'}
+            onClick={() => setActiveSection('main-category')}
+            className="flex items-center gap-2"
+          >
+            <Folder className="h-4 w-4" />
+            Main Category
           </Button>
         </div>
 
@@ -95,6 +104,13 @@ function DashboardContent() {
             ) : (
               <AvailableDatasets />
             )}
+          </div>
+        )}
+
+        {/* Main Category Section */}
+        {activeSection === 'main-category' && (
+          <div className="space-y-6">
+            <MainCategoryContent />
           </div>
         )}
       </div>
