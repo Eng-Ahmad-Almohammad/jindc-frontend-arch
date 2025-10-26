@@ -6,6 +6,8 @@ import i18nConfig from '@/i18nConfig';
 import initTranslations from '@/app/i18n';
 import TranslationsProvider from '@/components/TranslationsProvider';
 import NavBar from '@/components/NavBar';
+import { ReactQueryProvider } from '@/components/ReactQueryProvider';
+import { Toaster } from 'react-hot-toast';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -48,8 +50,11 @@ export default async function RootLayout({
           locale={locale}
           resources={resources}
         >
-          <NavBar />
-          {children}
+          <ReactQueryProvider>
+            <NavBar />
+            {children}
+            <Toaster />
+          </ReactQueryProvider>
         </TranslationsProvider>
       </body>
     </html>

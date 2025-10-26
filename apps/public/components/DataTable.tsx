@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import * as React from 'react';
 import {
@@ -19,14 +19,14 @@ import {
   TableHeader,
   TableRow,
 } from '@jindc/ui/components/table';
-import { DataItem } from '../app/[locale]/page';
+import { PublishedDashboard } from '../lib/types/dashboard';
 
 export function DataTable({
   data,
   columns,
 }: {
-  data: DataItem[];
-  columns: ColumnDef<DataItem>[];
+  data: PublishedDashboard[];
+  columns: ColumnDef<PublishedDashboard>[];
 }) {
   const [sorting, setSorting] = React.useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
@@ -52,8 +52,6 @@ export function DataTable({
 
   return (
     <div className="w-full">
-      {/* Filters */}
-
       {/* Table */}
       <div className="border border-gray-200 rounded-lg overflow-hidden">
         <Table>
@@ -63,7 +61,6 @@ export function DataTable({
                 {headerGroup.headers.map((header) => (
                   <TableHead
                     key={header.id}
-                    // className="px-6 py-3  text-xs font-medium text-gray-500 uppercase tracking-wider"
                     onClick={() => {
                       if (header.column.getCanSort()) {
                         header.column.toggleSorting(
@@ -87,10 +84,7 @@ export function DataTable({
             {table.getRowModel().rows.map((row) => (
               <TableRow key={row.id} className="hover:bg-gray-50">
                 {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    // className="px-6 py-4 text-center whitespace-nowrap"
-                  >
+                  <TableCell key={cell.id}>
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
                 ))}

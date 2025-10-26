@@ -13,7 +13,8 @@
     "test:coverage": "jest --coverage"
   },
   "dependencies": {
-    "@jindc/ui": "workspace:*"
+    "@jindc/ui": "workspace:*",
+    "@radix-ui/react-label": "^2.1.7"
   },
   "devDependencies": {
     "@jindc/eslint-config": "workspace:*",

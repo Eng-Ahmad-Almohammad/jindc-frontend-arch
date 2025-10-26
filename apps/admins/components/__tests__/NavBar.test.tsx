@@ -2,11 +2,15 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import NavBar from '../NavBar';
 
-jest.mock('../LanguageChanger', () => () => (
-  <select aria-label="language">
-    <option value="en">en</option>
-  </select>
-));
+jest.mock('../LanguageChanger', () => {
+  const MockLanguageChanger = () => (
+    <select aria-label="language">
+      <option value="en">en</option>
+    </select>
+  );
+  MockLanguageChanger.displayName = 'MockLanguageChanger';
+  return MockLanguageChanger;
+});
 
 describe('NavBar', () => {
   it('renders brand and language selector', () => {

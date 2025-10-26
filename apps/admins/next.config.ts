@@ -1,8 +1,11 @@
 import type { NextConfig } from 'next';
+import { getImageRemotePatterns } from './lib/utils/image-config';
 
 const nextConfig: NextConfig = {
   output: 'standalone',
-  /* config options here */
+  images: {
+    remotePatterns: getImageRemotePatterns(),
+  },
 };
 
 export default nextConfig;
