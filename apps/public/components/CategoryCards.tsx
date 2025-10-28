@@ -18,7 +18,7 @@ export default function CategoryCards() {
   const { data, isLoading, isError, error } = useCategories();
 
   const handleViewCategory = (categoryId: number) => {
-    router.push(`/category/${categoryId}`);
+    router.push(`/test_folders/category/${categoryId}`);
   };
 
   const categories: Category[] = data ?? [];

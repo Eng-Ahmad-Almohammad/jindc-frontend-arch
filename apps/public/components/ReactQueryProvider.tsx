@@ -5,12 +5,10 @@ import { ReactNode } from 'react';
 
 interface ReactQueryProviderProps {
   children: ReactNode;
-  locale?: string;
 }
 
 export function ReactQueryProvider({
   children,
-  locale = 'en',
 }: ReactQueryProviderProps) {
   const queryClient = new QueryClient({
     defaultOptions: {
@@ -19,6 +17,7 @@ export function ReactQueryProvider({
         retry: (failureCount, error) => {
           // Don't retry on client errors (4xx)
           if (error && typeof error === 'object' && 'status' in error) {
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const status = (error as any).status;
             if (status >= 400 && status < 500) {
               return false;

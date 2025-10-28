@@ -1,2 +1,11 @@
 @import '@jindc/tailwind-config/base.css';
 @import 'flexmonster/flexmonster.css';
+@import 'maplibre-gl/dist/maplibre-gl.css';
+
+.css-wx7wi4 {
+  margin: 0 !important;
+}
+.ps-menu-button {
+  padding-left: 5px !important;
+  padding-right: 5px !important;
+}

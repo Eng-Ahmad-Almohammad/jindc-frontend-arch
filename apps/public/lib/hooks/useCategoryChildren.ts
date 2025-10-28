@@ -1,6 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { createCategory } from '../actions/category-actions';
-import type { CreateCategoryInput } from '../actions/category-actions';
 
 export function useCreateCategory() {
   const queryClient = useQueryClient();

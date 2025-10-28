@@ -61,6 +61,7 @@ export default function AvailableDatasets() {
         superset_id: selectedDatasetId,
         selected_columns: selectedColumns,
         selected_metrics: selectedMetrics,
+        category: '', // TODO: Add category selection dialog
       });
 
       setIsDialogOpen(false);

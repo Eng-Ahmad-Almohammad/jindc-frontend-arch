@@ -1,5 +1,12 @@
 {
   "home": "Home Page",
   "BoardData": "Dashboard",
-  "services": "Services"
+  "services": "Services",
+  "login": "Login",
+  "search": "Search",
+  "sidebar": {
+    "topics": "Main Topics",
+    "details": "National Interactive Data Center"
+  },
+  "language": "العربية"
 }

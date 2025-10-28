@@ -21,7 +21,6 @@ interface HandleResponseOptions {
   on400FieldMap?: {
     english_name?: { existsKey: string };
     arabic_name?: { existsKey: string };
-    service_id?: { notExistsKey: string };
   };
   setFormErrors?: FormErrorSetter;
   // Success handling
@@ -35,7 +34,11 @@ export function useToastHttpHandler() {
   const { t, i18n } = useTranslation();
   const dir: 'rtl' | 'ltr' = i18n.language === 'ar' ? 'rtl' : 'ltr';
 
-  function showToast(type: 'success' | 'error' | 'warning' | 'info' | 'normal', title: string, message: string) {
+  function showToast(
+    type: 'success' | 'error' | 'warning' | 'info' | 'normal',
+    title: string,
+    message: string
+  ) {
     toast.custom((tdata) =>
       React.createElement(AlertToast, {
         type,
@@ -48,11 +51,16 @@ export function useToastHttpHandler() {
   }
 
   function handleResponseLike(
-    response: { status?: number; error?: any } | Response | HttpErrorPayload,
+    response:
+      | { status?: number; error?: Record<string, unknown> | null }
+      | Response
+      | HttpErrorPayload,
     opts: HandleResponseOptions = {}
   ) {
-    const status = typeof (response as any)?.status === 'number' ? (response as any).status : undefined;
-    const payloadError = (response as any)?.error as HttpErrorPayload['error'];
+    const respObj = response as Record<string, unknown> | null;
+    const status =
+      typeof respObj?.status === 'number' ? respObj.status : undefined;
+    const payloadError = (respObj?.error ?? null) as HttpErrorPayload['error'];
 
     if (status === 401) {
       if (opts.on401RedirectToLogout !== false) router.push('/logout');
@@ -60,10 +68,14 @@ export function useToastHttpHandler() {
     }
 
     if (status === 403) {
-      const title = opts.on403TitleKey ? t(opts.on403TitleKey) : t('errors.noPermissionTitle', { defaultValue: 'Access denied' });
+      const title = opts.on403TitleKey
+        ? t(opts.on403TitleKey)
+        : t('errors.noPermissionTitle', { defaultValue: 'Access denied' });
       const message = opts.on403MessageKey
         ? t(opts.on403MessageKey)
-        : t("errors.noPermissionMessage", { defaultValue: "You don't have permission to perform this action." });
+        : t('errors.noPermissionMessage', {
+            defaultValue: "You don't have permission to perform this action.",
+          });
       showToast('error', title, message);
       return;
     }
@@ -73,19 +85,20 @@ export function useToastHttpHandler() {
         const fieldMap = opts.on400FieldMap;
         const formErrors: Record<string, { _errors: string[] }> = {};
 
-        const englishExists = (payloadError as any)?.english_name?.[0]?.includes?.('exists');
-        if (englishExists && fieldMap.english_name?.existsKey) {
-          formErrors['nameEn'] = { _errors: [t(fieldMap.english_name.existsKey)] };
-        }
+        type ErrorFields = {
+          english_name?: unknown[];
+          arabic_name?: unknown[];
+        };
+        const errorObj = (payloadError ?? null) as Partial<ErrorFields> | null;
 
-        const arabicExists = (payloadError as any)?.arabic_name?.[0]?.includes?.('exists');
+        const arabicExists =
+          Array.isArray(errorObj?.arabic_name) &&
+          typeof errorObj.arabic_name[0] === 'string' &&
+          (errorObj.arabic_name[0] as string).includes('exists');
         if (arabicExists && fieldMap.arabic_name?.existsKey) {
-          formErrors['nameAr'] = { _errors: [t(fieldMap.arabic_name.existsKey)] };
-        }
-
-        const serviceNotExists = (payloadError as any)?.service_id?.[0]?.includes?.('does not exist');
-        if (serviceNotExists && fieldMap.service_id?.notExistsKey) {
-          formErrors['isActive'] = { _errors: [t(fieldMap.service_id.notExistsKey)] };
+          formErrors['nameAr'] = {
+            _errors: [t(fieldMap.arabic_name.existsKey)],
+          };
         }
 
         if (Object.keys(formErrors).length > 0) {
@@ -95,13 +108,25 @@ export function useToastHttpHandler() {
       }
 
       // Fallback generic 400
-      showToast('error', t('errors.validationTitle', { defaultValue: 'Validation Error' }), t('errors.validationMessage', { defaultValue: 'Please check your input and try again.' }));
+      showToast(
+        'error',
+        t('errors.validationTitle', { defaultValue: 'Validation Error' }),
+        t('errors.validationMessage', {
+          defaultValue: 'Please check your input and try again.',
+        })
+      );
       return;
     }
 
     if (status === 200) {
-      const title = opts.on200TitleKey ? t(opts.on200TitleKey) : t('success.operationTitle', { defaultValue: 'Success' });
-      const message = opts.on200MessageKey ? t(opts.on200MessageKey) : t('success.operationMessage', { defaultValue: 'Operation completed successfully.' });
+      const title = opts.on200TitleKey
+        ? t(opts.on200TitleKey)
+        : t('success.operationTitle', { defaultValue: 'Success' });
+      const message = opts.on200MessageKey
+        ? t(opts.on200MessageKey)
+        : t('success.operationMessage', {
+            defaultValue: 'Operation completed successfully.',
+          });
       showToast('success', title, message);
       if (opts.on200) opts.on200();
       return;
@@ -110,26 +135,41 @@ export function useToastHttpHandler() {
     // Unknown / other statuses
     showToast(
       'error',
-      t('errors.somethingWentWrongTitle', { defaultValue: 'Something went wrong' }),
-      t('errors.somethingWentWrongMessage', { defaultValue: 'Please try again later.' })
+      t('errors.somethingWentWrongTitle', {
+        defaultValue: 'Something went wrong',
+      }),
+      t('errors.somethingWentWrongMessage', {
+        defaultValue: 'Please try again later.',
+      })
     );
   }
 
   function handleException(e: unknown) {
-    const message = typeof (e as any)?.message === 'string' ? (e as any).message : undefined;
+    const maybeObj = e as Record<string, unknown> | null;
+    const message =
+      typeof maybeObj?.message === 'string'
+        ? (maybeObj.message as string)
+        : undefined;
     if (message && (message.includes('fetch') || message.includes('Network'))) {
       showToast(
         'error',
         t('errors.networkTitle', { defaultValue: 'Network Error' }),
-        t('errors.networkMessage', { defaultValue: 'Unable to connect to the server. Check your internet connection.' })
+        t('errors.networkMessage', {
+          defaultValue:
+            'Unable to connect to the server. Check your internet connection.',
+        })
       );
       return;
     }
 
     showToast(
       'error',
-      t('errors.somethingWentWrongTitle', { defaultValue: 'Something went wrong' }),
-      t('errors.somethingWentWrongMessage', { defaultValue: 'Please try again later.' })
+      t('errors.somethingWentWrongTitle', {
+        defaultValue: 'Something went wrong',
+      }),
+      t('errors.somethingWentWrongMessage', {
+        defaultValue: 'Please try again later.',
+      })
     );
   }
 
@@ -139,4 +179,3 @@ export function useToastHttpHandler() {
     showToast,
   };
 }
-

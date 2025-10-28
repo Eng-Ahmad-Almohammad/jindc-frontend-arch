@@ -13,7 +13,7 @@ import DashboardViewer from '@/components/DashboardViewer';
 import { PublishedDashboard } from '@/lib/types/dashboard';
 import { getPublishedDashboard } from '@/lib/actions/dashboard-actions';
 import { useRouter } from 'next/navigation';
-import { ReactQueryProvider } from '../../../../components/ReactQueryProvider';
+import { ReactQueryProvider } from '@/components/ReactQueryProvider';
 type ViewMode = 'tree' | 'list' | 'viewer';
 
 interface CategoryPageProps {
@@ -148,13 +148,13 @@ function CategoryContent({ params }: CategoryPageProps) {
       <div className="max-w-9xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className=" rounded-lg ">
           <div className="flex justify-between px-3 items-center">
-            <h1 className="text-2xl px-6 font-bold text-gray-900 mb-4 dark:text-gray-100">
+            <h1 className="text-2xl px-6 font-bold text-gray-900 mb-4 ">
               Category Details
             </h1>
             <div className="flex gap-2"></div>
           </div>
           <div className="flex gap-4">
-            <div className="bg-white shadow p-6 rounded-lg w-1/3 dark:bg-gray-800">
+            <div className="bg-white shadow p-6 rounded-lg w-1/3 ">
               {isLoading ? (
                 <div className="space-y-2">
                   {Array.from({ length: 8 }).map((_, i) => (
@@ -214,15 +214,15 @@ function CategoryContent({ params }: CategoryPageProps) {
                 </Tree>
               )}
             </div>
-            <div className="bg-white shadow rounded-lg w-full dark:bg-gray-800">
+            <div className="bg-white shadow rounded-lg w-full ">
               <div className="p-6">
-                <div className="bg-gray-50 rounded-lg p-4 min-h-[400px] dark:bg-gray-700">
+                <div className="bg-gray-50 rounded-lg p-4 min-h-[400px]">
                   {subData?.items ? (
                     <div className="space-y-2">
                       {/* Parent directory link */}
                       <div
                         onClick={handleGoToParent}
-                        className="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700"
+                        className="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer "
                       >
                         <span className="text-lg">📁</span>
                         <span className="font-medium text-gray-900">..</span>
@@ -323,7 +323,7 @@ function CategoryContent({ params }: CategoryPageProps) {
                               console.log('Unknown item type:', item);
                             }
                           }}
-                          className="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700    dark:text-gray-100"
+                          className="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer "
                         >
                           <span className="text-lg">
                             {item.type === 'folder'
@@ -332,7 +332,7 @@ function CategoryContent({ params }: CategoryPageProps) {
                                 ? '📄'
                                 : '📊'}
                           </span>
-                          <span className="font-medium text-gray-900 dark:text-gray-100">
+                          <span className="font-medium text-gray-900 ">
                             {item.name}
                           </span>
                           <span className="text-sm text-gray-500 ml-auto">
@@ -371,7 +371,7 @@ function CategoryContent({ params }: CategoryPageProps) {
 
 export default function CategoryPage({ params }: CategoryPageProps) {
   return (
-    <ReactQueryProvider locale="en">
+    <ReactQueryProvider>
       <CategoryContent params={params} />
     </ReactQueryProvider>
   );

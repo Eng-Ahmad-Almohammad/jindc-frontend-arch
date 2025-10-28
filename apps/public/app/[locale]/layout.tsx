@@ -7,8 +7,7 @@ import initTranslations from '@/app/i18n';
 import TranslationsProvider from '@/components/TranslationsProvider';
 import { Toaster } from 'react-hot-toast';
 import MainNavbar from '@/components/MainNavbar';
-import { ThemeProvider } from 'next-themes';
-
+import SidebarMenu from '@/components/Sidebar';
 const geistSans = Geist({
   variable: '--font-geist-sans',
   subsets: ['latin'],
@@ -41,21 +40,27 @@ export default async function RootLayout({
   const { resources } = await initTranslations(locale, i18nNamespaces);
 
   return (
-    <html lang={locale} dir={dir(locale)}>
+    <html
+      lang={locale}
+      dir={dir(locale)}
+      className={`${locale === 'ar' ? 'font-arabic' : 'font-english'}`}
+    >
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[var(--background)] min-h-screen`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased !bg-[#F8FAFC] min-h-screen`}
       >
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <TranslationsProvider
-            namespaces={i18nNamespaces}
-            locale={locale}
-            resources={resources}
-          >
-            <MainNavbar />
-            {children}
-            <Toaster />
-          </TranslationsProvider>
-        </ThemeProvider>
+        <TranslationsProvider
+          namespaces={i18nNamespaces}
+          locale={locale}
+          resources={resources}
+        >
+          <MainNavbar />
+          <div className="flex ">
+            <SidebarMenu />
+
+            <main className="flex-1">{children}</main>
+          </div>
+          <Toaster />
+        </TranslationsProvider>
       </body>
     </html>
   );

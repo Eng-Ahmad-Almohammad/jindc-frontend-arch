@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import LanguageChanger from '@/components/LanguageChanger';
 import DashboardList from '@/components/DashboardList';
 import DashboardViewer from '@/components/DashboardViewer';
 import CategoryCards from '@/components/CategoryCards';

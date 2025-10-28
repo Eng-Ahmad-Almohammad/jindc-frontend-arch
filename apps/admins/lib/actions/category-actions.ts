@@ -80,7 +80,7 @@ export interface CategoryContentsResponse {
     thumbnail_url?: string;
     created_at: string;
     updated_at: string;
-    metadata: any;
+    metadata: Record<string, unknown>;
   }>;
   total_count: number;
   counts: {
