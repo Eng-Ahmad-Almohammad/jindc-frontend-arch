@@ -1,0 +1,133 @@
+export interface GovernorateData {
+  nameAr: string;
+  nameEn: string;
+  area: number;
+  density: number;
+  births: number;
+  deaths: number;
+  males: number;
+  females: number;
+}
+
+export const governorateData: Record<string, GovernorateData> = {
+  'JO-AM': {
+    nameAr: 'عمان',
+    nameEn: 'Amman',
+    area: 7579,
+    density: 649.2,
+    births: 52,
+    deaths: 8,
+    males: 52,
+    females: 48,
+  },
+  'JO-IR': {
+    nameAr: 'إربد',
+    nameEn: 'Irbid',
+    area: 1572,
+    density: 1382.4,
+    births: 48,
+    deaths: 9,
+    males: 52,
+    females: 48,
+  },
+  'JO-MA': {
+    nameAr: 'المفرق',
+    nameEn: 'Mafraq',
+    area: 26551,
+    density: 25.4,
+    births: 45,
+    deaths: 11,
+    males: 52,
+    females: 48,
+  },
+  'JO-AZ': {
+    nameAr: 'الزرقاء',
+    nameEn: 'Zarqa',
+    area: 4761,
+    density: 352.0,
+    births: 51,
+    deaths: 7,
+    males: 53,
+    females: 47,
+  },
+  'JO-BA': {
+    nameAr: 'البلقاء',
+    nameEn: 'Balqa',
+    area: 1120,
+    density: 539.0,
+    births: 49,
+    deaths: 10,
+    males: 52,
+    females: 48,
+  },
+  'JO-MD': {
+    nameAr: 'مادبا',
+    nameEn: 'Madaba',
+    area: 940,
+    density: 247.1,
+    births: 50,
+    deaths: 9,
+    males: 52,
+    females: 48,
+  },
+  'JO-JA': {
+    nameAr: 'جرش',
+    nameEn: 'Jerash',
+    area: 410,
+    density: 709.8,
+    births: 47,
+    deaths: 10,
+    males: 52,
+    females: 48,
+  },
+  'JO-AJ': {
+    nameAr: 'عجلون',
+    nameEn: 'Ajloun',
+    area: 420,
+    density: 514.8,
+    births: 46,
+    deaths: 11,
+    males: 51,
+    females: 49,
+  },
+  'JO-KA': {
+    nameAr: 'الكرك',
+    nameEn: 'Karak',
+    area: 3495,
+    density: 111.2,
+    births: 44,
+    deaths: 12,
+    males: 52,
+    females: 48,
+  },
+  'JO-AT': {
+    nameAr: 'الطفيلة',
+    nameEn: 'Tafilah',
+    area: 2209,
+    density: 53.5,
+    births: 43,
+    deaths: 13,
+    males: 52,
+    females: 48,
+  },
+  'JO-MN': {
+    nameAr: 'معان',
+    nameEn: "Ma'an",
+    area: 32832,
+    density: 6.1,
+    births: 57,
+    deaths: 10,
+    males: 52,
+    females: 48,
+  },
+  'JO-AQ': {
+    nameAr: 'العقبة',
+    nameEn: 'Aqaba',
+    area: 6583,
+    density: 37.3,
+    births: 55,
+    deaths: 8,
+    males: 54,
+    females: 46,
+  },
+};

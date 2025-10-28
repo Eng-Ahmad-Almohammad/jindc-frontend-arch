@@ -26,7 +26,6 @@ export default function MainNavbar(): React.ReactElement {
   const [mounted, setMounted] = useState(false);
   const [fontScale, setFontScale] = useState(1);
   const [isHighContrast, setIsHighContrast] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isGrayscale, setIsGrayscale] = useState(false);
   useEffect(() => {
     // Apply font scale using CSS zoom for better layout stability
@@ -107,18 +106,6 @@ export default function MainNavbar(): React.ReactElement {
     }
   }, [isHighContrast, mounted]);
 
-  // Scroll event listener to change header background
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      const threshold = 100 * 100; // Change background after scrolling 100vh
-      setIsScrolled(scrollTop > threshold);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   const handleLanguageChange = () => {
     const newLocale = currentLocale === 'en' ? 'ar' : 'en';
 
@@ -168,18 +155,16 @@ export default function MainNavbar(): React.ReactElement {
       root.style.filter = 'none';
     }
 
-    // تنظيف عند فك المكون
     return () => {
       root.style.filter = 'none';
     };
   }, [isGrayscale, mounted]);
   if (!mounted) return <></>;
-  // أضف هذا السطر بدل الكود السابق تبع isHighContrast
   return (
     <div
-      className={`border-b h-[114px] flex flex-col border-gray-200 sticky top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-        isScrolled ? 'bg-white/95 backdrop-blur-sm shadow-lg' : 'bg-transparent'
-      }`}
+      className={
+        'border-b h-[114px] flex flex-col border-gray-200 top-0 left-0 right-0 z-50 transition-colors duration-300'
+      }
     >
       <div className="accessibility bg-[var(--accessibility)] px-9 py-2 h-[24px] flex items-center justify-end gap-5  ">
         {/* Accessibility icons */}

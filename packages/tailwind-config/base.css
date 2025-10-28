@@ -7,6 +7,52 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Arabic Fonts */
+@font-face {
+  font-family: 'GE SS Two';
+  src: url('/fonts/ge_ss_two/light.otf') format('opentype');
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GE SS Two';
+  src: url('/fonts/ge_ss_two/medium.otf') format('opentype');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GE SS Two';
+  src: url('/fonts/ge_ss_two/bold.otf') format('opentype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* English Fonts */
+@font-face {
+  font-family: 'Gotham';
+  src: url('/fonts/gotham/light.otf') format('opentype');
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gotham';
+  src: url('/fonts/gotham/book.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gotham';
+  src: url('/fonts/gotham/medium.otf') format('opentype');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gotham';
+  src: url('/fonts/gotham/bold.otf') format('opentype');
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   --background: #f9fafb;
   --foreground: oklch(0.145 0 0);
@@ -43,6 +89,8 @@
   --sidebar-ring: oklch(0.708 0 0);
   --accessibility: #f3f4f6;
   --accessibility-foreground: #111827;
+  --font-english: 'Gotham', sans-serif;
+  --font-arabic: 'GE SS Two', sans-serif;
 }
 
 .dark {
@@ -80,7 +128,8 @@
   --sidebar-ring: oklch(0.439 0 0);
   --accessibility: #374151;
   --accessibility-foreground: #f9fafb;
-  
+  --font-english: 'Gotham', sans-serif;
+  --font-arabic: 'GE SS Two', sans-serif;
 }
 
 @theme inline {
@@ -130,6 +179,8 @@
   --color-brand-700: #1d4ed8;
   --color-brand-800: #1e40af;
   --color-brand-900: #1e3a8a;
+  --font-english: var(--font-english);
+  --font-arabic: var(--font-arabic);
 }
 
 @layer base {
@@ -138,5 +189,11 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  .font-arabic {
+    font-family: var(--font-arabic);
+  }
+  .font-english {
+    font-family: var(--font-english);
   }
 }

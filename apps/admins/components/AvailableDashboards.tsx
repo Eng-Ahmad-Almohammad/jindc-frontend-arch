@@ -56,7 +56,10 @@ export default function AvailableDashboards() {
 
   const handlePublish = async (dashboard: AvailableDashboard) => {
     try {
-      await publishMutation.mutateAsync(dashboard.id);
+      await publishMutation.mutateAsync({
+        superset_id: dashboard.id,
+        category: '', // TODO: Add category selection dialog
+      });
       toast.success(
         `Dashboard "${dashboard.dashboard_title}" published successfully!`
       );

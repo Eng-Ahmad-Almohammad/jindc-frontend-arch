@@ -1,5 +1,5 @@
 'use client';
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Tree } from 'react-arborist';
 import { useCategoryContents } from '@/lib/hooks/useCategoryContents';
 import type { CategoryNode } from '@/lib/types/category';
@@ -15,8 +15,7 @@ import { Input } from '@jindc/ui/components/input';
 import { Button } from '@jindc/ui/components/button';
 import { Textarea } from '@jindc/ui/components/textarea';
 import { useCategoryTree } from '@/lib/hooks/useCategoryTree';
-import { ChevronDown, Folder, FolderPlus } from 'lucide-react';
-import { FilePlus2 } from 'lucide-react';
+import { ChevronDown, FolderPlus } from 'lucide-react';
 import AddFileDialog from '../dialogs/Dialogs';
 import { Label } from '@jindc/ui/components/label';
 import { useCreateCategory } from '@/lib/hooks/useCategoryChildren';
@@ -38,13 +37,8 @@ export default function CategoryPage({ params }: CategoryPageProps) {
   const descriptionRef = useRef<HTMLTextAreaElement>(null);
   const { mutateAsync: createCategory, isPending: isCreating } =
     useCreateCategory();
-  const {
-    data: subData,
-    isLoading: isSubLoading,
-    isError: isSubError,
-    error: subError,
-  } = useCategoryContents(subCategoryId);
-  console.log(data);
+  const { data: subData } = useCategoryContents(subCategoryId);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const getIcon = (nodeOrItem: any) => {
     const isOpen = nodeOrItem?.isOpen;
     if (!isOpen) {
@@ -90,19 +84,20 @@ export default function CategoryPage({ params }: CategoryPageProps) {
         return '';
     }
   };
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const handleFolderClick = (nodeOrItem: any, id: string) => {
     if (nodeOrItem?.data?.type === 'folder') {
       setSubCategoryId(id);
     }
   };
   const handleGoToParent = () => {
-    const crumbs = (subData as any)?.breadcrumbs ?? [];
+    const crumbs = subData?.breadcrumbs ?? [];
     if (Array.isArray(crumbs) && crumbs.length >= 2) {
       const parentId = crumbs[crumbs.length - 2]?.id;
       if (parentId) setSubCategoryId(parentId as string);
       return;
     }
-    const parentFallback = (subData as any)?.category?.parent;
+    const parentFallback = subData?.category?.parent;
     if (parentFallback) setSubCategoryId(parentFallback as string);
   };
   const handleAddFolder = async () => {
@@ -118,7 +113,7 @@ export default function CategoryPage({ params }: CategoryPageProps) {
       if (nameRef.current) nameRef.current.value = '';
       if (descriptionRef.current) descriptionRef.current.value = '';
       setIsAddFolderOpen(false);
-    } catch (_e) {
+    } catch {
       // keep dialog open on error
     }
   };
@@ -176,10 +171,7 @@ export default function CategoryPage({ params }: CategoryPageProps) {
                   </DialogClose>
                 </DialogContent>
               </Dialog>
-              <AddFileDialog
-                categoryId={String(subCategoryId)}
-                categoryName={(subData as any)?.category?.name ?? ''}
-              />
+              <AddFileDialog categoryId={String(subCategoryId)} />
             </div>
           </div>
           <div className="flex gap-4">
@@ -341,7 +333,7 @@ export default function CategoryPage({ params }: CategoryPageProps) {
                       </div>
 
                       {/* Folder contents */}
-                      {(subData?.items || []).map((item: any) => (
+                      {(subData?.items || []).map((item) => (
                         <div
                           key={item.id}
                           onClick={() => {

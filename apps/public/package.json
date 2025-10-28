@@ -19,7 +19,6 @@
     "highcharts-react-official": "^3.2.3",
     "react-flexmonster": "latest",
     "@jindc/ui": "workspace:*",
-    "maplibre-gl": "^5.8.0",
     "echarts": "6.0.0"
   },
   "devDependencies": {

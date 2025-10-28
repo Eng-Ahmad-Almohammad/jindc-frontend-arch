@@ -8,7 +8,8 @@
     {
       "type": "Feature",
       "properties": {
-        "shapeName": "Ma'an",
+        "shapeNameEn": "Ma'an",
+        "shapeNameAr": "معان",
         "shapeISO": "JO-MN",
         "shapeID": "50493656B90517147106903",
         "shapeGroup": "JOR",
@@ -117,7 +118,8 @@
     {
       "type": "Feature",
       "properties": {
-        "shapeName": "Karak",
+        "shapeNameEn": "Karak",
+        "shapeNameAr": "الكرك",
         "shapeISO": "JO-KA",
         "shapeID": "50493656B94904250637342",
         "shapeGroup": "JOR",
@@ -236,7 +238,8 @@
     {
       "type": "Feature",
       "properties": {
-        "shapeName": "Madaba",
+        "shapeNameEn": "Madaba",
+        "shapeNameAr": "مأدبا",
         "shapeISO": "JO-MD",
         "shapeID": "50493656B40052368003294",
         "shapeGroup": "JOR",
@@ -316,7 +319,8 @@
     {
       "type": "Feature",
       "properties": {
-        "shapeName": "Balqa",
+        "shapeNameEn": "Balqa",
+        "shapeNameAr": "البلقاء",
         "shapeISO": "JO-BA",
         "shapeID": "50493656B62478729305943",
         "shapeGroup": "JOR",
@@ -432,7 +436,8 @@
     {
       "type": "Feature",
       "properties": {
-        "shapeName": "Jerash",
+        "shapeNameEn": "Jerash",
+        "shapeNameAr": "جرش",
         "shapeISO": "JO-JA",
         "shapeID": "50493656B9527447842434",
         "shapeGroup": "JOR",
@@ -513,7 +518,8 @@
     {
       "type": "Feature",
       "properties": {
-        "shapeName": "Ajloun",
+        "shapeNameEn": "Ajloun",
+        "shapeNameAr": "عجلون",
         "shapeISO": "JO-AJ",
         "shapeID": "50493656B18053261503870",
         "shapeGroup": "JOR",
@@ -584,7 +590,8 @@
     {
       "type": "Feature",
       "properties": {
-        "shapeName": "Irbid",
+        "shapeNameEn": "Irbid",
+        "shapeNameAr": "إربد",
         "shapeISO": "JO-IR",
         "shapeID": "50493656B72492647240238",
         "shapeGroup": "JOR",
@@ -749,7 +756,8 @@
     {
       "type": "Feature",
       "properties": {
-        "shapeName": "Mafraq",
+        "shapeNameEn": "Mafraq",
+        "shapeNameAr": "المفرق",
         "shapeISO": "JO-MA",
         "shapeID": "50493656B24919758862355",
         "shapeGroup": "JOR",
@@ -888,7 +896,8 @@
     {
       "type": "Feature",
       "properties": {
-        "shapeName": "Tafilah",
+        "shapeNameEn": "Tafilah",
+        "shapeNameAr": "الطفيلة",
         "shapeISO": "JO-AT",
         "shapeID": "50493656B42397385377058",
         "shapeGroup": "JOR",
@@ -998,7 +1007,8 @@
     {
       "type": "Feature",
       "properties": {
-        "shapeName": "Aqaba",
+        "shapeNameEn": "Aqaba",
+        "shapeNameAr": "العقبة",
         "shapeISO": "JO-AQ",
         "shapeID": "50493656B99764555865464",
         "shapeGroup": "JOR",
@@ -1119,7 +1129,8 @@
     {
       "type": "Feature",
       "properties": {
-        "shapeName": "Amman",
+        "shapeNameEn": "Amman",
+        "shapeNameAr": "عمّان",
         "shapeISO": "JO-AM",
         "shapeID": "50493656B53844896346683",
         "shapeGroup": "JOR",
@@ -1269,7 +1280,8 @@
     {
       "type": "Feature",
       "properties": {
-        "shapeName": "Zarqa",
+        "shapeNameEn": "Zarqa",
+        "shapeNameAr": "الزرقاء",
         "shapeISO": "JO-AZ",
         "shapeID": "50493656B99152079712432",
         "shapeGroup": "JOR",

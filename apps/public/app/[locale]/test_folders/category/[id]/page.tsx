@@ -13,7 +13,7 @@ import DashboardViewer from '@/components/DashboardViewer';
 import { PublishedDashboard } from '@/lib/types/dashboard';
 import { getPublishedDashboard } from '@/lib/actions/dashboard-actions';
 import { useRouter } from 'next/navigation';
-import { ReactQueryProvider } from '../../../../components/ReactQueryProvider';
+import { ReactQueryProvider } from '@/components/ReactQueryProvider';
 type ViewMode = 'tree' | 'list' | 'viewer';
 
 interface CategoryPageProps {
@@ -371,7 +371,7 @@ function CategoryContent({ params }: CategoryPageProps) {
 
 export default function CategoryPage({ params }: CategoryPageProps) {
   return (
-    <ReactQueryProvider locale="en">
+    <ReactQueryProvider>
       <CategoryContent params={params} />
     </ReactQueryProvider>
   );

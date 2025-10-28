@@ -41,7 +41,11 @@ export default async function RootLayout({
   const { resources } = await initTranslations(locale, i18nNamespaces);
 
   return (
-    <html lang={locale} dir={dir(locale)}>
+    <html
+      lang={locale}
+      dir={dir(locale)}
+      className={`${locale === 'ar' ? 'font-arabic' : 'font-english'}`}
+    >
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[var(--background)] min-h-screen`}
       >

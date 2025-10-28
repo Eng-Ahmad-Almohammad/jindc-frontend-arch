@@ -1,2 +1,4 @@
 @import '@jindc/tailwind-config/base.css';
 @import 'flexmonster/flexmonster.css';
+@import 'maplibre-gl/dist/maplibre-gl.css';
+
