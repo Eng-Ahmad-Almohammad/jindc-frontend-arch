@@ -1,6 +1,7 @@
 'use client';
 import React, { useRef, useState } from 'react';
 import { Tree } from 'react-arborist';
+import type { NodeApi } from 'react-arborist';
 import { useCategoryContents } from '@/lib/hooks/useCategoryContents';
 import type { CategoryNode } from '@/lib/types/category';
 import {
@@ -20,6 +21,7 @@ import AddFileDialog from '../dialogs/Dialogs';
 import { Label } from '@jindc/ui/components/label';
 import { useCreateCategory } from '@/lib/hooks/useCategoryChildren';
 import { ChevronRight } from 'lucide-react';
+import { useToastHttpHandler } from '@/lib/hooks/useToastHttpHandler';
 
 interface CategoryPageProps {
   params: Promise<{
@@ -31,21 +33,35 @@ interface CategoryPageProps {
 export default function CategoryPage({ params }: CategoryPageProps) {
   const { id } = React.use(params);
   const { data, isLoading, isError, error } = useCategoryTree(id);
+  const { handleException } = useToastHttpHandler();
   const [subCategoryId, setSubCategoryId] = useState(id);
   const [isAddFolderOpen, setIsAddFolderOpen] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
   const descriptionRef = useRef<HTMLTextAreaElement>(null);
   const { mutateAsync: createCategory, isPending: isCreating } =
     useCreateCategory();
-  const { data: subData } = useCategoryContents(subCategoryId);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const getIcon = (nodeOrItem: any) => {
+  const {
+    data: subData,
+    isLoading: isSubLoading,
+    isError: isSubError,
+    error: subError,
+  } = useCategoryContents(subCategoryId);
+  console.log(data);
+  type ItemType = 'folder' | 'dataset' | 'dashboard';
+  type ExtendedCategoryNode = CategoryNode & {
+    type?: ItemType;
+    counts?: { total?: number };
+    metadata?: { descendants_count?: { folders?: number } };
+    updated_at?: string;
+  };
+  const getIcon = (nodeOrItem: NodeApi<ExtendedCategoryNode>) => {
     const isOpen = nodeOrItem?.isOpen;
     if (!isOpen) {
       return (
         <div className="flex items-center gap-2">
           <div className="w-4 h-4">
-            {nodeOrItem?.data?.counts?.total > 0 && <ChevronRight size={16} />}
+            {typeof nodeOrItem?.data?.counts?.total === 'number' &&
+              nodeOrItem.data.counts.total > 0 && <ChevronRight size={16} />}
           </div>
           {nodeOrItem?.data?.type === 'folder'
             ? '📂'
@@ -60,7 +76,8 @@ export default function CategoryPage({ params }: CategoryPageProps) {
       return (
         <div className="flex items-center gap-2">
           <div className="w-4 h-4">
-            {nodeOrItem?.data?.counts?.total > 0 && <ChevronDown size={16} />}
+            {typeof nodeOrItem?.data?.counts?.total === 'number' &&
+              nodeOrItem.data.counts.total > 0 && <ChevronDown size={16} />}
           </div>
           {nodeOrItem?.data?.type === 'folder'
             ? '📂'
@@ -72,33 +89,40 @@ export default function CategoryPage({ params }: CategoryPageProps) {
         </div>
       );
     }
-    const type = nodeOrItem?.data?.type ?? nodeOrItem?.type;
-    switch (type) {
-      case 'folder':
-        return '📂';
-      case 'dataset':
-        return '📄';
-      case 'dashboard':
-        return '📊';
-      default:
-        return '';
-    }
   };
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const handleFolderClick = (nodeOrItem: any, id: string) => {
+  const handleFolderClick = (
+    nodeOrItem: NodeApi<ExtendedCategoryNode>,
+    id: string
+  ) => {
     if (nodeOrItem?.data?.type === 'folder') {
       setSubCategoryId(id);
     }
   };
   const handleGoToParent = () => {
-    const crumbs = subData?.breadcrumbs ?? [];
+    const crumbs =
+      typeof subData === 'object' &&
+      subData !== null &&
+      'breadcrumbs' in subData &&
+      Array.isArray((subData as { breadcrumbs?: unknown }).breadcrumbs)
+        ? (subData as { breadcrumbs: Array<{ id?: string | number }> })
+            .breadcrumbs
+        : [];
     if (Array.isArray(crumbs) && crumbs.length >= 2) {
       const parentId = crumbs[crumbs.length - 2]?.id;
-      if (parentId) setSubCategoryId(parentId as string);
+      if (parentId !== undefined) setSubCategoryId(String(parentId));
       return;
     }
-    const parentFallback = subData?.category?.parent;
-    if (parentFallback) setSubCategoryId(parentFallback as string);
+    const parentFallback =
+      typeof subData === 'object' &&
+      subData !== null &&
+      'category' in subData &&
+      subData.category &&
+      typeof (subData as { category?: { parent?: string | number } })
+        .category === 'object'
+        ? (subData as { category?: { parent?: string | number } }).category
+            ?.parent
+        : undefined;
+    if (parentFallback !== undefined) setSubCategoryId(String(parentFallback));
   };
   const handleAddFolder = async () => {
     const name = nameRef.current?.value?.trim() ?? '';
@@ -113,7 +137,8 @@ export default function CategoryPage({ params }: CategoryPageProps) {
       if (nameRef.current) nameRef.current.value = '';
       if (descriptionRef.current) descriptionRef.current.value = '';
       setIsAddFolderOpen(false);
-    } catch {
+    } catch (_e) {
+      handleException(_e);
       // keep dialog open on error
     }
   };
@@ -192,7 +217,7 @@ export default function CategoryPage({ params }: CategoryPageProps) {
               ) : (
                 <Tree
                   key={id}
-                  data={data?.items as CategoryNode[]}
+                  data={data?.items as unknown as ExtendedCategoryNode[]}
                   openByDefault={false}
                   childrenAccessor="items"
                   rowHeight={40}
@@ -221,7 +246,7 @@ export default function CategoryPage({ params }: CategoryPageProps) {
                       <span
                         onClick={() => {
                           node.toggle();
-                          handleFolderClick(node, node.data?.id as string);
+                          handleFolderClick(node, String(node.data?.id));
                         }}
                         className="flex items-center gap-2  py-1 cursor-pointer hover:text-blue-600 transition-colors"
                       >
@@ -230,86 +255,6 @@ export default function CategoryPage({ params }: CategoryPageProps) {
                           {node.data.name}
                         </span>
                       </span>
-
-                      {/* زر إضافة عقدة فرعية */}
-                      {/* {node.data?.type === 'folder' && (
-                        <div className="flex items-center gap-2 p-1">
-                          <Dialog>
-                            <DialogTrigger asChild>
-                              <button>
-                                <FolderPlus size={16} />
-                              </button>
-                            </DialogTrigger>
-                            <DialogContent>
-                              <DialogHeader>
-                                <DialogTitle>Add Folder</DialogTitle>
-                              </DialogHeader>
-
-                              <div className="flex flex-col gap-3">
-                                <div className="flex flex-col gap-1">
-                                  <Label htmlFor="name">Name</Label>
-                                  <Input
-                                    id="name"
-                                    name="name"
-                                    placeholder="Name"
-                                    type="text"
-                                  />
-                                </div>
-                                <div className="flex flex-col gap-2">
-                                  <Label htmlFor="description">
-                                    Description
-                                  </Label>
-                                  <Textarea
-                                    id="description"
-                                    name="description"
-                                    placeholder="Description"
-                                  />
-                                </div>
-                              </div>
-                              <Button
-                                variant="default"
-                                onClick={handleAddFolder}
-                              >
-                                Add
-                              </Button>
-                              <DialogClose asChild>
-                                <Button variant="outline">Close</Button>
-                              </DialogClose>
-                            </DialogContent>
-                          </Dialog>
-                          <Dialog>
-                            <DialogTrigger asChild>
-                              <button className="cursor-pointer">
-                                <FilePlus2 size={16} />
-                              </button>
-                            </DialogTrigger>
-                            <DialogContent>
-                              <DialogHeader>
-                                <DialogTitle>Add Subfolder</DialogTitle>
-                              </DialogHeader>
-
-                              <div className="flex flex-col gap-3">
-                                <div className="flex flex-col gap-1">
-                                  <label htmlFor="name">Name</label>
-                                  <Input id="name" placeholder="Name" />
-                                </div>
-                                <div className="flex flex-col gap-2">
-                                  <label htmlFor="description">
-                                    Description
-                                  </label>
-                                  <Textarea
-                                    id="description"
-                                    placeholder="Description"
-                                  />
-                                </div>
-                              </div>
-                              <DialogClose asChild>
-                                <Button variant="outline">Close</Button>
-                              </DialogClose>
-                            </DialogContent>
-                          </Dialog>
-                        </div>
-                      )} */}
                     </div>
                   )}
                 </Tree>
@@ -318,7 +263,28 @@ export default function CategoryPage({ params }: CategoryPageProps) {
             <div className="bg-white shadow rounded-lg w-full">
               <div className="p-6">
                 <div className="bg-gray-50 rounded-lg p-4 min-h-[400px]">
-                  {subData?.items ? (
+                  {isSubLoading ? (
+                    <div className="flex items-center justify-center h-full">
+                      <div className="text-center">
+                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-4"></div>
+                        <p className="text-gray-500">
+                          Loading folder contents...
+                        </p>
+                      </div>
+                    </div>
+                  ) : isSubError ? (
+                    <div className="flex items-center justify-center h-full">
+                      <div className="text-center">
+                        <div className="text-4xl mb-4">⚠️</div>
+                        <p className="text-lg font-medium text-red-600 mb-2">
+                          Failed to load folder contents
+                        </p>
+                        <p className="text-sm text-gray-500">
+                          {String(subError)}
+                        </p>
+                      </div>
+                    </div>
+                  ) : subData?.items ? (
                     <div className="space-y-2">
                       {/* Parent directory link */}
                       <div
@@ -333,37 +299,38 @@ export default function CategoryPage({ params }: CategoryPageProps) {
                       </div>
 
                       {/* Folder contents */}
-                      {(subData?.items || []).map((item) => (
-                        <div
-                          key={item.id}
-                          onClick={() => {
-                            if (item.type === 'folder') {
-                              handleFolderClick(item, item.id as string);
-                              setSubCategoryId(item.id as string);
-                            }
-                          }}
-                          className="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"
-                        >
-                          <span className="text-lg">
-                            {item.type === 'folder'
-                              ? '📂'
-                              : item.type === 'dataset'
-                                ? '📄'
-                                : '📊'}
-                          </span>
-                          <span className="font-medium text-gray-900">
-                            {item.name}
-                          </span>
-                          <span className="text-sm text-gray-500 ml-auto">
-                            {item.type === 'folder'
-                              ? `${item?.metadata?.descendants_count?.folders ?? 0} subfolders`
-                              : item.type}
-                          </span>
-                          <span className="text-sm text-gray-500 ml-4">
-                            {item.updated_at}
-                          </span>
-                        </div>
-                      ))}
+                      {(subData?.items || []).map(
+                        (item: ExtendedCategoryNode) => (
+                          <div
+                            key={item.id}
+                            onClick={() => {
+                              if (item.type === 'folder') {
+                                setSubCategoryId(String(item.id));
+                              }
+                            }}
+                            className="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"
+                          >
+                            <span className="text-lg">
+                              {item.type === 'folder'
+                                ? '📂'
+                                : item.type === 'dataset'
+                                  ? '📄'
+                                  : '📊'}
+                            </span>
+                            <span className="font-medium text-gray-900">
+                              {item.name}
+                            </span>
+                            <span className="text-sm text-gray-500 ml-auto">
+                              {item.type === 'folder'
+                                ? `${item?.metadata?.descendants_count?.folders ?? 0} subfolders`
+                                : item.type}
+                            </span>
+                            <span className="text-sm text-gray-500 ml-4">
+                              {item.updated_at}
+                            </span>
+                          </div>
+                        )
+                      )}
                     </div>
                   ) : (
                     <div className="flex items-center justify-center h-full text-gray-500">

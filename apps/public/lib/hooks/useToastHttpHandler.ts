@@ -21,7 +21,6 @@ interface HandleResponseOptions {
   on400FieldMap?: {
     english_name?: { existsKey: string };
     arabic_name?: { existsKey: string };
-    service_id?: { notExistsKey: string };
   };
   setFormErrors?: FormErrorSetter;
   // Success handling
@@ -52,18 +51,16 @@ export function useToastHttpHandler() {
   }
 
   function handleResponseLike(
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    response: { status?: number; error?: any } | Response | HttpErrorPayload,
+    response:
+      | { status?: number; error?: Record<string, unknown> | null }
+      | Response
+      | HttpErrorPayload,
     opts: HandleResponseOptions = {}
   ) {
+    const respObj = response as Record<string, unknown> | null;
     const status =
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      typeof (response as any)?.status === 'number'
-        ? // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          (response as any).status
-        : undefined;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const payloadError = (response as any)?.error as HttpErrorPayload['error'];
+      typeof respObj?.status === 'number' ? respObj.status : undefined;
+    const payloadError = (respObj?.error ?? null) as HttpErrorPayload['error'];
 
     if (status === 401) {
       if (opts.on401RedirectToLogout !== false) router.push('/logout');
@@ -88,30 +85,19 @@ export function useToastHttpHandler() {
         const fieldMap = opts.on400FieldMap;
         const formErrors: Record<string, { _errors: string[] }> = {};
 
-        const englishExists =
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          (payloadError as any)?.english_name?.[0]?.includes?.('exists');
-        if (englishExists && fieldMap.english_name?.existsKey) {
-          formErrors['nameEn'] = {
-            _errors: [t(fieldMap.english_name.existsKey)],
-          };
-        }
+        type ErrorFields = {
+          english_name?: unknown[];
+          arabic_name?: unknown[];
+        };
+        const errorObj = (payloadError ?? null) as Partial<ErrorFields> | null;
 
         const arabicExists =
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          (payloadError as any)?.arabic_name?.[0]?.includes?.('exists');
+          Array.isArray(errorObj?.arabic_name) &&
+          typeof errorObj.arabic_name[0] === 'string' &&
+          (errorObj.arabic_name[0] as string).includes('exists');
         if (arabicExists && fieldMap.arabic_name?.existsKey) {
           formErrors['nameAr'] = {
             _errors: [t(fieldMap.arabic_name.existsKey)],
-          };
-        }
-
-        const serviceNotExists =
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          (payloadError as any)?.service_id?.[0]?.includes?.('does not exist');
-        if (serviceNotExists && fieldMap.service_id?.notExistsKey) {
-          formErrors['isActive'] = {
-            _errors: [t(fieldMap.service_id.notExistsKey)],
           };
         }
 
@@ -159,9 +145,11 @@ export function useToastHttpHandler() {
   }
 
   function handleException(e: unknown) {
+    const maybeObj = e as Record<string, unknown> | null;
     const message =
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      typeof (e as any)?.message === 'string' ? (e as any).message : undefined;
+      typeof maybeObj?.message === 'string'
+        ? (maybeObj.message as string)
+        : undefined;
     if (message && (message.includes('fetch') || message.includes('Network'))) {
       showToast(
         'error',

@@ -80,8 +80,7 @@ export interface CategoryContentsResponse {
     thumbnail_url?: string;
     created_at: string;
     updated_at: string;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    metadata: any;
+    metadata: Record<string, unknown>;
   }>;
   total_count: number;
   counts: {

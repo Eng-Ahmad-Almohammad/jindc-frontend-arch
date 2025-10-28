@@ -91,6 +91,44 @@
   --accessibility-foreground: #111827;
   --font-english: 'Gotham', sans-serif;
   --font-arabic: 'GE SS Two', sans-serif;
+
+  /* Brand Colors */
+  --brand-primary: #204090;
+  --brand-steel: #304080;
+  --brand-navy: #304090;
+
+  /* Neutral Colors */
+  --neutral-white: #ffffff;
+  --neutral-light-grey: #f8f8f8;
+  --neutral-border-grey: #d1d1d1;
+  --neutral-rich-black: #010100;
+  --neutral-silver-gray: #a0a0b0;
+  --neutral-light-silver: #d0d0e0;
+  --neutral-dark-neutral: #304060;
+  --neutral-alt-dark-neutral: #304070;
+  --neutral-light-blue: #eff6ff;
+  --neutral-dark-blue: #d4e7ff;
+  --neutral-dark-gray: #e5e7eb;
+
+  /* Feedback Colors */
+  --feedback-error: #f10100;
+  --feedback-error-bg: #f07070;
+  --feedback-success: #40c080;
+  --feedback-info: #5e718a;
+  --feedback-warning: #f0f100;
+
+/*blue colors*/
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-200: #bfdbfe;
+  --blue-300: #93c5fd;
+  --blue-400: #60a5fa;
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  --blue-800: #1e40af;
+  --blue-900: #1e3a8a;
+  --blue-950:  #1C398E;
 }
 
 .dark {
@@ -169,16 +207,43 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --color-brand-50: #eff6ff;
-  --color-brand-100: #dbeafe;
-  --color-brand-200: #bfdbfe;
-  --color-brand-300: #93c5fd;
-  --color-brand-400: #60a5fa;
-  --color-brand-500: #3b82f6;
-  --color-brand-600: #2563eb;
-  --color-brand-700: #1d4ed8;
-  --color-brand-800: #1e40af;
-  --color-brand-900: #1e3a8a;
+      --color-blue-50: var(--blue-50);
+  --color-blue-100: var(--blue-100);
+  --color-blue-200: var(--blue-200);
+  --color-blue-300: var(--blue-300);
+  --color-blue-400: var(--blue-400);
+  --color-blue-500: var(--blue-500);
+  --color-blue-600: var(--blue-600);
+  --color-blue-700: var(--blue-700);
+  --color-blue-800: var(--blue-800);
+  --color-blue-900: var(--blue-900);
+  --color-blue-950: var(--blue-950);
+
+  /* Brand Colors */
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-steel: var(--brand-steel);
+  --color-brand-navy: var(--brand-navy);
+
+  /* Neutral Colors */
+  --color-neutral-white: var(--neutral-white);
+  --color-neutral-light-grey: var(--neutral-light-grey);
+  --color-neutral-border-grey: var(--neutral-border-grey);
+  --color-neutral-rich-black: var(--neutral-rich-black);
+  --color-neutral-silver-gray: var(--neutral-silver-gray);
+  --color-neutral-light-silver: var(--neutral-light-silver);
+  --color-neutral-dark-neutral: var(--neutral-dark-neutral);
+  --color-neutral-alt-dark-neutral: var(--neutral-alt-dark-neutral);
+  --color-neutral-light-blue: var(--neutral-light-blue);
+  --color-neutral-dark-blue: var(--neutral-dark-blue);
+  --color-neutral-dark-gray: var(--neutral-dark-gray);
+
+  /* Feedback Colors */
+  --color-feedback-error: var(--feedback-error);
+  --color-feedback-error-bg: var(--feedback-error-bg);
+  --color-feedback-success: var(--feedback-success);
+  --color-feedback-info: var(--feedback-info);
+  --color-feedback-warning: var(--feedback-warning);
+/*font */
   --font-english: var(--font-english);
   --font-arabic: var(--font-arabic);
 }
@@ -195,5 +260,10 @@
   }
   .font-english {
     font-family: var(--font-english);
+  }
+}
+@layer components {
+  .no-margin-spans > span {
+    @apply m-0;
   }
 }
