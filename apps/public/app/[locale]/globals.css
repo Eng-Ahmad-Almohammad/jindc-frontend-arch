@@ -9,3 +9,6 @@
   padding-left: 5px !important;
   padding-right: 5px !important;
 }
+.highcharts-container {
+  height: 250px !important;
+}

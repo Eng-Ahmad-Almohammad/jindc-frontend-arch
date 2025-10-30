@@ -158,7 +158,7 @@ export function JordanMap({
 
   // Theme colors
   const theme = {
-    background: isDark ? '#1F2937' : '#F8FAFC', // Dark gray vs light gray
+    background: isDark ? '#1F2937' : '#F1F5F9', // Dark gray vs light gray
     jordanFill: isDark ? fillColor : fillColor, // Lighter blue for dark mode
     borderColor: isDark ? '#1F2937' : '#000000', // Dark gray vs black
     shadowColor: isDark ? '#000000' : '#000000', // Black for both
