@@ -8,6 +8,7 @@ import TranslationsProvider from '@/components/TranslationsProvider';
 import { Toaster } from 'react-hot-toast';
 import MainNavbar from '@/components/MainNavbar';
 import SidebarMenu from '@/components/Sidebar';
+import Footer from '@/components/Footer';
 const geistSans = Geist({
   variable: '--font-geist-sans',
   subsets: ['latin'],
@@ -27,7 +28,7 @@ export function generateStaticParams() {
   return i18nConfig.locales.map((locale) => ({ locale }));
 }
 
-const i18nNamespaces = ['common', 'layout'];
+const i18nNamespaces = ['common', 'layout', 'homepage'];
 
 export default async function RootLayout({
   children,
@@ -59,6 +60,7 @@ export default async function RootLayout({
 
             <main className="flex-1">{children}</main>
           </div>
+          <Footer />
           <Toaster />
         </TranslationsProvider>
       </body>

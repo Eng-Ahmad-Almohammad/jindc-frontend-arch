@@ -41,6 +41,15 @@ importers:
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
+      highcharts:
+        specifier: ^12.4.0
+        version: 12.4.0
+      highcharts-3d:
+        specifier: ^0.1.7
+        version: 0.1.7
+      highcharts-react-official:
+        specifier: ^3.2.3
+        version: 3.2.3(highcharts@12.4.0)(react@19.1.0)
       i18next:
         specifier: ^25.5.2
         version: 25.6.0(typescript@5.9.3)
@@ -2773,6 +2782,10 @@ packages:
   hasown@2.0.2:
     resolution: {integrity: sha512-0hJU9SCPvmMzIBdZFqNPXWa6dqh7WdH0cII9y+CyS8rG3nL48Bclra9HmKhVVUHyPWNH5Y7xDwAB7bfgSjkUMQ==}
     engines: {node: '>= 0.4'}
+
+  highcharts-3d@0.1.7:
+    resolution: {integrity: sha512-7rdMe0rUy9df0ePd79sRJNsgm7ZFXRlU2cz7DZHGO49kKFX5JyJTZUAF5olzEy/Ij90XeqGwhwWLPJTt1tTXqQ==}
+    deprecated: this package has been deprecated, just import modules from the highcharts folder
 
   highcharts-react-official@3.2.3:
     resolution: {integrity: sha512-2gL8bVGe6Pf75tSe6IB5Ucd0nIOJX7ZrpttQBZVrjN2J9StdVZ12aOinXHIOFvlc6EzP8CbN13WS8NUq+9mptA==}
@@ -7349,6 +7362,8 @@ snapshots:
   hasown@2.0.2:
     dependencies:
       function-bind: 1.1.2
+
+  highcharts-3d@0.1.7: {}
 
   highcharts-react-official@3.2.3(highcharts@12.4.0)(react@19.1.0):
     dependencies:

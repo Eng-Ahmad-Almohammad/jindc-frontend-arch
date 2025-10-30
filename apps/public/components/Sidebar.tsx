@@ -20,7 +20,7 @@ export default function SidebarMenu() {
         />
       )}
 
-      <div className="flex h-[86.2vh] rounded-md pt-1 absolute z-50">
+      <div className="flex h-[90%] rounded-md pt-1 absolute z-50">
         <Sidebar
           collapsed={collapsed}
           className="bg-white rounded-md shadow-md overflow-hidden s !w-[60px]"
@@ -72,9 +72,9 @@ export default function SidebarMenu() {
                   <div className="flex items-center gap-2">
                     {t('sidebar.topics')}
                     <Image
-                      src="/arrowRight01.png"
-                      width={20}
-                      height={20}
+                      src="/blackLeftArrow.png"
+                      width={12}
+                      height={12}
                       alt="Arrow"
                     />
                   </div>

@@ -23,7 +23,7 @@ const JordanMap = dynamic(
 );
 
 export default function Home() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation('homepage');
   const language = i18n.language as 'en' | 'ar';
   const [selectedGovernorate, setSelectedGovernorate] = useState<string | null>(
     null
@@ -53,79 +53,82 @@ export default function Home() {
 
   return (
     <div
-      className="min-h-screen"
-      style={{
-        background: 'linear-gradient(270deg, #F8FAFC 0%, #F1F5F9 100%)',
-      }}
+      className="min-h-screen w-[90%] mx-auto"
+      // style={{
+      //   background: 'linear-gradient(270deg, #F8FAFC 0%, #F1F5F9 100%)',
+      // }}
     >
       {/* Header Section */}
-      <header className="bg-gradient-to-r from-blue-600 to-blue-700 py-8 px-6">
-        <div className="max-w-7xl mx-auto text-center">
+      <header className=" pt-8 px-6">
+        <div className="max-w-7xl mx-auto">
           <h1
-            className="text-3xl md:text-4xl font-bold text-white mb-2"
+            className="text-3xl md:text-4xl font-bold text-brand-steel mb-2"
             dir="rtl"
           >
-            مرحبا بكم في مركز البيانات الوطني التفاعلي
+            {t('welcome')}
           </h1>
-          <p className="text-lg text-blue-100" dir="rtl">
-            اكتشف أحدث البيانات والإحصائيات الرسمية للمملكة الأردنية الهاشمية
-          </p>
+          {/* <p className="text-lg text-brand-steel" dir="rtl">
+            {t('description')}
+          </p> */}
         </div>
       </header>
-
-      {/* Search Bar */}
-      <section className="bg-white shadow-sm py-6 px-6">
-        <div className="max-w-3xl mx-auto">
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="يمكنك البحث بكتابة كلمة ذكور، اناث، احصاءات... الخ"
-              className="w-full px-6 py-4 pr-12 text-right border-2 border-gray-200 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
-              dir="rtl"
-              aria-label="Search"
-            />
-            <svg
-              className="absolute right-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-              />
-            </svg>
-          </div>
-        </div>
-      </section>
 
       {/* Main Content - Map and Side Panel */}
       <main className="flex flex-col lg:flex-row gap-6 p-6 max-w-[1600px] mx-auto">
         {/* Side Panel - 1/3 width */}
-        {!selectedGovernorate ? (
-          <PopulationClockPanel
-            totalPopulation={totalPopulation}
-            malePopulation={malePopulation}
-            femalePopulation={femalePopulation}
-            malePercentage={malePercentage}
-            femalePercentage={femalePercentage}
-            currentYear={arabicDate.year}
-            currentMonth={arabicDate.month}
-            currentDay={arabicDate.day}
-            currentDate={arabicDate.date}
-          />
-        ) : (
-          governorateData[selectedGovernorate] && (
-            <GovernorateDetailsPanel
-              governorate={governorateData[selectedGovernorate]}
-              language={language}
-              onClose={handleClosePanel}
+        <div className="max-w-7xl flex flex-col gap-3 mx-auto">
+          <div className="max-w-7xl flex flex-col gap-2 mx-auto">
+            <p className="text-lg text-brand-steel" dir="rtl">
+              {t('description')}
+            </p>
+            {/* Search Bar */}
+
+            <div className="relative">
+              <input
+                type="text"
+                placeholder={t('searchPlaceholder')}
+                className="w-full px-6 py-4 h-[56px] pr-12 text-right border-2 border-gray-200 rounded-full focus:outline-none focus:border-blue-500 transparent-color"
+                dir="rtl"
+                aria-label="Search"
+              />
+              <svg
+                className="absolute right-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
+              </svg>
+            </div>
+          </div>
+          {!selectedGovernorate ? (
+            <PopulationClockPanel
+              totalPopulation={totalPopulation}
+              malePopulation={malePopulation}
+              femalePopulation={femalePopulation}
+              malePercentage={malePercentage}
+              femalePercentage={femalePercentage}
+              currentYear={arabicDate.year}
+              currentMonth={arabicDate.month}
+              currentDay={arabicDate.day}
+              currentDate={arabicDate.date}
             />
-          )
-        )}
+          ) : (
+            governorateData[selectedGovernorate] && (
+              <GovernorateDetailsPanel
+                governorate={governorateData[selectedGovernorate]}
+                language={language}
+                onClose={handleClosePanel}
+              />
+            )
+          )}
+        </div>
         {/* Map Section - 2/3 width */}
         <section
           className="flex-1 lg:flex-[2] relative rounded-lg overflow-hidden"
