@@ -52,12 +52,7 @@ export default function Home() {
   };
 
   return (
-    <div
-      className="min-h-screen w-[90%] mx-auto"
-      // style={{
-      //   background: 'linear-gradient(270deg, #F8FAFC 0%, #F1F5F9 100%)',
-      // }}
-    >
+    <div className="min-h-screen w-[90%] mx-auto bg-main-background">
       {/* Header Section */}
       <header className=" pt-8 px-6">
         <div className="max-w-7xl mx-auto">

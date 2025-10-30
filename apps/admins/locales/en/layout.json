@@ -1,0 +1,16 @@
+{
+  "home": "Home Page",
+  "BoardData": "Dashboard",
+  "services": "Services",
+  "login": "Login",
+  "search": "Search",
+  "sidebar": {
+    "topics": "Main Topics",
+    "details": "National Interactive Data Center"
+  },
+  "language": "العربية",
+  "dashboard": {
+    "title": "Control Panel",
+    "welcome": "Welcome back, {{name}}! Here's an overview of your work for today."
+  }
+}

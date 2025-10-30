@@ -53,6 +53,9 @@ importers:
       highcharts-react-official:
         specifier: ^3.2.3
         version: 3.2.3(highcharts@12.4.0)(react@19.1.0)
+      darkreader:
+        specifier: ^4.9.112
+        version: 4.9.112
       i18next:
         specifier: ^25.5.2
         version: 25.6.0(typescript@5.9.3)
@@ -80,9 +83,6 @@ importers:
       react-arborist:
         specifier: ^3.4.3
         version: 3.4.3(@types/node@20.19.20)(@types/react@19.2.2)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
-      react-darkreader:
-        specifier: ^1.5.6
-        version: 1.5.6(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       react-dom:
         specifier: 19.1.0
         version: 19.1.0(react@19.1.0)
@@ -3745,11 +3745,6 @@ packages:
       react: '>= 16.14'
       react-dom: '>= 16.14'
 
-  react-darkreader@1.5.6:
-    resolution: {integrity: sha512-z7ld0Jn2wC5B5Eqo+L8PYNWcHpKdLKIOKICbNkvldfC5bQBRqb2RFBYEbz6CfYxcgpXZUq3rJF2tq4wIWUaF0Q==}
-    peerDependencies:
-      react: ^16.8.6
-
   react-dnd-html5-backend@14.1.0:
     resolution: {integrity: sha512-6ONeqEC3XKVf4eVmMTe0oPds+c5B9Foyj8p/ZKLb7kL2qh9COYxiBHv3szd6gztqi/efkmriywLUVlPotqoJyw==}
 
@@ -3854,12 +3849,6 @@ packages:
     peerDependenciesMeta:
       '@types/react':
         optional: true
-
-  react-switch@6.1.0:
-    resolution: {integrity: sha512-cOwQkxtHCOGtoK0KN3kZBPTQjt8P1TTpaor+TS0AJRLfFBIRkgjVIUCwAfvVlW32Bi1BK333rk9y/14suD38SA==}
-    peerDependencies:
-      react: ^15.3.0 || ^16.0.0 || ^17.0.0 || ^18.0.0
-      react-dom: ^15.3.0 || ^16.0.0 || ^17.0.0 || ^18.0.0
 
   react-window@1.8.11:
     resolution: {integrity: sha512-+SRbUVT2scadgFSWx+R1P754xHPEqvcfSfVX10QYg6POOz+WNgkN48pS+BtZNIMGiL1HYrSEiCkwsMS15QogEQ==}
@@ -8520,14 +8509,6 @@ snapshots:
       - '@types/node'
       - '@types/react'
 
-  react-darkreader@1.5.6(react-dom@19.1.0(react@19.1.0))(react@19.1.0):
-    dependencies:
-      darkreader: 4.9.112
-      react: 19.1.0
-      react-switch: 6.1.0(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
-    transitivePeerDependencies:
-      - react-dom
-
   react-dnd-html5-backend@14.1.0:
     dependencies:
       dnd-core: 14.0.1
@@ -8621,12 +8602,6 @@ snapshots:
       tslib: 2.8.1
     optionalDependencies:
       '@types/react': 19.2.2
-
-  react-switch@6.1.0(react-dom@19.1.0(react@19.1.0))(react@19.1.0):
-    dependencies:
-      prop-types: 15.8.1
-      react: 19.1.0
-      react-dom: 19.1.0(react@19.1.0)
 
   react-window@1.8.11(react-dom@19.1.0(react@19.1.0))(react@19.1.0):
     dependencies:

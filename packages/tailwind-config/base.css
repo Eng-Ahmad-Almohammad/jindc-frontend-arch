@@ -129,8 +129,15 @@
   --blue-800: #1e40af;
   --blue-900: #1e3a8a;
   --blue-950: #1c398e;
-
   --blue-sky: #38bdf8;
+  /* Sidebar Colors */
+  --sidebar-overlay: rgba(0, 0, 0, 0.3);
+  --sidebar-header: rgba(29, 78, 216, 0.15);
+  --sidebar-header-icon: #1e3a8a;
+  --sidebar-header-title: #1C398E;
+  --sidebar-header-subtitle: #6b7280;
+  --sidebar-toggle: linear-gradient(to top, #3b82f6, #1d4ed8);
+  --sidebar-toggle-shadow: rgba(0, 0, 0, 0.5);
 }
 
 .dark {
@@ -170,6 +177,15 @@
   --accessibility-foreground: #f9fafb;
   --font-english: 'Gotham', sans-serif;
   --font-arabic: 'GE SS Two', sans-serif;
+
+  /* Sidebar Colors - Dark Mode */
+  --sidebar-overlay: rgba(0, 0, 0, 0.6);
+  --sidebar-header: rgba(59, 130, 246, 0.2);
+  --sidebar-header-icon: #3b82f6;
+  --sidebar-header-title: #60a5fa;
+  --sidebar-header-subtitle: #9ca3af;
+  --sidebar-toggle: linear-gradient(to top, #3b82f6, #1d4ed8);
+  --sidebar-toggle-shadow: rgba(0, 0, 0, 0.7);
 }
 
 @theme inline {
@@ -249,6 +265,15 @@
   --font-english: var(--font-english);
   --font-arabic: var(--font-arabic);
   --gap-gap-25: var(--gap-25);
+
+  /* Sidebar Colors */
+  --color-sidebar-overlay: var(--sidebar-overlay);
+  --color-sidebar-header: var(--sidebar-header);
+  --color-sidebar-header-icon: var(--sidebar-header-icon);
+  --color-sidebar-header-title: var(--sidebar-header-title);
+  --color-sidebar-header-subtitle: var(--sidebar-header-subtitle);
+  --color-sidebar-toggle: var(--sidebar-toggle);
+  --color-sidebar-toggle-shadow: var(--sidebar-toggle-shadow);
 }
 
 @layer base {
@@ -268,5 +293,16 @@
 @layer components {
   .no-margin-spans > span {
     @apply m-0;
+  }
+
+  /* React Pro Sidebar Custom Styles */
+  .ps-menu-button {
+    padding-left: 5px !important;
+    padding-right: 5px !important;
+  }
+
+  /* Sidebar shadow on hover */
+  .shadow-sidebar-toggle-hover {
+    box-shadow: 2px 0px 32px -2px var(--color-sidebar-toggle-shadow);
   }
 }

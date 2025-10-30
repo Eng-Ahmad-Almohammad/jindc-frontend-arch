@@ -7,8 +7,8 @@ import initTranslations from '@/app/i18n';
 import TranslationsProvider from '@/components/TranslationsProvider';
 import { Toaster } from 'react-hot-toast';
 import MainNavbar from '@/components/MainNavbar';
-import SidebarMenu from '@/components/Sidebar';
 import Footer from '@/components/Footer';
+import SidebarWrapper from '@/components/SidebarWrapper';
 const geistSans = Geist({
   variable: '--font-geist-sans',
   subsets: ['latin'],
@@ -56,7 +56,7 @@ export default async function RootLayout({
         >
           <MainNavbar />
           <div className="flex ">
-            <SidebarMenu />
+            <SidebarWrapper />
 
             <main className="flex-1">{children}</main>
           </div>
