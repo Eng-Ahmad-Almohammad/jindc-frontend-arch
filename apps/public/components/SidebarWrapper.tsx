@@ -25,6 +25,15 @@ export default function SidebarWrapper(): React.ReactElement {
       submenuIcon: '/arrowRight01.png',
       showBorder: true,
     },
+    {
+      id: 'topics',
+      label: t('sidebar.topics'),
+      icon: '/list.svg',
+      hasSubmenu: true,
+      submenuIcon: '/arrowRight01.png',
+      showBorder: true,
+      onClick: () => router.push('/topics'),
+    },
   ];
 
   return (
@@ -40,4 +49,3 @@ export default function SidebarWrapper(): React.ReactElement {
     />
   );
 }
-

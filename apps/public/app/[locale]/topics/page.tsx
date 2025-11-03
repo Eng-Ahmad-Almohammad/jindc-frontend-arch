@@ -149,7 +149,7 @@ export default function MainTopicsPage() {
                     </p>
                     <button
                       type="button"
-                      onClick={() => router.push(`/main_Topics/${item.id}`)}
+                      onClick={() => router.push(`/topics/${item.id}`)}
                       className="inline-flex items-center justify-center  gap-2 rounded-lg bg-gradient-to-r from-blue-sky to-blue-600 px-6 py-3 text-white font-semibold shadow-md  focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-400 hover:bg-blue-900"
                     >
                       <span className="text-xl">→</span> استعراض البيانات

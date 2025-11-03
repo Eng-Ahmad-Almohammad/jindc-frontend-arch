@@ -8,7 +8,7 @@ import {
   ShoppingCart,
   Truck,
 } from 'lucide-react';
-import KpiCard from './../../../../components/KpiCard';
+import KpiCard from '../../../../components/KpiCard';
 import EmblaCards from '@jindc/ui/components/slider';
 export default function ViewTopicPage() {
   const params = useParams();
