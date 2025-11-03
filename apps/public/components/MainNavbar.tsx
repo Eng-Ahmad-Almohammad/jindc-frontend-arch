@@ -1,16 +1,13 @@
 'use client';
 import { useTranslation } from 'react-i18next';
 import { useRouter } from 'next/navigation';
-import {
-
-  Search,
-} from 'lucide-react';
+import { ChevronDown, Search } from 'lucide-react';
 import Image from 'next/image';
 import Accessibility from './Accessibility';
 export default function MainNavbar(): React.ReactElement {
   const router = useRouter();
   const { t } = useTranslation('layout');
- 
+
   const navList = {
     home: {
       name: t('home'),
@@ -20,21 +17,12 @@ export default function MainNavbar(): React.ReactElement {
     BoardData: {
       name: t('BoardData'),
       path: '/board-data',
-      icon: (
-        <Image
-          src="/arrowRight01.png"
-          alt="board-data"
-          width={16}
-          height={16}
-        />
-      ),
+      icon: <ChevronDown width={16} height={16} />,
     },
     services: {
       name: t('services'),
       path: '/services',
-      icon: (
-        <Image src="/arrowRight01.png" alt="services" width={16} height={16} />
-      ),
+      icon: <ChevronDown width={16} height={16} />,
     },
     topics: {
       name: t('sidebar.topics'),
@@ -61,7 +49,7 @@ export default function MainNavbar(): React.ReactElement {
                     onClick={() => router.push(item.path)}
                   >
                     <span className="text-sm font-medium">{item.name}</span>
-                    <span className="rotate-90">{item.icon}</span>
+                    <span >{item.icon}</span>
                   </button>
                 ))}
               </div>

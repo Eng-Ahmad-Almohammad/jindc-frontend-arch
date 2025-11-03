@@ -4,12 +4,42 @@ import { useTranslation } from 'react-i18next';
 import { Sidebar, Menu, MenuItem } from 'react-pro-sidebar';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
+import { Tree } from 'react-arborist';
+
 export default function SidebarMenu() {
   const [collapsed, setCollapsed] = useState(true);
   const { t, i18n } = useTranslation('layout');
   const currentLocale = i18n.language;
   const router = useRouter();
 
+  const data = [
+    {
+      id: 1,
+      name: 'المواضيع الرئيسية',
+      children: [
+        {
+          id: 1,
+          name: 'التعليم',
+          children: [],
+        },
+        {
+          id: 2,
+          name: 'الإقتصاد',
+          children: [],
+        },
+        {
+          id: 3,
+          name: 'الصحه',
+          children: [],
+        },
+        {
+          id: 4,
+          name: 'الصناعة',
+          children: [],
+        },
+      ],
+    },
+  ];
   return (
     <>
       {/* Dark overlay when sidebar is expanded */}
@@ -23,7 +53,7 @@ export default function SidebarMenu() {
       <div className="flex h-[90%] rounded-md pt-1 absolute z-50">
         <Sidebar
           collapsed={collapsed}
-          className="bg-white rounded-md shadow-md overflow-hidden s !w-[60px]"
+          className="bg-white rounded-md shadow-md overflow-hidden  !w-[60px]"
           width="360px"
           collapsedWidth="60px"
         >
@@ -73,10 +103,20 @@ export default function SidebarMenu() {
                     {t('sidebar.topics')}
                     <Image
                       src="/blackLeftArrow.png"
-                      width={12}
+                      width={7}
                       height={12}
                       alt="Arrow"
                     />
+                  </div>
+                </MenuItem>
+              </div>
+              <div className="border-b border-gray-300 py-2">
+                <MenuItem className="px-1 rounded-full hover:rounded-full ">
+                  <div
+                    className="flex items-center gap-2"
+                    onClick={() => router.push('/main_Topics')}
+                  >
+                    {t('mainTopics.mainTopics')}
                   </div>
                 </MenuItem>
               </div>

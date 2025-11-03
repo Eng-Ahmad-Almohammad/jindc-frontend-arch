@@ -129,6 +129,8 @@
   --blue-800: #1e40af;
   --blue-900: #1e3a8a;
   --blue-950: #1c398e;
+
+  --blue-sky: #38bdf8;
 }
 
 .dark {
@@ -218,7 +220,7 @@
   --color-blue-800: var(--blue-800);
   --color-blue-900: var(--blue-900);
   --color-blue-950: var(--blue-950);
-
+  --color-blue-sky: var(--blue-sky);
   /* Brand Colors */
   --color-brand-primary: var(--brand-primary);
   --color-brand-steel: var(--brand-steel);
