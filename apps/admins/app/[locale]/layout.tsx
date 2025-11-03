@@ -7,7 +7,7 @@ import TranslationsProvider from '@/components/TranslationsProvider';
 import { ReactQueryProvider } from '@/components/ReactQueryProvider';
 import { Toaster } from 'react-hot-toast';
 import MainNavbar from '@/components/navigations/MainNav';
-import SidebarWrapper from '@/components/SidebarWrapper';
+import SidebarWrapper from '@/components/navigations/SidebarWrapper';
 
 export const metadata: Metadata = {
   title: 'Admin Dashboard',
@@ -36,20 +36,28 @@ export default async function RootLayout({
       dir={dir(locale)}
       className={`${locale === 'ar' ? 'font-arabic' : 'font-english'}`}
     >
-      <body className="antialiased min-h-screen">
+      <body className="antialiased min-h-screen overflow-x-hidden bg-main-background">
         <TranslationsProvider
           namespaces={i18nNamespaces}
           locale={locale}
           resources={resources}
         >
           <MainNavbar />
-          <SidebarWrapper />
-          <ReactQueryProvider>
-            <div className="px-3 sm:px-4 md:px-6 mx-auto pt-[0.65rem] max-w-[1600px]">
-              {children}
-            </div>
-            <Toaster />
-          </ReactQueryProvider>
+          <div className="relative w-full">
+            <SidebarWrapper />
+            <ReactQueryProvider>
+              <div
+                className={`w-full flex justify-center ${
+                  locale === 'ar' ? 'md:pr-[60px]' : 'md:pl-[60px]'
+                }`}
+              >
+                <div className="px-3 sm:px-4 md:px-6 pt-[0.65rem] w-full">
+                  {children}
+                </div>
+              </div>
+              <Toaster />
+            </ReactQueryProvider>
+          </div>
         </TranslationsProvider>
       </body>
     </html>

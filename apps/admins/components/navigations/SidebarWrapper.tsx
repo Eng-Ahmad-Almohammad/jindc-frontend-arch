@@ -18,6 +18,13 @@ export default function SidebarWrapper(): React.ReactElement {
       onClick: () => router.push('/'),
       showBorder: true,
     },
+    {
+      id: 'main-topics',
+      label: t('sidebar.topics'),
+      icon: '/file.svg',
+      onClick: () => router.push('/main-topics'),
+      showBorder: false,
+    },
   ];
 
   return (
