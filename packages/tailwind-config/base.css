@@ -5,6 +5,9 @@
 
 @import 'tw-animate-css';
 
+@custom-variant ar (&:is([lang="ar"] *));
+@custom-variant en (&:is([lang="en"] *));
+
 @custom-variant dark (&:is(.dark *));
 
 /* Arabic Fonts */
@@ -96,6 +99,7 @@
   --brand-primary: #204090;
   --brand-steel: #304080;
   --brand-navy: #304090;
+  --brand-primary-danger: #dc2626;
 
   /* Neutral Colors */
   --neutral-white: #ffffff;
@@ -134,10 +138,11 @@
   --sidebar-overlay: rgba(0, 0, 0, 0.3);
   --sidebar-header: rgba(29, 78, 216, 0.15);
   --sidebar-header-icon: #1e3a8a;
-  --sidebar-header-title: #1C398E;
+  --sidebar-header-title: #1c398e;
   --sidebar-header-subtitle: #6b7280;
   --sidebar-toggle: linear-gradient(to top, #3b82f6, #1d4ed8);
   --sidebar-toggle-shadow: rgba(0, 0, 0, 0.5);
+  --main-background: linear-gradient(270deg, #f8fafc 0%, #f1f5f9 100%);
 }
 
 .dark {
@@ -241,6 +246,7 @@
   --color-brand-primary: var(--brand-primary);
   --color-brand-steel: var(--brand-steel);
   --color-brand-navy: var(--brand-navy);
+  --color-brand-primary-danger: var(--brand-primary-danger);
 
   /* Neutral Colors */
   --color-neutral-white: var(--neutral-white);
@@ -304,5 +310,14 @@
   /* Sidebar shadow on hover */
   .shadow-sidebar-toggle-hover {
     box-shadow: 2px 0px 32px -2px var(--color-sidebar-toggle-shadow);
+  }
+
+  /* Main Background Gradient */
+  .bg-main-background {
+    background: var(--main-background);
+  }
+  /* Brand Primary Ring Color */
+  .ring-brand-primary {
+    --tw-ring-color: var(--brand-primary);
   }
 }

@@ -112,7 +112,7 @@ export default function SidebarMenu({
       )}
 
       <div
-        className={`flex h-[86.2vh] rounded-md pt-1 absolute z-50 ${className}`}
+        className={`flex h-[90%] rounded-md pt-1 fixed top-[114px] z-50 ${className}`}
       >
         <Sidebar
           collapsed={collapsed}

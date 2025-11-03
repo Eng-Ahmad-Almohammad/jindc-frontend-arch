@@ -32,10 +32,10 @@ export default function MainNavbar(): React.ReactElement {
   };
 
   return (
-    <div className="border-b h-[114px] flex flex-col border-gray-200 bg-white duration-300 shadow-lg">
+    <div className="border-b h-[114px] flex flex-col border-gray-200 bg-white duration-300 shadow-lg w-full">
       <Accessibility />
-      <div className="min-w-7xl h-full px-4 sm:px-6 lg:px-8">
-        <div className="flex h-full items-center justify-between ">
+      <div className="w-full h-full px-4 sm:px-6 lg:px-8">
+        <div className="flex h-full items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="flex items-center">
               <Image src="/DOSLogo.png" alt="logo" width={115} height={100} />

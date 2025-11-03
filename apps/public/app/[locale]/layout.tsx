@@ -47,7 +47,7 @@ export default async function RootLayout({
       className={`${locale === 'ar' ? 'font-arabic' : 'font-english'}`}
     >
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased !bg-[#F8FAFC] min-h-screen`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased  bg-main-background min-h-screen overflow-x-hidden`}
       >
         <TranslationsProvider
           namespaces={i18nNamespaces}
@@ -55,10 +55,15 @@ export default async function RootLayout({
           resources={resources}
         >
           <MainNavbar />
-          <div className="flex ">
+          <div className="relative w-full flex">
             <SidebarWrapper />
-
-            <main className="flex-1">{children}</main>
+            <main
+              className={`${
+                locale === 'ar' ? 'md:mr-[60px]' : 'md:ml-[60px]'
+              } flex-1`}
+            >
+              {children}
+            </main>
           </div>
           <Footer />
           <Toaster />

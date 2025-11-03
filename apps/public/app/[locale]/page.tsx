@@ -52,7 +52,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen w-[90%] mx-auto bg-main-background">
+    <div className="min-h-screen w-[90%] mx-auto">
       {/* Header Section */}
       <header className=" pt-8 px-6">
         <div className="max-w-7xl mx-auto">
