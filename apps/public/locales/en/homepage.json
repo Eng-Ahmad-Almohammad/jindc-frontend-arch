@@ -2,5 +2,7 @@
   "welcome": "Welcome to the National Interactive Data Center",
   "description": "Discover the latest data and official statistics for the Hashemite Kingdom of Jordan",
   "searchPlaceholder": "You can search by typing words like males, females, statistics... etc",
-  "Population Clock": "Population Clock"
+  "PopulationClock": "Population Clock",
+  "populationGrowth": "Population Growth Rate",
+  "search": "Search"
 }

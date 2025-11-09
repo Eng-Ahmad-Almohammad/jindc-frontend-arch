@@ -129,7 +129,6 @@
   --feedback-success: #40c080;
   --feedback-info: #5e718a;
   --feedback-warning: #f0f100;
-
   /*blue colors*/
   --blue-50: #eff6ff;
   --blue-100: #dbeafe;
@@ -143,6 +142,7 @@
   --blue-900: #1e3a8a;
   --blue-950: #1c398e;
   --blue-sky: #38bdf8;
+  --blue-sky-light: #4F46E5;
   /* Sidebar Colors */
   --sidebar-overlay: rgba(0, 0, 0, 0.3);
   --sidebar-header: rgba(29, 78, 216, 0.15);
