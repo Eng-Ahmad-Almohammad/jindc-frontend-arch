@@ -15,6 +15,17 @@
   "Status": "Status",
   "Add Dashboard": "Add Dashboard",
   "Edit": "Edit",
-    "Submit": "Submit",
-  "Close": "Close"
+  "Submit": "Submit",
+  "Close": "Close",
+  "browseFiles": "Browse Files",
+  "noFileSelected": "No file selected",
+  "remove": "Remove",
+  "selectIcon": "Select Icon",
+  "noIconSelected": "No icon selected",
+  "change": "Change",
+  "fileUpload": {
+    "invalidFileType": "Allowed file types: {{types}}",
+    "invalidFileSize": "The maximum file size is {{maxSize}}MB",
+    "maxSize": "Maximum file size is {{maxSize}}MB, supported formats: {{types}}"
+  }
 }

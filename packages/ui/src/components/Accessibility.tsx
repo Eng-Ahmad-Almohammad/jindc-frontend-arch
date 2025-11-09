@@ -6,9 +6,9 @@ import {
   SunMedium,
   Moon,
   Eye,
+  Languages,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
 
 export interface AccessibilityProps {
   /**
@@ -71,9 +71,14 @@ export default function Accessibility({
   }, [fontScale]);
 
   useEffect(() => {
-    document.body.style.filter = isHighContrast
-      ? 'contrast(1.5)'
-      : 'contrast(1)';
+    const accessibilityWrapper = document.getElementById(
+      'accessibilityWrapper'
+    );
+    if (accessibilityWrapper) {
+      accessibilityWrapper.style.filter = isHighContrast
+        ? 'contrast(1.5)'
+        : 'contrast(1)';
+    }
   }, [isHighContrast]);
 
   const resetSettings = () => {
@@ -225,13 +230,7 @@ export default function Accessibility({
             <span className="text-sm font-medium text-[var(--accessibility-foreground)]">
               {t('language')}
             </span>
-            <Image
-              src="Language.svg"
-              width={16}
-              height={16}
-              alt="Language"
-              className="text-black"
-            />
+            <Languages width={16} height={16} />
           </button>
         </>
       ) : null}

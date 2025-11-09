@@ -9,6 +9,7 @@ import { Toaster } from 'react-hot-toast';
 import MainNavbar from '@/components/MainNavbar';
 import Footer from '@/components/Footer';
 import SidebarWrapper from '@/components/SidebarWrapper';
+import AccessibilityWrapper from '@jindc/ui/components/AccessibilityWrapper';
 const geistSans = Geist({
   variable: '--font-geist-sans',
   subsets: ['latin'],
@@ -49,25 +50,27 @@ export default async function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased  bg-main-background min-h-screen overflow-x-hidden`}
       >
-        <TranslationsProvider
-          namespaces={i18nNamespaces}
-          locale={locale}
-          resources={resources}
-        >
-          <MainNavbar />
-          <div className="relative w-full flex">
-            <SidebarWrapper />
-            <main
-              className={`${
-                locale === 'ar' ? 'md:mr-[60px]' : 'md:ml-[60px]'
-              } flex-1`}
-            >
-              {children}
-            </main>
-          </div>
-          <Footer />
-          <Toaster />
-        </TranslationsProvider>
+        <AccessibilityWrapper>
+          <TranslationsProvider
+            namespaces={i18nNamespaces}
+            locale={locale}
+            resources={resources}
+          >
+            <MainNavbar />
+            <div className="relative w-full flex">
+              <SidebarWrapper />
+              <main
+                className={`${
+                  locale === 'ar' ? 'md:mr-[60px]' : 'md:ml-[60px]'
+                } flex-1`}
+              >
+                {children}
+              </main>
+            </div>
+            <Footer />
+            <Toaster />
+          </TranslationsProvider>
+        </AccessibilityWrapper>
       </body>
     </html>
   );

@@ -12,19 +12,5 @@
   "dashboard": {
     "title": "Control Panel",
     "welcome": "Welcome back, {{name}}! Here's an overview of your work for today."
-  },
-  "mainTopics": {
-    "title": "Main Topics",
-    "addMainTopic": "Add Main Topic",
-    "subTopics": "Sub Topics",
-    "noMainTopics": "No main topics, add a new topic.",
-    "noSubTopicSelected": "No sub-topic selected",
-    "noTopicSelected": "No topic selected",
-    "selectSubTopic": "Select a sub-topic from the tree to view properties",
-    "addNewMainTopic": "Add New Main Topic",
-    "nameInArabic": "Name in Arabic",
-    "nameInEnglish": "Name in English",
-    "add": "Add",
-    "cancel": "Cancel"
   }
 }

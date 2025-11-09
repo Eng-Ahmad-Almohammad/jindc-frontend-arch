@@ -8,6 +8,14 @@ import {
   DialogClose,
   DialogTitle,
 } from '@jindc/ui/components/dialog';
+import { Button } from '@jindc/ui/components/button';
+import {
+  Field,
+  FieldLabel,
+  FieldContent,
+  FieldError,
+} from '@jindc/ui/components/field';
+import { Input } from '@jindc/ui/components/input';
 
 export interface AddItemDialogProps {
   /**
@@ -39,18 +47,18 @@ export interface AddItemDialogProps {
    */
   englishPlaceholder?: string;
   /**
-   * Text for the Add button
+   * Text for the primary action button (Add/Update)
    */
-  addButtonText: string;
+  actionButtonText: string;
   /**
    * Text for the Cancel button
    */
   cancelButtonText: string;
   /**
-   * Callback when Add button is clicked
+   * Callback when action button (Add/Update) is clicked
    * Receives arabicName and englishName as parameters
    */
-  onAdd: (arabicName: string, englishName: string) => void;
+  onAction: (arabicName: string, englishName: string) => void;
   /**
    * Callback when Cancel button is clicked
    */
@@ -62,6 +70,17 @@ export interface AddItemDialogProps {
     arabicName?: string;
     englishName?: string;
   };
+  /**
+   * Validation errors to display (from Zod flatten().fieldErrors)
+   */
+  errors?: {
+    arabicName?: string[];
+    englishName?: string[];
+  };
+  /**
+   * Whether the form is submitting
+   */
+  isSubmitting?: boolean;
 }
 
 export default function AddItemDialog({
@@ -72,11 +91,13 @@ export default function AddItemDialog({
   englishLabel,
   arabicPlaceholder,
   englishPlaceholder,
-  addButtonText,
+  actionButtonText,
   cancelButtonText,
-  onAdd,
+  onAction,
   onCancel,
   initialValues,
+  errors,
+  isSubmitting = false,
 }: AddItemDialogProps): React.ReactElement {
   const [arabicName, setArabicName] = useState(initialValues?.arabicName || '');
   const [englishName, setEnglishName] = useState(
@@ -91,8 +112,8 @@ export default function AddItemDialog({
     }
   }, [open, initialValues]);
 
-  const handleAdd = () => {
-    onAdd(arabicName, englishName);
+  const handleAction = () => {
+    onAction(arabicName, englishName);
     // Form will be reset by parent component if needed
   };
 
@@ -125,57 +146,64 @@ export default function AddItemDialog({
         {/* Form Fields */}
         <div className="space-y-4 py-6 border-b border-neutral-border-grey">
           {/* Arabic Name Input */}
-          <div className="space-y-2">
-            <label
-              htmlFor="arabic-name"
-              className={`text-sm font-medium block text-brand-primary`}
-            >
-              {arabicLabel}
-            </label>
-            <input
-              id="arabic-name"
-              type="text"
-              value={arabicName}
-              onChange={(e) => setArabicName(e.target.value)}
-              className="w-full px-3 py-2 border border-neutral-border-grey rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent bg-neutral-white text-neutral-rich-black"
-              placeholder={arabicPlaceholder}
-            />
-          </div>
+          <Field data-invalid={!!errors?.arabicName}>
+            <FieldLabel htmlFor="arabic-name" className="text-brand-primary">
+              {arabicLabel} <span className="text-red-500">*</span>
+            </FieldLabel>
+            <FieldContent>
+              <Input
+                id="arabic-name"
+                type="text"
+                value={arabicName}
+                onChange={(e) => setArabicName(e.target.value)}
+                placeholder={arabicPlaceholder}
+                aria-invalid={!!errors?.arabicName}
+                className="bg-neutral-white text-neutral-rich-black"
+              />
+              <FieldError
+                errors={errors?.arabicName?.map((msg) => ({ message: msg }))}
+              />
+            </FieldContent>
+          </Field>
 
           {/* English Name Input */}
-          <div className="space-y-2 ">
-            <label
-              htmlFor="english-name"
-              className={`text-sm font-medium block text-brand-primary`}
-            >
-              {englishLabel}
-            </label>
-            <input
-              id="english-name"
-              type="text"
-              value={englishName}
-              onChange={(e) => setEnglishName(e.target.value)}
-              className="w-full px-3 py-2 border border-neutral-border-grey rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent bg-neutral-white text-neutral-rich-black"
-              placeholder={englishPlaceholder}
-            />
-          </div>
+          <Field data-invalid={!!errors?.englishName}>
+            <FieldLabel htmlFor="english-name" className="text-brand-primary">
+              {englishLabel} <span className="text-red-500">*</span>
+            </FieldLabel>
+            <FieldContent>
+              <Input
+                id="english-name"
+                type="text"
+                value={englishName}
+                onChange={(e) => setEnglishName(e.target.value)}
+                placeholder={englishPlaceholder}
+                aria-invalid={!!errors?.englishName}
+                className="bg-neutral-white text-neutral-rich-black"
+              />
+              <FieldError
+                errors={errors?.englishName?.map((msg) => ({ message: msg }))}
+              />
+            </FieldContent>
+          </Field>
         </div>
 
         {/* Dialog Footer with Buttons */}
         <div className="flex flex-row justify-between w-full pt-6">
-          <button
-            onClick={handleAdd}
-            className="h-[2.5rem] w-[5rem] cursor-pointer bg-brand-primary hover:bg-brand-steel text-neutral-white px-4 py-2 rounded-md transition-colors duration-200 font-medium"
+          <Button
+            onClick={handleAction}
+            disabled={isSubmitting}
+            className="h-[2.5rem] w-[5rem] cursor-pointer bg-brand-primary hover:bg-brand-primary/70 text-neutral-white disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {addButtonText}
-          </button>
-          <button
+            {actionButtonText}
+          </Button>
+          <Button
             onClick={handleCancel}
-            type="button"
-            className="h-[2.5rem] w-[5rem] cursor-pointer bg-brand-primary-danger hover:opacity-90 text-neutral-white px-4 py-2 rounded-md transition-colors duration-200 font-medium"
+            disabled={isSubmitting}
+            className="h-[2.5rem] w-[5rem] cursor-pointer bg-brand-primary-danger hover:bg-brand-primary-danger/70 text-neutral-white disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {cancelButtonText}
-          </button>
+          </Button>
         </div>
       </DialogContent>
     </Dialog>

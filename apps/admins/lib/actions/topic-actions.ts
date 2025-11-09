@@ -1,5 +1,7 @@
 'use server';
 
+import { type CreateTopicInput } from '../validations/topic-validations';
+
 export interface Topic {
   id: number;
   type: string;
@@ -18,6 +20,8 @@ export interface Topic {
 export interface TopicApiError {
   error?: string;
   detail?: string;
+  name_en?: string[];
+  name_ar?: string[];
   [key: string]: unknown;
 }
 
@@ -27,7 +31,61 @@ export interface TopicApiResponse {
   error?: TopicApiError;
 }
 
+export interface CreateTopicApiResponse {
+  status: number;
+  data?: Topic;
+  error?: TopicApiError;
+}
+
+export interface UpdateTopicApiResponse {
+  status: number;
+  data?: Topic;
+  error?: TopicApiError;
+}
+
 const API_BASE_URL = `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/content/topics`;
+
+/**
+ * Reusable function to handle network errors
+ * Returns a standardized error response with status 500
+ */
+function handleNetworkError(error: unknown): {
+  status: 500;
+  error: { error: string; detail: string };
+} {
+  const message =
+    error instanceof Error ? error.message : 'Network error occurred';
+  return {
+    status: 500,
+    error: {
+      error: message,
+      detail: 'Failed to connect to the server',
+    },
+  };
+}
+
+/**
+ * Reusable function to handle API error responses
+ * Attempts to parse JSON error data, falls back to status text
+ */
+async function handleApiError(
+  response: Response
+): Promise<{ status: number; error: TopicApiError }> {
+  let errorData: TopicApiError = { error: 'Unknown error occurred' };
+  try {
+    errorData = await response.json();
+  } catch {
+    // If response is not JSON, use status text
+    errorData = {
+      error: response.statusText || `HTTP ${response.status}`,
+    };
+  }
+
+  return {
+    status: response.status,
+    error: errorData,
+  };
+}
 
 export async function getTopics(): Promise<TopicApiResponse> {
   try {
@@ -45,31 +103,86 @@ export async function getTopics(): Promise<TopicApiResponse> {
     }
 
     // Handle error responses
-    let errorData: TopicApiError = { error: 'Unknown error occurred' };
-    try {
-      errorData = await response.json();
-    } catch {
-      // If response is not JSON, use status text
-      errorData = {
-        error: response.statusText || `HTTP ${status}`,
-      };
-    }
-
-    return {
-      status,
-      error: errorData,
-    };
+    return await handleApiError(response);
   } catch (error) {
     // Network or other errors
-    const message =
-      error instanceof Error ? error.message : 'Network error occurred';
-    return {
-      status: 500,
-      error: {
-        error: message,
-        detail: 'Failed to connect to the server',
-      },
-    };
+    return handleNetworkError(error);
   }
 }
 
+export interface DeleteTopicApiResponse {
+  status: number;
+  error?: TopicApiError;
+}
+
+export async function deleteTopic(id: number): Promise<DeleteTopicApiResponse> {
+  try {
+    const response = await fetch(`${API_BASE_URL}/${id}/`, {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+    });
+
+    const status = response.status;
+
+    if (status === 204) {
+      return { status };
+    }
+
+    // Handle error responses
+    return await handleApiError(response);
+  } catch (error) {
+    // Network or other errors
+    return handleNetworkError(error);
+  }
+}
+
+export async function createTopic(
+  input: CreateTopicInput
+): Promise<CreateTopicApiResponse> {
+  try {
+    const response = await fetch(`${API_BASE_URL}/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(input),
+    });
+
+    const status = response.status;
+
+    if (status === 201) {
+      const data: Topic = await response.json();
+      return { status, data };
+    }
+
+    // Handle error responses
+    return await handleApiError(response);
+  } catch (error) {
+    // Network or other errors
+    return handleNetworkError(error);
+  }
+}
+
+export async function updateTopic(
+  id: number,
+  input: CreateTopicInput
+): Promise<UpdateTopicApiResponse> {
+  try {
+    const response = await fetch(`${API_BASE_URL}/${id}/`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(input),
+    });
+
+    const status = response.status;
+
+    if (status === 200) {
+      const data: Topic = await response.json();
+      return { status, data };
+    }
+
+    // Handle error responses
+    return await handleApiError(response);
+  } catch (error) {
+    // Network or other errors
+    return handleNetworkError(error);
+  }
+}

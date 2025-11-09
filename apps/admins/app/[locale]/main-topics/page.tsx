@@ -1,22 +1,106 @@
 'use client';
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Plus, File, GitBranch, FileText } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import AddItemDialog from '@/components/main-topic/AddItemDialog';
-import MainTopicCard from '@/components/main-topic/MainTopicCard';
-import { Spinner } from '@jindc/ui/components/spinner';
+import DeleteTopicDialog from '@/components/main-topic/DeleteTopicDialog';
+import MainTopicsSlider from '@/components/main-topic/MainTopicsSlider';
+import TopicTreePanel from '@/components/main-topic/TopicTreePanel';
+import TopicDetailsPanel from '@/components/main-topic/TopicDetailsPanel';
+import { Button } from '@jindc/ui/components/button';
+import {
+  ResizablePanelGroup,
+  ResizablePanel,
+  ResizableHandle,
+} from '@jindc/ui/components/resizable';
 import { useTopics } from '@/lib/hooks/topics/useTopics';
-import { useToastHttpHandler } from '@/lib/hooks/useToastHttpHandler';
+import { useCreateTopic } from '@/lib/hooks/topics/useCreateTopic';
+import { useUpdateTopic } from '@/lib/hooks/topics/useUpdateTopic';
 import type { Topic } from '@/lib/actions/topic-actions';
+import { createTopicNamesSchema } from '@/lib/validations/topic-validations';
+import { z } from 'zod';
+import { useLoadingOverlay } from '@jindc/ui/components/loading-overlay-provider';
 
 export default function MainTopicsPage() {
-  const { t } = useTranslation('layout');
+  const { t, i18n } = useTranslation('topics');
+  const locale = i18n.language;
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [topicToDelete, setTopicToDelete] = useState<Topic | null>(null);
+  const [topicToEdit, setTopicToEdit] = useState<Topic | null>(null);
   const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
-  const { handleResponseLike, handleException, showToast } =
-    useToastHttpHandler();
 
-  const { data: topics = [], isLoading, error, isError } = useTopics();
+  // Form state for topic descriptions
+  const [arabicSummary, setArabicSummary] = useState('');
+  const [englishSummary, setEnglishSummary] = useState('');
+
+  const { data: topics = [], isLoading } = useTopics();
+  const [formErrors, setFormErrors] = useState<{
+    arabicName?: string[];
+    englishName?: string[];
+  }>({});
+  const [pendingTopicId, setPendingTopicId] = useState<number | null>(null);
+
+  // Helper function to detect and translate uniqueness errors
+  const translateApiError = (errorMessage: string): string => {
+    const lowerMessage = errorMessage.toLowerCase();
+
+    // Check for English name uniqueness error
+    // API message: "A topic with this English name already exists."
+    if (
+      lowerMessage.includes('already exists') &&
+      lowerMessage.includes('english name')
+    ) {
+      return t('validation.nameEnAlreadyExists');
+    }
+
+    // Check for Arabic name uniqueness error
+    // API message: "A topic with this Arabic name already exists."
+    if (
+      lowerMessage.includes('already exists') &&
+      lowerMessage.includes('arabic name')
+    ) {
+      return t('validation.nameArAlreadyExists');
+    }
+
+    // Return original message if no translation found
+    return errorMessage;
+  };
+
+  // Reusable error handler for validation errors (400 status)
+  const handleValidationError = (error: unknown) => {
+    if (
+      error &&
+      typeof error === 'object' &&
+      'status' in error &&
+      error.status === 400 &&
+      'error' in error
+    ) {
+      const apiErrors = error.error as {
+        name_ar?: string | string[];
+        name_en?: string | string[];
+      };
+      const formattedErrors: typeof formErrors = {};
+
+      // Map API error fields (name_ar, name_en) to form error fields (arabicName, englishName)
+      if (apiErrors.name_ar) {
+        const errorMessages = Array.isArray(apiErrors.name_ar)
+          ? apiErrors.name_ar
+          : [apiErrors.name_ar as string];
+        // Translate each error message
+        formattedErrors.arabicName = errorMessages.map(translateApiError);
+      }
+      if (apiErrors.name_en) {
+        const errorMessages = Array.isArray(apiErrors.name_en)
+          ? apiErrors.name_en
+          : [apiErrors.name_en as string];
+        // Translate each error message
+        formattedErrors.englishName = errorMessages.map(translateApiError);
+      }
+
+      setFormErrors(formattedErrors);
+    }
+  };
 
   // Select first topic when topics are loaded
   useEffect(() => {
@@ -28,190 +112,325 @@ export default function MainTopicsPage() {
     }
   }, [topics, selectedTopic]);
 
-  // Handle errors from React Query
+  // Select pending topic after topics are refetched
   useEffect(() => {
-    if (isError && error) {
-      const errorWithStatus = error as Error & {
-        status?: number;
-        response?: { status: number };
-      };
-      const status = errorWithStatus.status || 500;
-
-      // Handle different status codes
-      switch (status) {
-        case 401:
-          handleResponseLike({ status: 401 }, {});
-          break;
-        case 403:
-          handleResponseLike(
-            { status: 403 },
-            {
-              on403TitleKey: 'errors.noPermissionTitle',
-              on403MessageKey: 'errors.noPermissionMessage',
-            }
-          );
-          break;
-        case 404:
-          showToast(
-            'error',
-            t('errors.notFoundTitle', { defaultValue: 'Not Found' }),
-            t('errors.notFoundMessage', {
-              defaultValue: 'Topics endpoint not found.',
-            })
-          );
-          break;
-        case 429:
-          showToast(
-            'warning',
-            t('errors.rateLimitTitle', { defaultValue: 'Rate Limit Exceeded' }),
-            t('errors.rateLimitMessage', {
-              defaultValue: 'Too many requests. Please try again later.',
-            })
-          );
-          break;
-        case 500:
-          showToast(
-            'error',
-            t('errors.serverErrorTitle', { defaultValue: 'Server Error' }),
-            t('errors.serverErrorMessage', {
-              defaultValue:
-                'An internal server error occurred. Please try again later.',
-            })
-          );
-          break;
-        default:
-          handleException(error);
+    if (pendingTopicId && topics.length > 0) {
+      const newTopic = topics.find((t) => t.id === pendingTopicId);
+      if (newTopic) {
+        setSelectedTopic(newTopic);
+        setPendingTopicId(null); // Clear pending selection
       }
     }
-  }, [isError, error, handleResponseLike, handleException, showToast, t]);
+  }, [topics, pendingTopicId]);
+
+  // Clear selected topic if it no longer exists in the topics array
+  useEffect(() => {
+    if (selectedTopic && topics.length > 0) {
+      const topicExists = topics.some((t) => t.id === selectedTopic.id);
+      if (!topicExists) {
+        // Selected topic was deleted, select the first one
+        const firstTopic = topics[0];
+        if (firstTopic) {
+          setSelectedTopic(firstTopic);
+        } else {
+          setSelectedTopic(null);
+        }
+      }
+    } else if (selectedTopic && topics.length === 0) {
+      // No topics left, clear selection
+      setSelectedTopic(null);
+    }
+  }, [topics, selectedTopic]);
+
+  // Initialize description fields when selectedTopic changes
+  useEffect(() => {
+    if (selectedTopic) {
+      setArabicSummary(selectedTopic.description_ar || '');
+      setEnglishSummary(selectedTopic.description_en || '');
+    } else {
+      setArabicSummary('');
+      setEnglishSummary('');
+    }
+  }, [selectedTopic]);
+
+  // Create topic mutation
+  const createTopicMutation = useCreateTopic({
+    onSuccess: (newTopicId) => {
+      // Store the new topic ID to select it after refetch
+      setPendingTopicId(newTopicId);
+      // Close dialog and clear errors
+      setIsDialogOpen(false);
+      setFormErrors({});
+      setTopicToEdit(null);
+    },
+    onError: handleValidationError,
+  });
+
+  // Update topic mutation (for name updates)
+  const updateTopicMutation = useUpdateTopic({
+    onSuccess: (updatedTopic) => {
+      // Update selectedTopic immediately with the updated data
+      if (selectedTopic && selectedTopic.id === updatedTopic.id) {
+        setSelectedTopic(updatedTopic);
+      }
+      // Close dialog and clear errors
+      setIsDialogOpen(false);
+      setFormErrors({});
+      setTopicToEdit(null);
+    },
+    onError: handleValidationError,
+  });
+
+  // Update topic descriptions mutation (separate from name updates)
+  const updateDescriptionMutation = useUpdateTopic({
+    suppressSuccessToast: true, // Suppress toast for auto-save operations
+    onSuccess: (updatedTopic) => {
+      // Update selectedTopic immediately with the updated data
+      if (selectedTopic && selectedTopic.id === updatedTopic.id) {
+        setSelectedTopic(updatedTopic);
+      }
+      // Update local state to reflect saved descriptions
+      setArabicSummary(updatedTopic.description_ar || '');
+      setEnglishSummary(updatedTopic.description_en || '');
+    },
+    onError: (error) => {
+      // Handle errors silently for description updates (no toast to avoid spam)
+      console.error('Failed to update topic descriptions:', error);
+    },
+  });
+
+  const { showLoading, hideLoading } = useLoadingOverlay();
+
+  useEffect(() => {
+    const isMutating =
+      createTopicMutation.isPending ||
+      updateTopicMutation.isPending ||
+      updateDescriptionMutation.isPending;
+
+    if (isMutating) {
+      showLoading({ spinnerClassName: 'text-brand-primary' });
+      return () => {
+        hideLoading();
+      };
+    }
+
+    return undefined;
+  }, [
+    createTopicMutation.isPending,
+    updateTopicMutation.isPending,
+    updateDescriptionMutation.isPending,
+    showLoading,
+    hideLoading,
+  ]);
 
   const handleAddMainTopic = (arabicName: string, englishName: string) => {
-    // TODO: Handle form submission
-    console.log('Adding main topic:', { arabicName, englishName });
-    setIsDialogOpen(false);
+    // Clear previous errors
+    setFormErrors({});
+
+    // Validate with Zod (using translated messages)
+    const schema = createTopicNamesSchema(t);
+    const validatedFields = schema.safeParse({
+      arabicName: arabicName.trim(),
+      englishName: englishName.trim(),
+    });
+
+    if (!validatedFields.success) {
+      setFormErrors(z.flattenError(validatedFields.error).fieldErrors);
+    } else {
+      // Create or update topic based on mode
+      if (topicToEdit) {
+        // Update existing topic
+        updateTopicMutation.mutate({
+          id: topicToEdit.id,
+          name_ar: validatedFields.data.arabicName,
+          name_en: validatedFields.data.englishName,
+        });
+      } else {
+        // Create new topic
+        createTopicMutation.mutate({
+          name_ar: validatedFields.data.arabicName,
+          name_en: validatedFields.data.englishName,
+        });
+      }
+    }
   };
 
   const handleTopicSelect = (topic: Topic) => {
     setSelectedTopic(topic);
   };
 
+  // Handle description updates
+  const handleDescriptionUpdate = (
+    description_ar: string,
+    description_en: string
+  ) => {
+    if (!selectedTopic) return;
+
+    // Update descriptions using PATCH (only sends description fields)
+    updateDescriptionMutation.mutate({
+      id: selectedTopic.id,
+      name_ar: selectedTopic.name_ar, // Keep existing name
+      name_en: selectedTopic.name_en, // Keep existing name
+      description_ar: description_ar.trim() || null,
+      description_en: description_en.trim() || null,
+    });
+  };
+
   const handleTopicEdit = (topic: Topic) => {
-    // TODO: Implement edit functionality
-    console.log('Editing topic:', topic);
+    setTopicToEdit(topic);
+    setIsDialogOpen(true);
   };
 
   const handleTopicDelete = (topic: Topic) => {
-    // TODO: Implement delete functionality
-    console.log('Deleting topic:', topic);
+    setTopicToDelete(topic);
+    setIsDeleteDialogOpen(true);
+  };
+
+  const handleDeleteSuccess = () => {
+    // Select next topic if the deleted topic was selected
+    if (
+      selectedTopic &&
+      topicToDelete &&
+      selectedTopic.id === topicToDelete.id
+    ) {
+      // Find the index of the deleted topic in the current topics array
+      const deletedIndex = topics.findIndex((t) => t.id === topicToDelete.id);
+
+      // Get the remaining topics (excluding the deleted one)
+      const remainingTopics = topics.filter((t) => t.id !== topicToDelete.id);
+
+      if (remainingTopics.length > 0) {
+        // Select the next topic at the same index, or the last one if it was the last item
+        const nextIndex =
+          deletedIndex < remainingTopics.length
+            ? deletedIndex
+            : remainingTopics.length - 1;
+
+        const nextTopic = remainingTopics[nextIndex];
+        if (nextTopic) {
+          setSelectedTopic(nextTopic);
+        } else {
+          setSelectedTopic(null);
+        }
+      } else {
+        // No topics left
+        setSelectedTopic(null);
+      }
+    }
+    setTopicToDelete(null);
   };
 
   return (
-    <div className="w-full pb-6">
-      {/* Header Section */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 bg-neutral-white px-6 py-9 rounded-[16px]">
-        {/* Page Title */}
-        <h1 className="text-[2rem] sm:text-3xl md:text-4xl font-bold text-brand-primary">
-          {t('mainTopics.title')}
-        </h1>
-        {/* Add Main Topic Button - Mobile First */}
-        <button
-          onClick={() => setIsDialogOpen(true)}
-          className="flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-steel text-neutral-white font-normal px-4 py-2 rounded-sm transition-colors duration-200 cursor-pointer"
-        >
-          <Plus size={20} />
-          <span className="text-sm font-medium">
-            {t('mainTopics.addMainTopic')}
-          </span>
-        </button>
-      </div>
-      {/* Add Main Topic Dialog */}
-      <AddItemDialog
-        open={isDialogOpen}
-        onOpenChange={setIsDialogOpen}
-        title={t('mainTopics.addNewMainTopic')}
-        arabicLabel={t('mainTopics.nameInArabic')}
-        englishLabel={t('mainTopics.nameInEnglish')}
-        arabicPlaceholder="اقتصاد"
-        englishPlaceholder="Economic"
-        addButtonText={t('mainTopics.add')}
-        cancelButtonText={t('mainTopics.cancel')}
-        onAdd={handleAddMainTopic}
-      />
-      {/* Main Content Area */}
-      <div className="bg-neutral-white rounded-lg shadow-md overflow-hidden">
-        {/* Section 1: Main Topics Area (Full Width - Top) */}
-        <div className="p-6 sm:p-8 min-h-[188px]">
-          {isLoading ? (
-            <div className="flex items-center justify-center py-8">
-              <Spinner className="size-8 text-brand-primary" />
-            </div>
-          ) : topics.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-4">
-              <div className="flex gap-2 justify-center items-center mb-4">
-                <File className="w-16 h-16 text-neutral-silver-gray" />
-                <p className="text-neutral-rich-black text-sm sm:text-base">
-                  {t('mainTopics.noMainTopics')}
-                </p>
-              </div>
-            </div>
-          ) : (
-            <div className="flex gap-4 overflow-x-auto pb-4">
-              {/* Main Topic Cards */}
-              <div className="flex gap-4 flex-1">
-                {topics.map((topic) => (
-                  <MainTopicCard
-                    key={topic.id}
-                    topic={topic}
-                    isActive={selectedTopic?.id === topic.id}
-                    onSelect={handleTopicSelect}
-                    onEdit={handleTopicEdit}
-                    onDelete={handleTopicDelete}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
-          <div className="w-[95%] mx-auto border-b border-neutral-silver-gray mt-4"></div>
+    <>
+      <div className="w-full pb-6">
+        {/* Header Section */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 bg-neutral-white px-6 py-9 rounded-[16px]">
+          {/* Page Title */}
+          <h1 className="text-[2rem] sm:text-3xl md:text-4xl font-bold text-brand-primary">
+            {t('title')}
+          </h1>
+          {/* Add Main Topic Button - Mobile First */}
+          <Button
+            onClick={() => setIsDialogOpen(true)}
+            className="bg-brand-primary hover:bg-brand-primary/70 text-neutral-white font-normal rounded-sm cursor-pointer"
+          >
+            <Plus size={20} />
+            <span className="text-sm font-medium">{t('addMainTopic')}</span>
+          </Button>
         </div>
+        {/* Add/Edit Main Topic Dialog */}
+        <AddItemDialog
+          open={isDialogOpen}
+          onOpenChange={(open) => {
+            setIsDialogOpen(open);
+            if (!open) {
+              setFormErrors({});
+              setTopicToEdit(null);
+            }
+          }}
+          title={topicToEdit ? t('editMainTopic') : t('addNewMainTopic')}
+          arabicLabel={t('nameInArabic')}
+          englishLabel={t('nameInEnglish')}
+          arabicPlaceholder="اقتصاد"
+          englishPlaceholder="Economic"
+          actionButtonText={topicToEdit ? t('update') : t('add')}
+          cancelButtonText={t('cancel')}
+          onAction={handleAddMainTopic}
+          initialValues={
+            topicToEdit
+              ? {
+                  arabicName: topicToEdit.name_ar,
+                  englishName: topicToEdit.name_en,
+                }
+              : undefined
+          }
+          errors={formErrors}
+          isSubmitting={
+            createTopicMutation.isPending || updateTopicMutation.isPending
+          }
+        />
+        {/* Delete Topic Dialog */}
+        <DeleteTopicDialog
+          open={isDeleteDialogOpen}
+          onOpenChange={setIsDeleteDialogOpen}
+          topic={topicToDelete}
+          onSuccess={handleDeleteSuccess}
+        />
+        {/* Main Content Area */}
+        <div className="bg-neutral-white rounded-lg shadow-md overflow-hidden overflow-x-auto">
+          {/* Section 1: Main Topics Slider */}
+          <MainTopicsSlider
+            topics={topics}
+            isLoading={isLoading}
+            selectedTopic={selectedTopic}
+            onTopicSelect={handleTopicSelect}
+            onTopicEdit={handleTopicEdit}
+            onTopicDelete={handleTopicDelete}
+          />
 
-        {/* Section 2 & 3: Two-column layout - Left (Details) and Right (Tree) */}
-        <div className="flex flex-col lg:flex-row relative">
-          {/* Right Section - Selected Main Topic Tree (1/3 width) */}
-          <div className="w-full lg:w-1/3 p-4 sm:p-6 lg:p-8 min-h-[300px] sm:min-h-[400px] lg:min-h-[485px] flex flex-col items-center justify-center relative">
-            {/* Left border line that starts from top and stops before bottom - only on desktop */}
-            <div className="hidden lg:block absolute ar:left-0 en:right-0 top-0 bottom-8 w-px bg-neutral-silver-gray"></div>
-            <div className="text-center w-full">
-              <GitBranch className="w-12 h-12 sm:w-16 sm:h-16 text-neutral-silver-gray mx-auto mb-3 sm:mb-4" />
-              <p className="text-neutral-rich-black text-xs sm:text-sm lg:text-base mb-3 sm:mb-4 px-2">
-                {t('mainTopics.noTopicSelected')}
-              </p>
+          {/* Section 2 & 3: Two-column layout - Left (Details) and Right (Tree) */}
+          {/* Desktop: Resizable panels */}
+          <ResizablePanelGroup
+            direction="horizontal"
+            className="hidden lg:flex relative w-full min-w-0"
+          >
+            {/* Right Section - Topic Tree Panel (1/3 width, min 200px) */}
+            <ResizablePanel
+              defaultSize={33.33}
+              minSize={15}
+              maxSize={70}
+              className="flex flex-col relative min-w-0"
+            >
+              <TopicTreePanel
+                selectedTopic={selectedTopic}
+                onTopicEdit={handleTopicEdit}
+                onTopicDelete={handleTopicDelete}
+              />
+            </ResizablePanel>
 
-              {/* Sub Topics Button */}
-              <button
-                disabled
-                className="flex items-center justify-center gap-2 bg-neutral-light-grey text-neutral-silver-gray px-4 py-2 rounded-sm transition-colors duration-200 w-full sm:w-auto mx-auto cursor-not-allowed"
-              >
-                <Plus size={18} className="sm:w-5 sm:h-5" />
-                <span className="text-xs sm:text-sm font-medium">
-                  {t('mainTopics.subTopics')}
-                </span>
-              </button>
-            </div>
-          </div>
-          {/* Left Section - Details of Selected Item (2/3 width) */}
-          <div className="w-full lg:w-2/3 p-4 sm:p-6 lg:p-8 min-h-[250px] sm:min-h-[350px] lg:min-h-[400px] flex flex-col items-center justify-center">
-            <div className="text-center w-full">
-              <FileText className="w-12 h-12 sm:w-16 sm:h-16 text-neutral-silver-gray mx-auto mb-3 sm:mb-4" />
-              <p className="text-neutral-rich-black text-xs sm:text-sm lg:text-base mb-2 px-2">
-                {t('mainTopics.noSubTopicSelected')}
-              </p>
-              <p className="text-neutral-rich-black text-xs sm:text-sm lg:text-base mb-2 px-2">
-                {t('mainTopics.selectSubTopic')}
-              </p>
-            </div>
-          </div>
+            <ResizableHandle withHandle className="bg-neutral-silver-gray" />
+
+            {/* Left Section - Topic Details Panel (2/3 width, min 500px) */}
+            <ResizablePanel
+              defaultSize={66.67}
+              minSize={30}
+              maxSize={85}
+              className="flex flex-col min-w-0"
+            >
+              <TopicDetailsPanel
+                selectedTopic={selectedTopic}
+                locale={locale}
+                arabicSummary={arabicSummary}
+                englishSummary={englishSummary}
+                onArabicSummaryChange={setArabicSummary}
+                onEnglishSummaryChange={setEnglishSummary}
+                onDescriptionUpdate={handleDescriptionUpdate}
+                isUpdatingDescription={updateDescriptionMutation.isPending}
+              />
+            </ResizablePanel>
+          </ResizablePanelGroup>
         </div>
       </div>
-    </div>
+    </>
   );
 }

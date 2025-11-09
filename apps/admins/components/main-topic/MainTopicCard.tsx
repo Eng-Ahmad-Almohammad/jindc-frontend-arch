@@ -1,5 +1,11 @@
 'use client';
+import { useState } from 'react';
 import { Trash2, Pencil } from 'lucide-react';
+import {
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+} from '@jindc/ui/components/tooltip';
 import type { Topic } from '@/lib/actions/topic-actions';
 
 export interface MainTopicCardProps {
@@ -17,11 +23,14 @@ export default function MainTopicCard({
   onEdit,
   onDelete,
 }: MainTopicCardProps): React.ReactElement {
+  const [arabicTooltipOpen, setArabicTooltipOpen] = useState(false);
+  const [englishTooltipOpen, setEnglishTooltipOpen] = useState(false);
+
   const baseClasses =
-    'flex items-center justify-between px-4 py-3 rounded-lg border cursor-pointer transition-colors duration-200 min-w-[200px] flex-shrink-0';
+    'flex items-center justify-between px-4 py-3 rounded-lg border cursor-pointer transition-colors duration-200 h-[80px] flex-shrink-0';
   const activeClasses = isActive
     ? 'bg-brand-primary border-brand-primary text-neutral-white'
-    : 'bg-neutral-white border-neutral-silver-gray text-neutral-rich-black';
+    : 'hover:bg-neutral-light-grey bg-blue-50 border-blue-50 text-neutral-rich-black';
 
   const countColor = isActive ? 'text-neutral-white' : 'text-brand-primary';
   const deleteIconColor = isActive
@@ -29,49 +38,109 @@ export default function MainTopicCard({
     : 'text-brand-primary-danger';
   const editIconColor = isActive ? 'text-neutral-white' : 'text-brand-primary';
 
+  // Helper function to truncate text to 15 characters
+  const truncateText = (text: string, maxLength: number = 15): string => {
+    if (text.length <= maxLength) return text;
+    return text.slice(0, maxLength) + '...';
+  };
+
+  const shouldTruncateArabic = topic.name_ar.length > 15;
+  const shouldTruncateEnglish = topic.name_en.length > 15;
+
   return (
     <div
       className={`${baseClasses} ${activeClasses}`}
       onClick={() => onSelect?.(topic)}
     >
       {/* Left side - Names */}
-      <div className="flex-1 flex flex-col gap-1">
-        <span className="text-sm font-medium">{topic.name_ar}</span>
-        <span className="text-xs opacity-80">{topic.name_en}</span>
-      </div>
-
-      {/* Right side - Count and Actions */}
-      <div className="flex items-center gap-3 ml-4">
+      <div className="flex-1 flex gap-2 items-center">
         {/* Count */}
         <span className={`text-lg font-semibold ${countColor}`}>
           {topic.children_count}
         </span>
-
-        {/* Action Icons */}
         <div className="flex flex-col gap-1">
-          {/* Delete Icon */}
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              onDelete?.(topic);
-            }}
-            className={`${deleteIconColor} hover:opacity-70 transition-opacity`}
-            aria-label="Delete topic"
-          >
-            <Trash2 size={14} />
-          </button>
-          {/* Edit Icon */}
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              onEdit?.(topic);
-            }}
-            className={`${editIconColor} hover:opacity-70 transition-opacity`}
-            aria-label="Edit topic"
-          >
-            <Pencil size={14} />
-          </button>
+          {/* Arabic Name with Tooltip */}
+          {shouldTruncateArabic ? (
+            <Tooltip
+              open={arabicTooltipOpen}
+              onOpenChange={setArabicTooltipOpen}
+            >
+              <TooltipTrigger asChild>
+                <span
+                  className="text-sm font-medium cursor-pointer"
+                  onMouseEnter={() => {
+                    setArabicTooltipOpen(true);
+                  }}
+                  onMouseLeave={() => {
+                    setArabicTooltipOpen(false);
+                  }}
+                >
+                  {truncateText(topic.name_ar)}
+                </span>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>{topic.name_ar}</p>
+              </TooltipContent>
+            </Tooltip>
+          ) : (
+            <span className="text-sm font-medium">{topic.name_ar}</span>
+          )}
+
+          {/* English Name with Tooltip */}
+          {shouldTruncateEnglish ? (
+            <Tooltip
+              open={englishTooltipOpen}
+              onOpenChange={setEnglishTooltipOpen}
+            >
+              <TooltipTrigger asChild>
+                <span
+                  className="text-xs opacity-80 cursor-pointer"
+                  onMouseEnter={() => {
+                    setEnglishTooltipOpen(true);
+                  }}
+                  onMouseLeave={() => {
+                    setEnglishTooltipOpen(false);
+                  }}
+                >
+                  {truncateText(topic.name_en)}
+                </span>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>{topic.name_en}</p>
+              </TooltipContent>
+            </Tooltip>
+          ) : (
+            <span className="text-xs opacity-80">{topic.name_en}</span>
+          )}
         </div>
+      </div>
+
+      {/* Right side - Count and Actions */}
+
+      {/* Action Icons */}
+      <div className="flex gap-1 items-center justify-center">
+        {/* Edit Icon */}
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            onEdit?.(topic);
+          }}
+          className={`${editIconColor} hover:opacity-70 transition-opacity`}
+          aria-label="Edit topic"
+        >
+          <Pencil size={25} className="cursor-pointer" />
+        </button>
+        {/* Delete Icon */}
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            onDelete?.(topic);
+          }}
+          className={`${deleteIconColor} hover:opacity-70 transition-opacity`}
+          aria-label="Delete topic"
+        >
+          <Trash2 size={25} className="cursor-pointer" />
+        </button>
       </div>
     </div>
   );

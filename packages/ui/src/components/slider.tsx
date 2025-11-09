@@ -6,9 +6,18 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { ReactNode } from 'react';
 
-export default function EmblaCards({ data }: { data: ReactNode[] }) {
+export default function EmblaCards({
+  data,
+  cardsPerSlide = 4,
+}: {
+  data: ReactNode[];
+  cardsPerSlide?: number;
+}) {
   const { i18n } = useTranslation();
   const isRTL = i18n.language === 'ar';
+
+  // Calculate the width percentage for each card
+  const cardWidth = `${100 / cardsPerSlide}%`;
 
   // Embla Carousel
   const [emblaRef, emblaApi] = useEmblaCarousel({
@@ -45,31 +54,31 @@ export default function EmblaCards({ data }: { data: ReactNode[] }) {
       dir={isRTL ? 'rtl' : 'ltr'}
       className="w-full flex items-center justify-center gap-4"
     >
-      {/* زر اليسار */}
       <button
-        onClick={scrollPrev}
+        onClick={() => (isRTL ? scrollNext() : scrollPrev())}
         className="bg-white/80 hover:bg-white text-gray-700 p-3 rounded-xl h-full shadow transition"
       >
-        <ChevronLeft className="w-6 h-6" />
+        <ChevronLeft className={`w-6 h-6 ${isRTL ? 'rotate-180' : ''}`} />
       </button>
-
-      {/* السلايدر */}
       <div className="overflow-hidden flex-1 py-2" ref={emblaRef}>
         <div className="flex gap-4 pr-5">
           {slides.map((slide, index) => (
-            <div key={index} className="shrink-0" style={{ flex: '0 0 25%' }}>
+            <div
+              key={index}
+              className="shrink-0"
+              style={{ flex: `0 0 ${cardWidth}` }}
+            >
               {slide}
             </div>
           ))}
         </div>
       </div>
 
-      {/* زر اليمين */}
       <button
-        onClick={scrollNext}
+        onClick={() => (isRTL ? scrollPrev() : scrollNext())}
         className="bg-white/80 hover:bg-white text-gray-700 p-3 rounded-xl h-full shadow transition"
       >
-        <ChevronRight className={`"w-6 h-6 "`} />
+        <ChevronRight className={`w-6 h-6 ${isRTL ? 'rotate-180' : ''}`} />
       </button>
     </div>
   );
