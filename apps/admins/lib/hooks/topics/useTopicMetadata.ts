@@ -5,12 +5,12 @@ import {
   type TopicMetadataApiResponse,
 } from '@/lib/actions/topic-metadata-actions';
 
-export function useTopicMetadata(topicId: number | null) {
+export function useTopicMetadata(topicId: string | null) {
   return useQuery<
     TopicMetadata | null,
     Error,
     TopicMetadata | null,
-    (string | number | null)[]
+    (string | null)[]
   >({
     queryKey: ['topic-metadata', topicId],
     queryFn: async () => {

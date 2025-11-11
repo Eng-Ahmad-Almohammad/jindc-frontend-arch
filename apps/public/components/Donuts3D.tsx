@@ -20,6 +20,7 @@ export default function Donut3DChart({
     value: string;
   }>;
 }) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [options, setOptions] = useState<any>(null);
 
   useEffect(() => {
@@ -78,6 +79,7 @@ export default function Donut3DChart({
       ],
       credits: { enabled: false },
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (!options)

@@ -30,7 +30,6 @@ export const useDarkreaderHook = () => {
 
       try {
         // Dynamic import to avoid SSR issues
-        // @ts-expect-error - darkreader is available at runtime as a transitive dependency
         const darkreader = await import('darkreader');
 
         if (isDark) {

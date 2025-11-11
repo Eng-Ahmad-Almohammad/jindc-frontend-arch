@@ -29,7 +29,7 @@ export function useUpdateMetadata(options?: UseUpdateMetadataOptions) {
   return useMutation<
     UpdateTopicMetadataApiResponse,
     Error,
-    { topicId: number; metadataId: number; input: UpdateTopicMetadataInput }
+    { topicId: string; metadataId: string; input: UpdateTopicMetadataInput }
   >({
     mutationFn: ({ topicId, metadataId, input }) => {
       // Create FormData in the hook (calling function)

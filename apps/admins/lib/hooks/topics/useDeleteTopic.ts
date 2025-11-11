@@ -15,7 +15,7 @@ export function useDeleteTopic(options?: UseDeleteTopicOptions) {
   const { handleResponseLike, handleException, showToast } =
     useToastHttpHandler();
 
-  return useMutation<DeleteTopicApiResponse, Error, number>({
+  return useMutation<DeleteTopicApiResponse, Error, string>({
     mutationFn: (topicId) => deleteTopic(topicId),
     onSuccess: (response) => {
       if (response.status === 204) {

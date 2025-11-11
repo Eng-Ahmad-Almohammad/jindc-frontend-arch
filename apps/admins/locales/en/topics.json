@@ -7,6 +7,8 @@
   "noTopicSelected": "No topic selected",
   "selectSubTopic": "Select a sub-topic from the tree to view properties",
   "addNewMainTopic": "Add New Main Topic",
+  "addNewSubTopic": "Add New Sub Topic",
+  "addNewFolder": "Add New Folder",
   "nameInArabic": "Name in Arabic",
   "nameInEnglish": "Name in English",
   "add": "Add",
@@ -16,15 +18,23 @@
   "addSubTopic": "Add",
   "editSubTopic": "Edit",
   "deleteSubTopic": "Delete",
+  "addFolder": "Add Folder",
+  "editFolder": "Edit Folder",
+  "deleteFolder": "Delete Folder",
   "noSubTopics": "No sub-topics available",
   "arabicSummary": "Arabic Summary",
   "englishSummary": "English Summary",
   "arabicSummaryPlaceholder": "Here you can write your summary in Arabic",
   "englishSummaryPlaceholder": "Here you can write your summary in English",
+  "arabicMethodology": "Arabic Methodology",
+  "englishMethodology": "English Methodology",
+  "arabicMethodologyPlaceholder": "Here you can write the methodology in Arabic",
+  "englishMethodologyPlaceholder": "Here you can write the methodology in English",
   "icon": "Icon",
   "coverImage": "Cover Image",
   "thumbnailImage": "Thumbnail Image",
   "internationalQualityStandards": "International Quality Standards",
+  "sectionMetadataFile": "Descriptive Data",
   "fileSizeLimit": "Maximum file size is 2MB, supported formats are .jpg, .png, .pdf.",
   "clearFile": "Clear File",
   "mainTopic": "Main Topic",
@@ -34,14 +44,34 @@
   "deleting": "Deleting...",
   "deleteSuccessTitle": "Topic Deleted",
   "deleteSuccessMessage": "Topic has been deleted successfully.",
+  "deleteSectionTitle": "Delete Section",
+  "deleteSectionMessage": "Are you sure you want to delete the section \"{{sectionName}}\"? This action will permanently delete the section and all its related items. This action cannot be undone.",
+  "deleteSectionSuccessTitle": "Section Deleted",
+  "deleteSectionSuccessMessage": "Section has been deleted successfully.",
   "addSuccessTitle": "Topic Added",
   "addSuccessMessage": "Topic has been added successfully.",
   "updateSuccessTitle": "Topic Updated",
   "updateSuccessMessage": "Topic has been updated successfully.",
+  "addSectionSuccessTitle": "Section Added",
+  "addSectionSuccessMessage": "Section has been added successfully.",
+  "addFolderSuccessTitle": "Folder Added",
+  "addFolderSuccessMessage": "Folder has been added successfully.",
+  "updateFolderSuccessTitle": "Folder Updated",
+  "updateFolderSuccessMessage": "Folder has been updated successfully.",
+  "deleteFolderSuccessTitle": "Folder Deleted",
+  "deleteFolderSuccessMessage": "Folder has been deleted successfully.",
+  "sectionMetadata": {
+    "createSuccessTitle": "Section Metadata Created",
+    "createSuccessMessage": "Section metadata has been created successfully.",
+    "updateSuccessTitle": "Section Metadata Updated",
+    "updateSuccessMessage": "Section metadata has been updated successfully."
+  },
   "errors": {
     "notFoundTitle": "Not Found",
     "notFoundMessage": "Topics endpoint not found.",
     "topicNotFoundMessage": "Topic not found.",
+    "somethingWentWrongTitle": "Something went wrong",
+    "somethingWentWrongMessage": "Please try again later.",
     "rateLimitTitle": "Rate Limit Exceeded",
     "rateLimitMessage": "Too many requests. Please try again later.",
     "serverErrorTitle": "Server Error",
@@ -50,6 +80,12 @@
     "noPermissionMessage": "You do not have permission to perform this action.",
     "validationTitle": "Validation Error",
     "validationMessage": "Please check your input and try again."
+  },
+  "folderErrors": {
+    "folderNotFoundMessage": "Folder not found."
+  },
+  "sectionErrors": {
+    "sectionNotFoundMessage": "Section not found."
   },
   "validation": {
     "required": "This field is required.",
@@ -69,5 +105,7 @@
     "missingLogo": "Cover image (logo) is required.",
     "missingBanner": "Thumbnail image (banner) is required.",
     "missingRequiredFields": "All required fields must be filled."
-  }
+  },
+  "deleteFolderTitle": "Delete Folder",
+  "deleteFolderMessage": "Are you sure you want to delete the folder \"{{folderName}}\"? This action will permanently delete the folder and its related items. This action cannot be undone."
 }

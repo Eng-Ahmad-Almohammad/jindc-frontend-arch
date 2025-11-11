@@ -5,7 +5,7 @@ import { useToastHttpHandler } from '@/lib/hooks/useToastHttpHandler';
 import type { CreateTopicApiResponse } from '@/lib/actions/topic-actions';
 
 interface UseCreateTopicOptions {
-  onSuccess?: (topicId: number) => void;
+  onSuccess?: (topicId: string) => void;
   onError?: (error: unknown) => void;
 }
 

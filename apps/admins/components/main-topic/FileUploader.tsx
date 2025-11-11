@@ -2,10 +2,26 @@
 
 import React, { useRef, useState } from 'react';
 import Image from 'next/image';
-import { CheckCircle2, AlertCircle, Upload, X } from 'lucide-react';
+import {
+  CheckCircle2,
+  AlertCircle,
+  Upload,
+  FileText,
+  SquarePen,
+  Trash2,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@jindc/ui/lib/utils';
 import { Field, FieldLabel } from '@jindc/ui/components/field';
+import { Button } from '@jindc/ui/components/button';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@jindc/ui/components/tooltip';
+import { truncateString } from '@/lib/utils/string-utils';
+
+const FILE_NAME_MAX_LENGTH = 30;
 
 interface FileUploaderProps {
   label: string;
@@ -140,6 +156,11 @@ export default function FileUploader({
         jpeg: ['image/jpeg', 'image/jpg'],
         svg: ['image/svg+xml'],
         pdf: ['application/pdf'],
+        csv: ['text/csv'],
+        xlsx: [
+          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        ],
+        xls: ['application/vnd.ms-excel'],
       };
 
       const isValidType = normalizedTypes.some((type) => {
@@ -213,6 +234,11 @@ export default function FileUploader({
         jpeg: ['image/jpeg', 'image/jpg'],
         svg: ['image/svg+xml'],
         pdf: ['application/pdf'],
+        csv: ['text/csv'],
+        xlsx: [
+          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        ],
+        xls: ['application/vnd.ms-excel'],
       };
 
       const isValidType = normalizedTypes.some((type) => {
@@ -277,181 +303,154 @@ export default function FileUploader({
   };
 
   // Determine if we should show existing file or new file
-  const hasFile = file !== null;
   const hasExistingFile = existingFileUrl && !file && !isRemoved;
-  const showExistingFile = hasExistingFile && !hasFile;
+  const showExistingFile = Boolean(hasExistingFile);
+
+  const renderSelectedPreview = (
+    previewName: string,
+    isImage: boolean,
+    previewSource: string | null
+  ) => {
+    const truncatedName = truncateString(
+      previewName ?? '',
+      FILE_NAME_MAX_LENGTH
+    );
+    const showTooltip =
+      previewName && previewName.length > FILE_NAME_MAX_LENGTH;
+    const nameContent = (
+      <span className="font-medium text-brand-primary break-words text-center text-sm truncate">
+        {truncatedName}
+      </span>
+    );
+
+    return (
+      <div
+        onDrop={handleDrop}
+        onDragOver={(e) => e.preventDefault()}
+        className={cn(
+          'flex flex-col items-center gap-3 w-full rounded-md border-2 border-dashed px-6 py-6 transition-colors',
+          error || internalError
+            ? 'border-red-500 bg-red-50'
+            : 'border-brand-primary bg-blue-100'
+        )}
+      >
+        <div className="flex flex-col items-center justify-center gap-3">
+          {isImage && previewSource ? (
+            <div className="relative w-16 h-16 rounded-md overflow-hidden border border-brand-primary bg-neutral-white">
+              <Image
+                src={previewSource}
+                alt={previewName}
+                fill
+                className="object-contain"
+                unoptimized
+              />
+            </div>
+          ) : (
+            <FileText className="w-16 h-16 text-brand-primary" />
+          )}
+          <div className="flex items-center gap-2 max-w-[12rem]">
+            <CheckCircle2 className="w-5 h-5 text-brand-primary flex-shrink-0" />
+            {showTooltip ? (
+              <Tooltip>
+                <TooltipTrigger asChild>{nameContent}</TooltipTrigger>
+                <TooltipContent>{previewName}</TooltipContent>
+              </Tooltip>
+            ) : (
+              nameContent
+            )}
+          </div>
+        </div>
+        <div className="flex items-center gap-2">
+          <Button
+            size="icon"
+            onClick={handleClick}
+            disabled={disabled}
+            className="flex-1 bg-brand-primary hover:bg-brand-primary/70 text-neutral-white rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            aria-label={t('fileUpload.replaceFile')}
+          >
+            <SquarePen className="w-5 h-5" />
+          </Button>
+          <Button
+            size="icon"
+            onClick={handleRemove}
+            disabled={disabled}
+            className="flex-1 bg-brand-primary-danger hover:bg-brand-primary-danger/70 text-neutral-white rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            aria-label={t('remove')}
+          >
+            <Trash2 className="w-5 h-5" />
+          </Button>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <Field className="h-full">
       <FieldLabel>
         {label} {isRequired && <span className="text-red-500">*</span>}
       </FieldLabel>
-      <div className="flex flex-col gap-2 w-full h-full min-h-[192px]">
-        {/* Dropzone */}
-        <div
-          onDrop={handleDrop}
-          onDragOver={(e) => e.preventDefault()}
-          className={cn(
-            'flex h-full px-6 py-6 rounded-md border-2 border-dashed',
-            file || showExistingFile
-              ? 'flex-col items-center justify-center gap-3'
-              : 'flex-col justify-between items-center',
-            internalError || error
-              ? 'border-red-500 bg-red-50'
-              : file || showExistingFile
-                ? 'border-green-500 bg-green-50'
-                : 'border-neutral-silver-gray bg-neutral-white'
-          )}
-        >
-          {file ? (
-            // File selected state
-            isImageFile(file) ? (
-              // Image file: show preview with remove button overlay
-              <div className="relative w-full h-full flex items-center justify-center">
-                {imagePreview ? (
-                  <Image
-                    src={imagePreview}
-                    alt={file.name}
-                    fill
-                    className="object-contain rounded-md"
-                    unoptimized
-                  />
-                ) : (
-                  <div className="flex items-center justify-center w-full h-full">
-                    <Upload className="w-8 h-8 text-neutral-silver-gray" />
-                  </div>
-                )}
-                <button
-                  onClick={handleRemove}
-                  disabled={disabled}
-                  className="absolute top-2 right-2 w-8 h-8 rounded-full bg-brand-primary-danger hover:bg-brand-primary-danger/90 text-white flex items-center justify-center border-2 border-white shadow-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed z-10"
-                  type="button"
-                  aria-label={t('remove')}
-                >
-                  <X className="w-4 h-4" />
-                </button>
-                <div className="absolute bottom-2 left-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded truncate">
-                  {file.name}
-                </div>
-              </div>
-            ) : (
-              // Non-image file: show file name and remove button
-              <>
-                <div className="flex items-start gap-2 w-full">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                  <span className="font-medium text-green-700 break-words flex-1">
-                    {file.name}
-                  </span>
-                </div>
-                <button
-                  onClick={handleRemove}
-                  disabled={disabled}
-                  className="bg-brand-primary-danger hover:bg-brand-primary-danger/70 text-neutral-white px-4 py-2 rounded transition-colors flex items-center justify-center border-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-                  type="button"
-                >
-                  {t('remove')}
-                </button>
-              </>
-            )
-          ) : showExistingFile ? (
-            // Existing file from API
-            isImageUrl(existingFileUrl) ? (
-              // Existing image: show preview with remove button overlay
-              <div className="relative w-full h-full flex items-center justify-center">
-                {imagePreview ? (
-                  <Image
-                    src={imagePreview}
-                    alt={getFileNameFromUrl(existingFileUrl)}
-                    fill
-                    className="object-contain rounded-md"
-                    unoptimized
-                  />
-                ) : (
-                  <div className="flex items-center justify-center w-full h-full">
-                    <Upload className="w-8 h-8 text-neutral-silver-gray" />
-                  </div>
-                )}
-                <button
-                  onClick={handleRemove}
-                  disabled={disabled}
-                  className="absolute top-2 right-2 w-8 h-8 rounded-full bg-brand-primary-danger hover:bg-brand-primary-danger/90 text-white flex items-center justify-center border-2 border-white shadow-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed z-10"
-                  type="button"
-                  aria-label={t('remove')}
-                >
-                  <X className="w-4 h-4" />
-                </button>
-                <div className="absolute bottom-2 left-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded truncate">
-                  {getFileNameFromUrl(existingFileUrl)}
-                </div>
-              </div>
-            ) : (
-              // Existing non-image file: show file name and remove/change buttons
-              <>
-                <div className="flex items-start gap-2 w-full">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                  <span className="font-medium text-green-700 break-words flex-1">
-                    {getFileNameFromUrl(existingFileUrl)}
-                  </span>
-                </div>
-                <button
-                  onClick={handleRemove}
-                  disabled={disabled}
-                  className="bg-brand-primary-danger hover:bg-brand-primary-danger/70 text-neutral-white px-4 py-2 rounded transition-colors flex items-center justify-center border-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-                  type="button"
-                >
-                  {t('remove')}
-                </button>
-              </>
-            )
-          ) : (
-            // No file selected: show upload UI
-            <>
-              <Upload
-                className={cn(
-                  'w-6 h-6',
-                  internalError || error
-                    ? 'text-red-500'
-                    : 'text-neutral-silver-gray'
-                )}
-              />
-              <p
-                className={cn(
-                  'font-medium text-center',
-                  internalError || error
-                    ? 'text-red-700'
-                    : 'text-neutral-rich-black'
-                )}
-              >
-                {t('noFileSelected')}
-              </p>
-              <p className="text-xs text-neutral-silver-gray text-center">
-                {t('fileUpload.maxSize', {
-                  maxSize: maxSizeMB,
-                  types: acceptedTypes.join(', '),
-                  defaultValue: `Maximum file size is ${maxSizeMB}MB, supported formats: ${acceptedTypes.join(', ')}`,
-                })}
-              </p>
-              <button
-                type="button"
-                onClick={handleClick}
-                className="mt-2 px-4 bg-brand-primary rounded-md py-2 text-white text-sm cursor-pointer hover:bg-brand-primary/70 disabled:opacity-50 disabled:cursor-not-allowed"
-                disabled={disabled}
-              >
-                {t('browseFiles')}
-              </button>
-            </>
-          )}
-          <input
-            type="file"
-            ref={fileInputRef}
-            accept={acceptedTypes.join(',')}
-            className="hidden"
-            onChange={handleFileSelect}
-            disabled={disabled}
-          />
-        </div>
+      <div className="flex flex-col gap-2 w-full h-full">
+        {file ? (
+          renderSelectedPreview(file.name, isImageFile(file), imagePreview)
+        ) : showExistingFile ? (
+          renderSelectedPreview(
+            getFileNameFromUrl(existingFileUrl),
+            isImageUrl(existingFileUrl),
+            imagePreview
+          )
+        ) : (
+          <div
+            onDrop={handleDrop}
+            onDragOver={(e) => e.preventDefault()}
+            className={cn(
+              'flex flex-col items-center justify-between gap-3 px-6 py-6 rounded-md border-2 border-dashed border-neutral-silver-gray bg-neutral-white h-full',
+              internalError || error ? 'border-red-500 bg-red-50' : ''
+            )}
+          >
+            <Upload
+              className={cn(
+                'w-6 h-6',
+                internalError || error
+                  ? 'text-red-500'
+                  : 'text-neutral-silver-gray'
+              )}
+            />
+            <p
+              className={cn(
+                'font-medium text-center',
+                internalError || error
+                  ? 'text-red-700'
+                  : 'text-neutral-rich-black'
+              )}
+            >
+              {t('noFileSelected')}
+            </p>
+            <p className="text-xs text-neutral-silver-gray text-center">
+              {t('fileUpload.maxSize', {
+                maxSize: maxSizeMB,
+                types: acceptedTypes.join(', '),
+                defaultValue: `Maximum file size is ${maxSizeMB}MB, supported formats: ${acceptedTypes.join(', ')}`,
+              })}
+            </p>
+            <Button
+              type="button"
+              onClick={handleClick}
+              className="mt-2 px-4 bg-brand-primary rounded-md py-2 text-white text-sm cursor-pointer hover:bg-brand-primary/70 disabled:opacity-50 disabled:cursor-not-allowed"
+              disabled={disabled}
+            >
+              {t('browseFiles')}
+            </Button>
+          </div>
+        )}
+        <input
+          type="file"
+          ref={fileInputRef}
+          accept={acceptedTypes.join(',')}
+          className="hidden"
+          onChange={handleFileSelect}
+          disabled={disabled}
+        />
 
-        {/* Error Messages */}
         {internalError && (
           <span className="text-sm text-red-500 mt-1 flex items-center gap-1">
             <AlertCircle className="h-3 w-3" />

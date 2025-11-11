@@ -14,6 +14,7 @@ interface PopulationClockPanelProps {
 }
 
 export function PopulationClockPanel({
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   totalPopulation,
   malePopulation,
   femalePopulation,

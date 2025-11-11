@@ -15,6 +15,12 @@ import { Field, FieldLabel } from '@jindc/ui/components/field';
 import { CheckCircle2, X } from 'lucide-react';
 import { cn } from '@jindc/ui/lib/utils';
 import IconPicker from '@/components/IconPicker';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@jindc/ui/components/tooltip';
+import { truncateString } from '@/lib/utils/string-utils';
 
 function toComponentName(iconKey: string): string {
   return iconKey
@@ -31,6 +37,8 @@ interface IconSelectorProps {
   isRequired?: boolean;
   error?: string;
 }
+
+const ICON_NAME_MAX_LENGTH = 30;
 
 export default function IconSelector({
   label,
@@ -52,11 +60,13 @@ export default function IconSelector({
     onIconChange(null);
   };
 
-  const SelectedIcon = selectedIcon
-    ? ((LucideIcons as any)[toComponentName(selectedIcon)] as
-        | React.ComponentType<{ className?: string }>
-        | undefined)
-    : null;
+  const iconComponentName = selectedIcon ? toComponentName(selectedIcon) : null;
+  const SelectedIcon =
+    iconComponentName && iconComponentName in LucideIcons
+      ? (LucideIcons[
+          iconComponentName as keyof typeof LucideIcons
+        ] as React.ComponentType<{ className?: string }>)
+      : null;
 
   return (
     <Field className="h-full">
@@ -69,7 +79,7 @@ export default function IconSelector({
           className={cn(
             'flex h-full px-6 py-6 rounded-md border-2 border-dashed',
             selectedIcon
-              ? 'flex-col items-center justify-center gap-3 border-green-500 bg-green-50'
+              ? 'flex-col items-center justify-center gap-3 border-brand-primary bg-blue-100'
               : 'flex-col justify-between items-center border-neutral-silver-gray bg-neutral-white',
             error ? 'border-red-500 bg-red-50' : ''
           )}
@@ -79,29 +89,42 @@ export default function IconSelector({
             <>
               <div className="flex flex-col items-center justify-center gap-3 w-full">
                 {SelectedIcon && (
-                  <SelectedIcon className="w-16 h-16 text-green-600 flex-shrink-0" />
+                  <SelectedIcon className="w-16 h-16 text-brand-primary flex-shrink-0" />
                 )}
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0" />
-                  <span className="font-medium text-green-700 break-words text-center text-sm">
-                    {selectedIcon}
-                  </span>
+                <div className="flex items-center gap-2 max-w-[12rem]">
+                  <CheckCircle2 className="w-5 h-5 text-brand-primary flex-shrink-0" />
+                  {selectedIcon.length > ICON_NAME_MAX_LENGTH ? (
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <span className="font-medium text-brand-primary text-center text-sm truncate">
+                          {truncateString(selectedIcon, ICON_NAME_MAX_LENGTH)}
+                        </span>
+                      </TooltipTrigger>
+                      <TooltipContent>{selectedIcon}</TooltipContent>
+                    </Tooltip>
+                  ) : (
+                    <span className="font-medium text-brand-primary text-center text-sm truncate">
+                      {selectedIcon}
+                    </span>
+                  )}
                 </div>
               </div>
-              <div className="grid grid-cols-2  gap-2 w-full">
+              <div className="flex items-center gap-2">
                 <Button
                   onClick={() => setIsDialogOpen(true)}
                   disabled={disabled}
-                  className="flex-1 bg-green-600 hover:bg-green-700 text-neutral-white px-4 py-2 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  size="icon"
+                  className="flex-1 bg-brand-primary hover:bg-brand-primary/70 text-neutral-white rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {t('change', { defaultValue: 'Change' })}
+                  <LucideIcons.SquarePen className="w-5 h-5" />
                 </Button>
                 <Button
                   onClick={handleRemove}
                   disabled={disabled}
-                  className="flex-1 bg-brand-primary-danger hover:bg-brand-primary-danger/70 text-neutral-white px-4 py-2 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  size="icon"
+                  className="flex-1 bg-brand-primary-danger hover:bg-brand-primary-danger/70 text-neutral-white rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {t('remove')}
+                  <LucideIcons.Trash2 className="w-5 h-5" />
                 </Button>
               </div>
             </>

@@ -1,8 +1,8 @@
 'use server';
 
 export interface TopicMetadata {
-  id: number;
-  node: number;
+  id: string;
+  node: string;
   icon: string;
   logo: string;
   banner: string;
@@ -92,7 +92,7 @@ function handleApiError(
  * GET /topics/{topic_id}/metadata/
  */
 export async function getTopicMetadata(
-  topicId: number
+  topicId: string
 ): Promise<TopicMetadataApiResponse> {
   try {
     const response = await fetch(`${API_BASE_URL}/${topicId}/metadata/`, {
@@ -125,7 +125,7 @@ export async function getTopicMetadata(
  * POST /topics/{topic_id}/metadata/
  */
 export async function createTopicMetadata(
-  topicId: number,
+  topicId: string,
   formData: FormData
 ): Promise<CreateTopicMetadataApiResponse> {
   try {
@@ -156,8 +156,8 @@ export async function createTopicMetadata(
  * PATCH /topics/{topic_id}/metadata/{id}/
  */
 export async function updateTopicMetadata(
-  topicId: number,
-  metadataId: number,
+  topicId: string,
+  metadataId: string,
   formData: FormData
 ): Promise<UpdateTopicMetadataApiResponse> {
   try {

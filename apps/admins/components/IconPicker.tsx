@@ -4,6 +4,11 @@ import { useMemo, useState } from 'react';
 import * as LucideIcons from 'lucide-react';
 import iconsData from '@/data/icons.json';
 
+interface IconMeta {
+  tags: string[];
+  categories: string[];
+}
+
 function toComponentName(iconKey: string): string {
   return iconKey
     .split('-')
@@ -24,7 +29,7 @@ export default function IconPicker({
 
   const categories = useMemo(() => {
     const all = new Set<string>();
-    Object.values(iconsData).forEach((meta: any) => {
+    Object.values(iconsData).forEach((meta: IconMeta) => {
       (meta.categories || []).forEach((c: string) => all.add(c));
     });
     return ['All', ...Array.from(all).sort()];
@@ -33,7 +38,7 @@ export default function IconPicker({
   const filteredIcons = useMemo(() => {
     const q = query.toLowerCase();
     return Object.entries(iconsData)
-      .filter(([key, meta]: [string, any]) => {
+      .filter(([key, meta]: [string, IconMeta]) => {
         const tags = (meta.tags || []).join(' ').toLowerCase();
         const cats = (meta.categories || []).join(' ').toLowerCase();
         const matchesQuery =
@@ -73,7 +78,9 @@ export default function IconPicker({
       {/* Icons Grid */}
       <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2 sm:gap-4 max-h-[calc(85vh-200px)] sm:max-h-[calc(80vh-200px)] md:max-h-[calc(75vh-200px)] lg:max-h-[calc(70vh-200px)] overflow-y-auto p-2 border rounded-md">
         {filteredIcons.map(([key]) => {
-          const Icon = (LucideIcons as any)[toComponentName(key)];
+          const Icon = (LucideIcons as unknown as Record<string, React.ElementType>)[
+            toComponentName(key)
+          ];
           if (!Icon) return null;
 
           const isSelected = selected === key;
@@ -102,7 +109,7 @@ export default function IconPicker({
 
       {filteredIcons.length === 0 && (
         <p className="text-sm text-gray-500 text-center mt-4">
-          No icons found for "{query}".
+          {`No icons found for "${query}".`}
         </p>
       )}
     </div>

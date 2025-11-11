@@ -3,7 +3,7 @@
 import { type CreateTopicInput } from '../validations/topic-validations';
 
 export interface Topic {
-  id: number;
+  id: string;
   type: string;
   name_en: string;
   name_ar: string;
@@ -115,7 +115,7 @@ export interface DeleteTopicApiResponse {
   error?: TopicApiError;
 }
 
-export async function deleteTopic(id: number): Promise<DeleteTopicApiResponse> {
+export async function deleteTopic(id: string): Promise<DeleteTopicApiResponse> {
   try {
     const response = await fetch(`${API_BASE_URL}/${id}/`, {
       method: 'DELETE',
@@ -162,7 +162,7 @@ export async function createTopic(
 }
 
 export async function updateTopic(
-  id: number,
+  id: string,
   input: CreateTopicInput
 ): Promise<UpdateTopicApiResponse> {
   try {

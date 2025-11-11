@@ -47,11 +47,8 @@ export const createTopicSchema = (t: TranslationFunction) => {
 /**
  * Type inferred from the create topic schema (using default schema for type inference)
  */
-const _defaultCreateTopicSchema = createTopicSchema(
-  (key: string, options?: Record<string, unknown>) =>
-    (options?.defaultValue as string) || key
-);
-export type CreateTopicInput = z.infer<typeof _defaultCreateTopicSchema>;
+export type CreateTopicSchema = ReturnType<typeof createTopicSchema>;
+export type CreateTopicInput = z.infer<CreateTopicSchema>;
 
 /**
  * Validation schema factory for topic names (used in forms)
@@ -68,8 +65,5 @@ export const createTopicNamesSchema = (t: TranslationFunction) => {
 /**
  * Type for topic names form input (using default schema for type inference)
  */
-const _defaultTopicNamesSchema = createTopicNamesSchema(
-  (key: string, options?: Record<string, unknown>) =>
-    (options?.defaultValue as string) || key
-);
-export type TopicNamesInput = z.infer<typeof _defaultTopicNamesSchema>;
+export type TopicNamesSchema = ReturnType<typeof createTopicNamesSchema>;
+export type TopicNamesInput = z.infer<TopicNamesSchema>;

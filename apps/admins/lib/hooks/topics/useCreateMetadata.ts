@@ -25,7 +25,7 @@ export function useCreateMetadata(options?: UseCreateMetadataOptions) {
   return useMutation<
     CreateTopicMetadataApiResponse,
     Error,
-    { topicId: number; input: CreateTopicMetadataInput }
+    { topicId: string; input: CreateTopicMetadataInput }
   >({
     mutationFn: ({ topicId, input }) => {
       // Create FormData in the hook (calling function)

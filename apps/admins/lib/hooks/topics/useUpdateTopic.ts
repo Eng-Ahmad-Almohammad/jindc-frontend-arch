@@ -23,7 +23,7 @@ export function useUpdateTopic(options?: UseUpdateTopicOptions) {
   return useMutation<
     UpdateTopicApiResponse,
     Error,
-    { id: number } & CreateTopicInput
+    { id: string } & CreateTopicInput
   >({
     mutationFn: ({ id, ...input }) => updateTopic(id, input),
     onSuccess: (response) => {

@@ -6,13 +6,16 @@ import TranslationsProvider from '@/components/TranslationsProvider';
 export function generateStaticParams() {
   return i18nConfig.locales.map((locale) => ({ locale }));
 }
-export default async function accountDetailsLayout({
+
+export default async function TopicsLayout({
   children,
-  params: { locale },
-}: {
+  params,
+}: Readonly<{
+  params: Promise<{ locale: string }>;
   children: React.ReactNode;
-  params: { locale: string };
-}) {
+}>): Promise<React.ReactElement> {
+  const { locale } = await params;
+
   if (!i18nConfig.locales.includes(locale)) {
     notFound();
   }
