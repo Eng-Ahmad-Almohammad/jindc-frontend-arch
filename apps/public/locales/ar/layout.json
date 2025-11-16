@@ -1,7 +1,9 @@
 {
   "home": "الصفحة الرئيسية",
-  "BoardData": "لوحة البيانات",
+  "staticalData": "البيانات الإحصائية ",
   "services": "الخدمات",
+  "platforms": "المنصات",
+  "maps": "الخرائط",
   "login": "تسجيل دخول",
   "search": "البحث",
   "sidebar": {

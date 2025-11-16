@@ -31,7 +31,7 @@ export default function TrendChart() {
         'يوليو',
       ],
       labels: {
-        style: { color: '#6B7280', fontSize: '13px' },
+        style: { color: 'var(--color-brand-steel-blue)', fontSize: '13px' },
         y: 20,
       },
       tickLength: 0,
@@ -46,7 +46,7 @@ export default function TrendChart() {
       labels: {
         align: 'left',
         x: 5, // 👈 قرب الأرقام بدون ترك فراغ
-        style: { color: '#9CA3AF', fontSize: '13px' },
+        style: { color: 'var(--color-brand-steel-blue)', fontSize: '13px' },
         formatter: function (this: any) {
           return this.value === 0 ? '0' : this.value / 1000 + 'K';
         },
@@ -75,13 +75,14 @@ export default function TrendChart() {
             [1, 'rgba(0,0,0,0)'],
           ],
         },
-        lineColor: '#000',
+        lineColor: 'var(--color-neutral-aqua)',
         lineWidth: 2,
         marker: { enabled: false },
       },
       spline: {
         marker: { enabled: false },
         dashStyle: 'ShortDash',
+        lineColor: 'var(--color-neutral-light-blue)',
       },
     },
     series: [
@@ -90,13 +91,13 @@ export default function TrendChart() {
         data: [5000, 8000, 12000, 21000, 26000, 23000, 28000],
         type: 'areaspline',
         fillOpacity: 0,
-        color: '#000000',
+        color: 'var(--color-neutral-aqua)',
       },
       {
         name: 'البيانات السابقة',
         data: [4000, 7000, 9000, 16000, 23000, 21000, 25000],
         type: 'spline',
-        color: '#60A5FA',
+        color: 'var(--color-neutral-light-blue)',
         dashStyle: 'ShortDash',
         lineWidth: 1.5,
         fillOpacity: 0,

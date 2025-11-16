@@ -18,7 +18,7 @@ export default function SearchInput({
     <div className="relative">
       {showIcon && (
         <Search
-          className={`absolute ${language === 'ar' ? 'right-4' : 'left-4'} top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-900`}
+          className={`absolute ${language === 'ar' ? 'right-4' : 'left-4'} top-1/2 transform -translate-y-1/2 w-5 h-5 text-neutral-aqua`}
         />
       )}
       <input
@@ -31,7 +31,7 @@ export default function SearchInput({
 
       {showButton && (
         <button
-          className={`absolute ${language === 'ar' ? 'left-3' : 'right-3'} top-1/2 transform -translate-y-1/2 bg-blue-900 text-white px-8 py-3 rounded-full text-sm font-light`}
+          className={`absolute ${language === 'ar' ? 'left-3' : 'right-3'} top-1/2 transform -translate-y-1/2 bg-neutral-aqua text-white px-8 py-3 rounded-full text-sm font-light`}
         >
           {ButtonText}
         </button>

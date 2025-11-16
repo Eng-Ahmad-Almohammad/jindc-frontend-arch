@@ -4,5 +4,12 @@
   "searchPlaceholder": "You can search by typing words like males, females, statistics... etc",
   "PopulationClock": "Population Clock",
   "populationGrowth": "Population Growth Rate",
-  "search": "Search"
+  "search": "Search",
+  "years": "Year",
+  "cities": "Cities",
+  "Unemployment": "Unemployment Rate for Jordanians",
+  "Population": "Population (Millions)",
+  "kpis": "Economic Indicators",
+  "people": "Population",
+  "Details": "Go to Detailed Data"
 }

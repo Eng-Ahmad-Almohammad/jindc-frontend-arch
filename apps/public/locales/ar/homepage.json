@@ -6,7 +6,14 @@
   "populationGrowth": "معدل النمو السكاني",
   "search": "ابحث",
   "mainKpis": "المؤشرات الرئيسية",
+  "kpis": "المؤشرات الاقتصادية",  
   "mainSectors": "القطاعات ",
   "NationalStatistics": "الاحصائيات الوطنية",
-  "kingdom": "الملكية"
+  "kingdom": "الملكية",
+  "years": "سنة",
+  "cities": "المدن",
+  "Unemployment": "معدل البطالة للاردنيين",
+  "Population": "السكان (مليون)",
+  "people": "عدد السكان ",
+  "Details":"الذهاب للبيانات التفصيلية"
 }

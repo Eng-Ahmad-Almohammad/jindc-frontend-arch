@@ -1,6 +1,15 @@
 {
   "Governorate": "محافظة",
-  "searchPlaceholder": "ابحث في بيانات المحافظة ... (مثال: التعليم, الصحة, السكان)",
+  "searchPlaceholder": "البحث عن الإحصائيات والتقارير والبيانات داخل المحافظة...",
   "homepage": "الصفحة الرئيسية",
-  "governorateData": "بيانات محافظة"
+  "governorateData": "بيانات محافظة",
+  "search": "ابحث",
+  "DemographicInformation": "المعلومات الديموغرافيه",
+  "totalArea": "المساحة الإجمالية",
+  "neighboringGovernorates": "المحافظات المجاورة",
+  "mainBrigades": "الالويةالرئيسية ",
+  "km2": "كم²",
+  "mainKpis": "المؤشرات الرئيسية",
+  "mainSectors": "القطاعات ",
+  "viewData": "عرض الفاصيل"
 }

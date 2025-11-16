@@ -1,5 +1,5 @@
 'use client';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import {
   Cloud,
   Sprout,
@@ -13,7 +13,9 @@ import {
 import KpiCard from '../../../../components/KpiCard';
 import EmblaCards from '@jindc/ui/components/slider';
 import { useTranslation } from 'react-i18next';
+import Card from '@/components/Card';
 export default function ViewTopicPage() {
+  const router = useRouter();
   const params = useParams();
   const id = params.id as string;
   const { t } = useTranslation('mainTopics');
@@ -41,49 +43,38 @@ export default function ViewTopicPage() {
       kpis: [
         <KpiCard
           key="kpi-1"
-          icon={<Cloud width={35} height={35} color="black" strokeWidth={2} />}
+          selectedIcon={'cloud'}
           label={'1مجموعة المساحة المزروعه'}
           value={'100000'}
         />,
 
         <KpiCard
           key="kpi-2"
-          icon={<Sprout width={35} height={35} color="black" strokeWidth={2} />}
+          selectedIcon={'sprout'}
           label={'المساحة المزروعة بمحاصيل حقلية'}
           value={'100000'}
         />,
         <KpiCard
           key="kpi-3"
-          icon={
-            <Settings width={35} height={35} color="black" strokeWidth={2} />
-          }
+          selectedIcon={'settings'}
           label={'المساحة المزروعة بأشجار مثمرة'}
           value={'100000'}
         />,
         <KpiCard
           key="kpi-4"
-          icon={
-            <Network width={35} height={35} color="black" strokeWidth={2} />
-          }
+          selectedIcon={'network'}
           label={'المساحة المزروعة بأشجار مثمرة'}
           value={'100000'}
         />,
         <KpiCard
           key="kpi-5"
-          icon={
-            <ShoppingCart
-              width={35}
-              height={35}
-              color="black"
-              strokeWidth={2}
-            />
-          }
+          selectedIcon={'shopping-cart'}
           label={'المساحة المزروعة بأشجار مثمرة'}
           value={'100000'}
         />,
         <KpiCard
           key="kpi-6"
-          icon={<Truck width={35} height={35} color="black" strokeWidth={2} />}
+          selectedIcon={'truck'}
           label={'2مجموعة  المزروعه'}
           value={'100000'}
         />,
@@ -202,29 +193,19 @@ export default function ViewTopicPage() {
         </div>
         <div className="flex flex-col gap-8 w-full p-15">
           <div className="flex items-center gap-2 h-6">
-            <div
-              className="p-[0.20em]   rounded-2xl h-full"
-              style={{
-                background: 'linear-gradient(180deg, #4F46E5 10%, #3B82F6 90%)',
-              }}
-            />
-            <span className="text-3xl  font-bold text-brand-steel">
+            <div className="p-[0.20em] bg-gradient-to-b from-brand-blue to-neutral-aqua  rounded-2xl h-full" />
+            <span className="text-3xl  font-bold text-brand-steel-blue">
               {t('overview')}
             </span>
           </div>
-          <p className="text-brand-steel/80 leading-7 font-arabic">
+          <p className="text-brand-steel-blue/80 leading-7 font-arabic">
             {passedItem?.overview}
           </p>
         </div>
         <div className="flex flex-col gap-8 w-full p-15">
           <div className="flex items-center gap-2 h-6">
-            <div
-              className="p-[0.20em]   rounded-2xl h-full"
-              style={{
-                background: 'linear-gradient(180deg, #4F46E5 10%, #3B82F6 90%)',
-              }}
-            />{' '}
-            <span className="text-3xl  font-bold text-brand-steel">
+            <div className="p-[0.20em]  bg-gradient-to-b from-brand-blue to-neutral-aqua rounded-2xl h-full" />{' '}
+            <span className="text-3xl  font-bold text-brand-steel-blue">
               {t('kpis')}
             </span>
           </div>
@@ -234,48 +215,38 @@ export default function ViewTopicPage() {
         </div>
         <div className="flex flex-col gap-8 w-full p-15">
           <div className="flex items-center gap-2 h-6">
-            <div
-              className="p-[0.20em]   rounded-2xl h-full"
-              style={{
-                background: 'linear-gradient(180deg, #4F46E5 10%, #3B82F6 90%)',
-              }}
-            />{' '}
-            <span className="text-3xl  font-bold text-brand-steel">
+            <div className="p-[0.20em] bg-gradient-to-b from-brand-blue to-neutral-aqua  rounded-2xl h-full" />{' '}
+            <span className="text-3xl  font-bold text-brand-steel-blue">
               {t('subTopics')}
             </span>
           </div>
           <div className="grid grid-cols-3 gap-4">
             {passedItem?.subTopics?.map((item) => (
-              <div
+              <Card
+                onClick={() => {
+                  router.push(`/topics/${id}/${item.id}`);
+                }}
+                className=" group hover:border-neutral-aqua "
                 key={item.id}
-                className=" group bg-white rounded-2xl border border-black/45 p-4 flex items-center justify-center h-32 hover:bg-gray-100 hover:border-2 hover:border-black transition-all duration-300 cursor-pointer"
               >
-                <span className="text-xl font-medium text-black group-hover:underline">
-                  {item.name}
-                </span>
-              </div>
+                <div className="  p-10  text-center    transition-all duration-300 cursor-pointer">
+                  <span className="text-xl  font-medium text-brand-steel-blue group-hover:underline">
+                    {item.name}
+                  </span>
+                </div>
+              </Card>
             ))}
           </div>
         </div>
         <div className="flex flex-col gap-8 w-full p-15">
           <div className="flex items-center gap-2 h-6 ">
-            <div
-              className="p-[0.20em]   rounded-2xl h-full"
-              style={{
-                background: 'linear-gradient(180deg, #4F46E5 10%, #3B82F6 90%)',
-              }}
-            />{' '}
-            <span className="text-3xl  font-bold text-brand-steel">
+            <div className="p-[0.20em] bg-gradient-to-b from-brand-blue to-neutral-aqua  rounded-2xl h-full" />{' '}
+            <span className="text-3xl  font-bold text-brand-steel-blue">
               {t('qa')}
             </span>
           </div>
           <div className="flex items-center gap-2 px-5 h-6">
-            <div
-              className="p-[0.20em]   rounded-2xl h-full"
-              style={{
-                background: 'linear-gradient(180deg, #4F46E5 10%, #3B82F6 90%)',
-              }}
-            />{' '}
+            <div className="p-[0.20em] bg-gradient-to-b from-brand-blue to-neutral-aqua  rounded-2xl h-full" />{' '}
             <span className="text-lg  font-medium text-black underline">
               {passedItem?.file?.name}
             </span>
@@ -296,13 +267,8 @@ export default function ViewTopicPage() {
         </div>
         <div className="flex flex-col gap-8 w-full p-15">
           <div className="flex items-center  gap-2 h-6">
-            <div
-              className="p-[0.20em]   rounded-2xl h-full"
-              style={{
-                background: 'linear-gradient(180deg, #4F46E5 10%, #3B82F6 90%)',
-              }}
-            />{' '}
-            <span className="text-3xl font-bold text-brand-steel">
+            <div className="p-[0.20em] bg-gradient-to-b from-brand-blue to-neutral-aqua  rounded-2xl h-full" />{' '}
+            <span className="text-3xl font-bold text-brand-steel-blue">
               {t('calendar')} - {passedItem?.name}
             </span>
           </div>
@@ -343,13 +309,13 @@ export default function ViewTopicPage() {
                           'linear-gradient(90deg, #52c6f9 10%, #91b0f4 90%)',
                       }}
                     >
-                      <span className="text-md font-bold text-white  text-center font-english">
+                      <span className="text-md font-bold text-white  text-center">
                         {day}
                       </span>
                       <span className="text-sm font-light text-white leading-tight text-center">
                         {month}
                       </span>
-                      <span className="text-sm font-light text-white leading-tight text-center font-english">
+                      <span className="text-sm font-light text-white leading-tight text-center ">
                         {year}
                       </span>
                     </div>

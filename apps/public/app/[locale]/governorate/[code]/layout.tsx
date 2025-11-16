@@ -30,7 +30,7 @@ export default async function accountDetailsLayout({
         locale={locale}
         resources={resources}
       >
-        <main className="flex-1 ">{children}</main>
+        <main className="flex-1  w-[95%] ">{children}</main>
       </TranslationsProvider>
     </div>
   );

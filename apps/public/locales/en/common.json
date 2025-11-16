@@ -8,5 +8,6 @@
   "clickMe": "Click me",
   "learn": "Learn",
   "examples": "Examples",
-  "goToNextjs": "Go to nextjs.org →"
+  "goToNextjs": "Go to nextjs.org →",
+  "viewData": "View Details"
 }
