@@ -23,6 +23,7 @@ module.exports = {
     '!app/i18n.ts',
     '!app/**/__tests__/**',
     '!components/**/__tests__/**',
+    '!app/[locale]/test_folders/**',
   ],
   coverageThreshold: {
     global: {

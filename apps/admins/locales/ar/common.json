@@ -16,5 +16,16 @@
   "Add Dashboard": "إضافة لوحة تحكم",
   "Edit": "تعديل",
   "Submit": "إرسال",
-  "Close": "إغلاق"
+  "Close": "إغلاق",
+  "browseFiles": "تصفح الملفات",
+  "noFileSelected": "لم يتم اختيار ملف",
+  "remove": "إزالة",
+  "selectIcon": "اختر الأيقونة",
+  "noIconSelected": "لم يتم اختيار أيقونة",
+  "change": "تغيير",
+  "fileUpload": {
+    "invalidFileType": "أنواع الإمتدادات المسموحة: {{types}}",
+    "invalidFileSize": "الحد الأقصى لحجم الملف هو {{maxSize}} ميجابايت",
+    "maxSize": "الحد الأقصى لحجم الملف هو {{maxSize}} ميجابايت، الصيغ المدعومة: {{types}}"
+  }
 }

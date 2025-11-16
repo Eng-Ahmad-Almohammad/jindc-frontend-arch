@@ -7,8 +7,9 @@ import initTranslations from '@/app/i18n';
 import TranslationsProvider from '@/components/TranslationsProvider';
 import { Toaster } from 'react-hot-toast';
 import MainNavbar from '@/components/MainNavbar';
-import SidebarMenu from '@/components/Sidebar';
 import Footer from '@/components/Footer';
+import SidebarWrapper from '@/components/SidebarWrapper';
+import AccessibilityWrapper from '@jindc/ui/components/AccessibilityWrapper';
 const geistSans = Geist({
   variable: '--font-geist-sans',
   subsets: ['latin'],
@@ -47,22 +48,29 @@ export default async function RootLayout({
       className={`${locale === 'ar' ? 'font-arabic' : 'font-english'}`}
     >
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased !bg-[#F8FAFC] min-h-screen`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased  bg-main-background min-h-screen overflow-x-hidden`}
       >
-        <TranslationsProvider
-          namespaces={i18nNamespaces}
-          locale={locale}
-          resources={resources}
-        >
-          <MainNavbar />
-          <div className="flex ">
-            <SidebarMenu />
-
-            <main className="flex-1">{children}</main>
-          </div>
-          <Footer />
-          <Toaster />
-        </TranslationsProvider>
+        <AccessibilityWrapper>
+          <TranslationsProvider
+            namespaces={i18nNamespaces}
+            locale={locale}
+            resources={resources}
+          >
+            <MainNavbar />
+            <div className="relative w-full flex">
+              <SidebarWrapper />
+              <main
+                className={`${
+                  locale === 'ar' ? 'md:mr-[60px]' : 'md:ml-[60px]'
+                } flex-1`}
+              >
+                {children}
+              </main>
+            </div>
+            <Footer />
+            <Toaster />
+          </TranslationsProvider>
+        </AccessibilityWrapper>
       </body>
     </html>
   );

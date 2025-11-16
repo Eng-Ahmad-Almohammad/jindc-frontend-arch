@@ -3,8 +3,6 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import * as Highcharts from 'highcharts';
-import 'highcharts/highcharts-3d'; //
-// HighchartsReact ديناميكي بدون SSR
 const HighchartsReact = dynamic(() => import('highcharts-react-official'), {
   ssr: false,
 });
@@ -20,9 +18,12 @@ export default function Donut3DChart({
     value: string;
   }>;
 }) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [options, setOptions] = useState<any>(null);
 
   useEffect(() => {
+    import('highcharts/highcharts-3d');
+
     setOptions({
       chart: {
         type: 'pie',
@@ -78,6 +79,7 @@ export default function Donut3DChart({
       ],
       credits: { enabled: false },
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (!options)

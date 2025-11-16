@@ -11,10 +11,48 @@ import { ChevronRight } from 'lucide-react';
 import DashboardList from '@/components/DashboardList';
 import DashboardViewer from '@/components/DashboardViewer';
 import { PublishedDashboard } from '@/lib/types/dashboard';
-import { getPublishedDashboard } from '@/lib/actions/dashboard-actions';
 import { useRouter } from 'next/navigation';
 import { ReactQueryProvider } from '@/components/ReactQueryProvider';
+
 type ViewMode = 'tree' | 'list' | 'viewer';
+
+type MetadataRecord = Record<string, unknown> | undefined;
+
+const toStringOrNull = (value: unknown): string | null => {
+  if (typeof value === 'string' && value.trim().length > 0) {
+    return value;
+  }
+  if (typeof value === 'number' || typeof value === 'boolean') {
+    return String(value);
+  }
+  return null;
+};
+
+const getFoldersCount = (metadata: MetadataRecord): number => {
+  if (
+    metadata &&
+    typeof metadata === 'object' &&
+    'descendants_count' in metadata &&
+    typeof (metadata as { descendants_count?: { folders?: unknown } })
+      .descendants_count === 'object' &&
+    (metadata as { descendants_count?: { folders?: unknown } })
+      .descendants_count !== null
+  ) {
+    const rawValue = (metadata as { descendants_count?: { folders?: unknown } })
+      .descendants_count?.folders;
+
+    if (typeof rawValue === 'number') {
+      return rawValue;
+    }
+
+    if (typeof rawValue === 'string') {
+      const parsed = Number(rawValue);
+      return Number.isFinite(parsed) ? parsed : 0;
+    }
+  }
+
+  return 0;
+};
 
 interface CategoryPageProps {
   params: Promise<{
@@ -232,119 +270,94 @@ function CategoryContent({ params }: CategoryPageProps) {
                       </div>
 
                       {/* Folder contents */}
-                      {(subData?.items || []).map((item) => (
-                        <div
-                          key={item.id}
-                          onClick={async () => {
-                            console.log('Item:', item);
-                            if (item.type === 'folder') {
-                              setSubCategoryId(item.id as string);
-                            } else if (item.type === 'dashboard') {
-                              // Create a proper dashboard object for the viewer
-                              console.log(
-                                'Dashboard item metadata:',
-                                item.metadata
-                              );
-                              console.log('Dashboard item full data:', item);
+                      {(subData?.items || []).map((item) => {
+                        const metadata = item.metadata as MetadataRecord;
+                        const foldersCount = getFoldersCount(metadata);
 
-                              // Try to extract the correct Superset ID from metadata
-                              const supersetId =
-                                item.metadata?.superset_id ||
-                                item.metadata?.id ||
-                                item.metadata?.dashboard_id ||
-                                item.id;
+                        return (
+                          <div
+                            key={item.id}
+                            onClick={async () => {
+                              console.log('Item:', item);
+                              if (item.type === 'folder') {
+                                setSubCategoryId(item.id as string);
+                              } else if (item.type === 'dashboard') {
+                                // Create a proper dashboard object for the viewer
+                                console.log(
+                                  'Dashboard item metadata:',
+                                  metadata
+                                );
+                                console.log('Dashboard item full data:', item);
 
-                              // Check if we have valid Superset identifiers
-                              if (
-                                !item.metadata?.superset_id &&
-                                !item.metadata?.id &&
-                                !item.metadata?.dashboard_id
-                              ) {
-                                console.warn(
-                                  'No Superset ID found in metadata for dashboard:',
-                                  item.name
+                                const supersetId =
+                                  toStringOrNull(metadata?.superset_id) ??
+                                  toStringOrNull(metadata?.id) ??
+                                  toStringOrNull(metadata?.dashboard_id) ??
+                                  item.id;
+
+                                const embedUuid =
+                                  toStringOrNull(metadata?.embed_uuid) ??
+                                  toStringOrNull(metadata?.uuid) ??
+                                  item.id;
+
+                                const dashboard: PublishedDashboard = {
+                                  id: item.id,
+                                  uuid:
+                                    toStringOrNull(metadata?.uuid) ?? embedUuid,
+                                  embed_uuid: embedUuid,
+                                  title: item.name,
+                                  url:
+                                    toStringOrNull(metadata?.url) ??
+                                    `/superset/dashboard/${supersetId}/`,
+                                  thumbnail_url:
+                                    toStringOrNull(item.thumbnail_url) ?? '',
+                                  is_active: true,
+                                  created_at: item.created_at,
+                                  updated_at: item.updated_at,
+                                  superset_id: supersetId,
+                                };
+
+                                console.log(
+                                  'Extracted supersetId:',
+                                  supersetId
                                 );
                                 console.log(
-                                  'Available metadata keys:',
-                                  Object.keys(item.metadata || {})
+                                  'Created dashboard object:',
+                                  dashboard
                                 );
-
-                                // Try to fetch the dashboard from the published dashboards API as a fallback
-                                try {
-                                  console.log(
-                                    'Attempting to fetch dashboard from published dashboards API...'
-                                  );
-                                  const publishedDashboard =
-                                    await getPublishedDashboard(item.id);
-                                  console.log(
-                                    'Fetched published dashboard:',
-                                    publishedDashboard
-                                  );
-                                  handleDashboardClick(publishedDashboard);
-                                  return;
-                                } catch (error) {
-                                  console.error(
-                                    'Failed to fetch dashboard from published dashboards API:',
-                                    error
-                                  );
-                                  return;
-                                }
+                                handleDashboardClick(dashboard);
+                              } else if (item.type === 'dataset') {
+                                const datasetSupersetId =
+                                  toStringOrNull(metadata?.superset_id) ??
+                                  item.id;
+                                router.push(`/datasets/${datasetSupersetId}`);
+                              } else {
+                                console.log('Unknown item type:', item);
                               }
-
-                              const dashboard: PublishedDashboard = {
-                                id: item.id,
-                                uuid:
-                                  item.metadata?.uuid ||
-                                  item.metadata?.embed_uuid ||
-                                  item.id,
-                                embed_uuid: item.metadata?.embed_uuid,
-                                title: item.name,
-                                url:
-                                  item.metadata?.url ||
-                                  `/superset/dashboard/${supersetId}/`,
-                                thumbnail_url: item.thumbnail_url || '',
-                                is_active: true,
-                                created_at: item.created_at,
-                                updated_at: item.updated_at,
-                                superset_id: supersetId,
-                              };
-
-                              console.log('Extracted supersetId:', supersetId);
-                              console.log(
-                                'Created dashboard object:',
-                                dashboard
-                              );
-                              handleDashboardClick(dashboard);
-                            } else if (item.type === 'dataset') {
-                              router.push(
-                                `/datasets/${item.metadata?.superset_id}`
-                              );
-                            } else {
-                              console.log('Unknown item type:', item);
-                            }
-                          }}
-                          className="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer "
-                        >
-                          <span className="text-lg">
-                            {item.type === 'folder'
-                              ? '📂'
-                              : item.type === 'dataset'
-                                ? '📄'
-                                : '📊'}
-                          </span>
-                          <span className="font-medium text-gray-900 ">
-                            {item.name}
-                          </span>
-                          <span className="text-sm text-gray-500 ml-auto">
-                            {item.type === 'folder'
-                              ? `${item?.metadata?.descendants_count?.folders ?? 0} subfolders`
-                              : item.type}
-                          </span>
-                          <span className="text-sm text-gray-500 ml-4">
-                            {item.updated_at}
-                          </span>
-                        </div>
-                      ))}
+                            }}
+                            className="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer "
+                          >
+                            <span className="text-lg">
+                              {item.type === 'folder'
+                                ? '📂'
+                                : item.type === 'dataset'
+                                  ? '📄'
+                                  : '📊'}
+                            </span>
+                            <span className="font-medium text-gray-900 ">
+                              {item.name}
+                            </span>
+                            <span className="text-sm text-gray-500 ml-auto">
+                              {item.type === 'folder'
+                                ? `${foldersCount} subfolders`
+                                : item.type}
+                            </span>
+                            <span className="text-sm text-gray-500 ml-4">
+                              {item.updated_at}
+                            </span>
+                          </div>
+                        );
+                      })}
                     </div>
                   ) : (
                     <div className="flex items-center justify-center h-full text-gray-500">

@@ -5,6 +5,9 @@
 
 @import 'tw-animate-css';
 
+@custom-variant ar (&:is([lang="ar"] *));
+@custom-variant en (&:is([lang="en"] *));
+
 @custom-variant dark (&:is(.dark *));
 
 /* Arabic Fonts */
@@ -13,18 +16,27 @@
   src: url('/fonts/ge_ss_two/light.otf') format('opentype');
   font-weight: 300;
   font-display: swap;
+  /* Arabic script ranges; excludes ASCII digits U+0030–U+0039 and Arabic-Indic U+0660–0669 */
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
 }
 @font-face {
   font-family: 'GE SS Two';
   src: url('/fonts/ge_ss_two/medium.otf') format('opentype');
   font-weight: 500;
   font-display: swap;
+  /* Arabic script ranges; excludes ASCII digits U+0030–U+0039 and Arabic-Indic U+0660–0669 */
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
 }
 @font-face {
   font-family: 'GE SS Two';
   src: url('/fonts/ge_ss_two/bold.otf') format('opentype');
   font-weight: 700;
   font-display: swap;
+  /* Arabic script ranges; excludes ASCII digits U+0030–U+0039 and Arabic-Indic U+0660–0669 */
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
 }
 
 /* English Fonts */
@@ -96,6 +108,7 @@
   --brand-primary: #204090;
   --brand-steel: #304080;
   --brand-navy: #304090;
+  --brand-primary-danger: #dc2626;
 
   /* Neutral Colors */
   --neutral-white: #ffffff;
@@ -129,6 +142,16 @@
   --blue-800: #1e40af;
   --blue-900: #1e3a8a;
   --blue-950: #1c398e;
+  --blue-sky: #38bdf8;
+  /* Sidebar Colors */
+  --sidebar-overlay: rgba(0, 0, 0, 0.3);
+  --sidebar-header: rgba(29, 78, 216, 0.15);
+  --sidebar-header-icon: #1e3a8a;
+  --sidebar-header-title: #1c398e;
+  --sidebar-header-subtitle: #6b7280;
+  --sidebar-toggle: linear-gradient(to top, #3b82f6, #1d4ed8);
+  --sidebar-toggle-shadow: rgba(0, 0, 0, 0.5);
+  --main-background: linear-gradient(270deg, #f8fafc 0%, #f1f5f9 100%);
 }
 
 .dark {
@@ -168,6 +191,15 @@
   --accessibility-foreground: #f9fafb;
   --font-english: 'Gotham', sans-serif;
   --font-arabic: 'GE SS Two', sans-serif;
+
+  /* Sidebar Colors - Dark Mode */
+  --sidebar-overlay: rgba(0, 0, 0, 0.6);
+  --sidebar-header: rgba(59, 130, 246, 0.2);
+  --sidebar-header-icon: #3b82f6;
+  --sidebar-header-title: #60a5fa;
+  --sidebar-header-subtitle: #9ca3af;
+  --sidebar-toggle: linear-gradient(to top, #3b82f6, #1d4ed8);
+  --sidebar-toggle-shadow: rgba(0, 0, 0, 0.7);
 }
 
 @theme inline {
@@ -218,11 +250,12 @@
   --color-blue-800: var(--blue-800);
   --color-blue-900: var(--blue-900);
   --color-blue-950: var(--blue-950);
-
+  --color-blue-sky: var(--blue-sky);
   /* Brand Colors */
   --color-brand-primary: var(--brand-primary);
   --color-brand-steel: var(--brand-steel);
   --color-brand-navy: var(--brand-navy);
+  --color-brand-primary-danger: var(--brand-primary-danger);
 
   /* Neutral Colors */
   --color-neutral-white: var(--neutral-white);
@@ -247,6 +280,15 @@
   --font-english: var(--font-english);
   --font-arabic: var(--font-arabic);
   --gap-gap-25: var(--gap-25);
+
+  /* Sidebar Colors */
+  --color-sidebar-overlay: var(--sidebar-overlay);
+  --color-sidebar-header: var(--sidebar-header);
+  --color-sidebar-header-icon: var(--sidebar-header-icon);
+  --color-sidebar-header-title: var(--sidebar-header-title);
+  --color-sidebar-header-subtitle: var(--sidebar-header-subtitle);
+  --color-sidebar-toggle: var(--sidebar-toggle);
+  --color-sidebar-toggle-shadow: var(--sidebar-toggle-shadow);
 }
 
 @layer base {
@@ -266,5 +308,25 @@
 @layer components {
   .no-margin-spans > span {
     @apply m-0;
+  }
+
+  /* React Pro Sidebar Custom Styles */
+  .ps-menu-button {
+    padding-left: 5px !important;
+    padding-right: 5px !important;
+  }
+
+  /* Sidebar shadow on hover */
+  .shadow-sidebar-toggle-hover {
+    box-shadow: 2px 0px 32px -2px var(--color-sidebar-toggle-shadow);
+  }
+
+  /* Main Background Gradient */
+  .bg-main-background {
+    background: var(--main-background);
+  }
+  /* Brand Primary Ring Color */
+  .ring-brand-primary {
+    --tw-ring-color: var(--brand-primary);
   }
 }

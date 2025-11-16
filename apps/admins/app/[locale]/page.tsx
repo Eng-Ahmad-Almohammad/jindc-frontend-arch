@@ -1,127 +1,25 @@
 'use client';
-import * as React from 'react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import DashboardNavigation from '@/components/DashboardNavigation';
-import PublishedDashboards from '@/components/PublishedDashboards';
-import AvailableDashboards from '@/components/AvailableDashboards';
-import DatasetNavigation from '@/components/DatasetNavigation';
-import PublishedDatasets from '@/components/PublishedDatasets';
-import AvailableDatasets from '@/components/AvailableDatasets';
-import MainCategoryContent from '@/components/MainCategoryContent';
-import { Button } from '@jindc/ui/components/button';
-import { LayoutDashboard, Database, Folder } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
-// Create a client
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 5 * 60 * 1000, // 5 minutes
-      retry: (failureCount, error) => {
-        // Don't retry on 404 errors
-        if (
-          error &&
-          typeof error === 'object' &&
-          'status' in error &&
-          error.status === 404
-        ) {
-          return false;
-        }
-        return failureCount < 3;
-      },
-    },
-    mutations: {
-      retry: false, // Don't retry mutations by default
-    },
-  },
-});
-
-function DashboardContent() {
-  const [activeSection, setActiveSection] = React.useState<
-    'dashboards' | 'datasets' | 'main-category'
-  >('dashboards');
-  const [dashboardTab, setDashboardTab] = React.useState<
-    'published' | 'available'
-  >('published');
-  const [datasetTab, setDatasetTab] = React.useState<'published' | 'available'>(
-    'published'
-  );
+export default function AdminDashboard() {
+  const { t } = useTranslation('layout');
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Top Level Navigation */}
-        <div className="flex gap-2 mb-8 p-1 bg-gray-100 rounded-lg w-fit">
-          <Button
-            variant={activeSection === 'dashboards' ? 'default' : 'ghost'}
-            onClick={() => setActiveSection('dashboards')}
-            className="flex items-center gap-2"
-          >
-            <LayoutDashboard className="h-4 w-4" />
-            Dashboards
-          </Button>
-          <Button
-            variant={activeSection === 'datasets' ? 'default' : 'ghost'}
-            onClick={() => setActiveSection('datasets')}
-            className="flex items-center gap-2"
-          >
-            <Database className="h-4 w-4" />
-            Datasets
-          </Button>
-          <Button
-            variant={activeSection === 'main-category' ? 'default' : 'ghost'}
-            onClick={() => setActiveSection('main-category')}
-            className="flex items-center gap-2"
-          >
-            <Folder className="h-4 w-4" />
-            Main Category
-          </Button>
-        </div>
+    <div className="w-full">
+      {/* Dashboard Header Card */}
+      <div className="bg-white rounded-lg shadow-md p-4 sm:p-6 md:p-8 lg:p-10">
+        <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-blue-950 mb-1 sm:mb-2">
+          {t('dashboard.title')}
+        </h1>
+        <p className="text-xs sm:text-sm md:text-base text-gray-600">
+          {t('dashboard.welcome', { name: 'محمد' })}
+        </p>
+      </div>
 
-        {/* Dashboards Section */}
-        {activeSection === 'dashboards' && (
-          <div className="space-y-6">
-            <DashboardNavigation
-              activeTab={dashboardTab}
-              onTabChange={setDashboardTab}
-            />
-            {dashboardTab === 'published' ? (
-              <PublishedDashboards />
-            ) : (
-              <AvailableDashboards />
-            )}
-          </div>
-        )}
-
-        {/* Datasets Section */}
-        {activeSection === 'datasets' && (
-          <div className="space-y-6">
-            <DatasetNavigation
-              activeTab={datasetTab}
-              onTabChange={setDatasetTab}
-            />
-            {datasetTab === 'published' ? (
-              <PublishedDatasets />
-            ) : (
-              <AvailableDatasets />
-            )}
-          </div>
-        )}
-
-        {/* Main Category Section */}
-        {activeSection === 'main-category' && (
-          <div className="space-y-6">
-            <MainCategoryContent />
-          </div>
-        )}
+      {/* Main Content Area - Ready for future components */}
+      <div className="mt-4 sm:mt-6">
+        {/* Future dashboard components will go here */}
       </div>
     </div>
-  );
-}
-
-export default function Home() {
-  return (
-    <QueryClientProvider client={queryClient}>
-      <DashboardContent />
-    </QueryClientProvider>
   );
 }

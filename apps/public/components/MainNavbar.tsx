@@ -1,16 +1,13 @@
 'use client';
 import { useTranslation } from 'react-i18next';
 import { useRouter } from 'next/navigation';
-import {
-
-  Search,
-} from 'lucide-react';
+import { ChevronDown, Search } from 'lucide-react';
 import Image from 'next/image';
 import Accessibility from './Accessibility';
 export default function MainNavbar(): React.ReactElement {
   const router = useRouter();
   const { t } = useTranslation('layout');
- 
+
   const navList = {
     home: {
       name: t('home'),
@@ -20,21 +17,12 @@ export default function MainNavbar(): React.ReactElement {
     BoardData: {
       name: t('BoardData'),
       path: '/board-data',
-      icon: (
-        <Image
-          src="/arrowRight01.png"
-          alt="board-data"
-          width={16}
-          height={16}
-        />
-      ),
+      icon: <ChevronDown width={16} height={16} />,
     },
     services: {
       name: t('services'),
       path: '/services',
-      icon: (
-        <Image src="/arrowRight01.png" alt="services" width={16} height={16} />
-      ),
+      icon: <ChevronDown width={16} height={16} />,
     },
     topics: {
       name: t('sidebar.topics'),
@@ -44,10 +32,10 @@ export default function MainNavbar(): React.ReactElement {
   };
 
   return (
-    <div className="border-b h-[114px] flex flex-col border-gray-200 bg-white duration-300 shadow-lg">
+    <div className="border-b h-[114px] flex flex-col border-gray-200 bg-white duration-300 shadow-lg w-full">
       <Accessibility />
-      <div className="min-w-7xl h-full px-4 sm:px-6 lg:px-8">
-        <div className="flex h-full items-center justify-between ">
+      <div className="w-full h-full px-4 sm:px-6 lg:px-8">
+        <div className="flex h-full items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="flex items-center">
               <Image src="/DOSLogo.png" alt="logo" width={115} height={100} />
@@ -61,7 +49,7 @@ export default function MainNavbar(): React.ReactElement {
                     onClick={() => router.push(item.path)}
                   >
                     <span className="text-sm font-medium">{item.name}</span>
-                    <span className="rotate-90">{item.icon}</span>
+                    <span >{item.icon}</span>
                   </button>
                 ))}
               </div>
