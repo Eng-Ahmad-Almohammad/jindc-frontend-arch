@@ -5,8 +5,8 @@ import Image from 'next/image';
 import {
   useAvailableDashboards,
   usePublishDashboard,
-} from '../lib/hooks/use-available-dashboards';
-import { AvailableDashboard } from '../lib/types/available-dashboard';
+} from '@/lib/hooks/use-available-dashboards';
+import { AvailableDashboard } from '@/lib/types/available-dashboard';
 import {
   Card,
   CardContent,

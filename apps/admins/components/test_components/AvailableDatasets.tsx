@@ -5,7 +5,7 @@ import {
   useAvailableDatasets,
   useDatasetDetails,
   usePublishDataset,
-} from '../lib/hooks/use-available-datasets';
+} from '@/lib/hooks/use-available-datasets';
 import {
   Card,
   CardContent,

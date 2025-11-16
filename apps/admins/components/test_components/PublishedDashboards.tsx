@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { usePublishedDashboards } from '../lib/hooks/use-published-dashboards';
+import { usePublishedDashboards } from '../../lib/hooks/use-published-dashboards';
 import {
   Card,
   CardContent,

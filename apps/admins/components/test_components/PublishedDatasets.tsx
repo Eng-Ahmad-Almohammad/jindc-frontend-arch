@@ -4,7 +4,7 @@ import { useState } from 'react';
 import {
   usePublishedDatasets,
   useUnpublishDataset,
-} from '../lib/hooks/use-published-datasets';
+} from '../../lib/hooks/use-published-datasets';
 import {
   Card,
   CardContent,

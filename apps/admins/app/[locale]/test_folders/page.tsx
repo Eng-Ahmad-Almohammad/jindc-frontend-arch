@@ -1,13 +1,13 @@
 'use client';
 import * as React from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import DashboardNavigation from '@/components/DashboardNavigation';
-import PublishedDashboards from '@/components/PublishedDashboards';
-import AvailableDashboards from '@/components/AvailableDashboards';
-import DatasetNavigation from '@/components/DatasetNavigation';
-import PublishedDatasets from '@/components/PublishedDatasets';
-import AvailableDatasets from '@/components/AvailableDatasets';
-import MainCategoryContent from '@/components/MainCategoryContent';
+import DashboardNavigation from '@/components/test_components/DashboardNavigation';
+import PublishedDashboards from '@/components/test_components/PublishedDashboards';
+import AvailableDashboards from '@/components/test_components/AvailableDashboards';
+import DatasetNavigation from '@/components/test_components/DatasetNavigation';
+import PublishedDatasets from '@/components/test_components/PublishedDatasets';
+import AvailableDatasets from '@/components/test_components/AvailableDatasets';
+import MainCategoryContent from '@/components/test_components/MainCategoryContent';
 import { Button } from '@jindc/ui/components/button';
 import { LayoutDashboard, Database, Folder } from 'lucide-react';
 

@@ -22,6 +22,8 @@ module.exports = {
     '!app/i18n.ts',
     '!app/**/__tests__/**',
     '!components/**/__tests__/**',
+    '!app/[locale]/test_folders/**',
+    '!components/test_components/**',
   ],
   coverageThreshold: {
     global: {
@@ -44,5 +46,9 @@ module.exports = {
     ],
   },
   moduleDirectories: ['node_modules', '<rootDir>/src'],
-  testPathIgnorePatterns: ['<rootDir>/.next/', '<rootDir>/node_modules/'],
+  testPathIgnorePatterns: [
+    '<rootDir>/.next/',
+    '<rootDir>/node_modules/',
+    '<rootDir>/app/[locale]/test_folders/*.tsx',
+  ],
 };

@@ -7,6 +7,7 @@ import {
   DialogHeader,
   DialogClose,
   DialogTitle,
+  DialogDescription,
 } from '@jindc/ui/components/dialog';
 import { Button } from '@jindc/ui/components/button';
 import {
@@ -131,6 +132,7 @@ export default function AddItemDialog({
         showCloseButton={false}
         onInteractOutside={(e) => e.preventDefault()}
       >
+        <DialogDescription className="sr-only" />
         {/* Dialog Header */}
         <DialogHeader className="flex flex-row h-[3rem] justify-between border-b border-neutral-border-grey">
           <DialogTitle className="text-[1.25rem] text-neutral-rich-black border-0 font-medium">
