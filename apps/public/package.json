@@ -15,11 +15,12 @@
   "dependencies": {
     "@amcharts/amcharts4": "^4.10.40",
     "@amcharts/amcharts5": "^5.14.2",
+    "@jindc/ui": "workspace:*",
+    "@radix-ui/react-accordion": "^1.2.12",
+    "echarts": "6.0.0",
     "flexmonster": "latest",
     "highcharts-react-official": "^3.2.3",
-    "react-flexmonster": "latest",
-    "@jindc/ui": "workspace:*",
-    "echarts": "6.0.0"
+    "react-flexmonster": "latest"
   },
   "devDependencies": {
     "@jindc/eslint-config": "workspace:*",

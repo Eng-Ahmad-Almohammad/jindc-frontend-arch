@@ -1,0 +1,12 @@
+{
+  "Governorate": "Governorate",
+  "totalArea": "Total Area",
+  "neighboringGovernorates": "Neighboring Governorates",
+  "mainBrigades": "Main Brigades",
+  "DemographicInformation": "Demographic Information",
+  "search": "Search",
+  "searchPlaceholder": "Search for statistics, reports, and data within the governorate...",
+  "homepage": "Homepage",
+  "governorateData": "Governorate Data",
+  "km2": "km²"
+}

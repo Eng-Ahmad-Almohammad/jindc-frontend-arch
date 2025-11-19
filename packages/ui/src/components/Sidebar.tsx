@@ -111,12 +111,10 @@ export default function SidebarMenu({
         />
       )}
 
-      <div
-        className={`flex h-[90%] rounded-md pt-1 fixed top-[114px] z-50 ${className}`}
-      >
+      <div className={`flex h-[90%]  pt-1 fixed top-[119px] z-50 ${className}`}>
         <Sidebar
           collapsed={collapsed}
-          className={`bg-white rounded-md shadow-md overflow-hidden !w-[60px] ${
+          className={`bg-white  shadow-md overflow-hidden !w-[60px] ${
             collapsed ? 'hidden md:block' : ''
           }`}
           width="360px"
@@ -132,10 +130,10 @@ export default function SidebarMenu({
                   width={35}
                   height={35}
                   alt="Icon"
-                  className="bg-sidebar-header-icon p-[3px] rounded-lg"
+                  className="bg-brand-primary-royal-blue p-[3px] rounded-lg"
                 />
               }
-              className="flex flex-col bg-sidebar-header p-1 rounded-t-md items-center justify-center py-4 mb-8"
+              className="flex flex-col bg-neutral-aqua20 p-1  items-center justify-center py-4 mb-8"
             >
               {!collapsed && (
                 <div className="flex flex-col items-start w-[90%] justify-center">
@@ -194,8 +192,8 @@ export default function SidebarMenu({
 
         {/* Toggle Button */}
         <button
-          className={`group ${currentLocale === 'ar' ? 'rounded-l-2xl' : 'rounded-r-2xl'} bg-gradient-to-t from-[#3B82F6] to-[#1D4ED8]
- text-white w-4 mt-[9rem] h-16 md:h-24 hover:w-5 top-9 hover:shadow-[2px_0px_32px_-2px_black] transition-all duration-300 ease-in-out`}
+          className={`group ${currentLocale === 'ar' ? 'rounded-l-2xl' : 'rounded-r-2xl'} bg-gradient-to-r from-brand-blue to-neutral-aqua
+ text-neutral-white w-4 mt-[15rem] h-16 md:h-24 hover:w-5 top-9 hover:shadow-[2px_0px_32px_-2px_black] transition-all duration-300 ease-in-out`}
           onClick={() => setCollapsed(!collapsed)}
         >
           {currentLocale === 'en' ? (

@@ -1,3 +1,8 @@
 {
-    "mainTopics": "Main Topics"
+  "mainTopics": "Main Topics",
+  "overview": "Overview",
+  "kpis": "KPIs",
+  "subTopics": "Sub Topics",
+  "qa": "Quality Standards",
+  "calendar": "Calendar"
 }

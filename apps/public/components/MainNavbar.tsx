@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { ChevronDown, Search } from 'lucide-react';
 import Image from 'next/image';
 import Accessibility from './Accessibility';
+
 export default function MainNavbar(): React.ReactElement {
   const router = useRouter();
   const { t } = useTranslation('layout');
@@ -14,42 +15,47 @@ export default function MainNavbar(): React.ReactElement {
       path: '/',
       icon: null,
     },
-    BoardData: {
-      name: t('BoardData'),
+    staticalData: {
+      name: t('staticalData'),
       path: '/board-data',
-      icon: <ChevronDown width={16} height={16} />,
+      icon: null,
     },
     services: {
       name: t('services'),
       path: '/services',
-      icon: <ChevronDown width={16} height={16} />,
+      icon: null,
     },
-    topics: {
-      name: t('sidebar.topics'),
-      path: '/topics',
+    platforms: {
+      name: t('platforms'),
+      path: '/platforms',
+      icon: null,
+    },
+    maps: {
+      name: t('maps'),
+      path: '/maps',
       icon: null,
     },
   };
 
   return (
-    <div className="border-b h-[114px] flex flex-col border-gray-200 bg-white duration-300 shadow-lg w-full">
+    <div className=" h-[123px]   flex flex-col  bg-brand-primary-royal-blue duration-300  w-full">
       <Accessibility />
       <div className="w-full h-full px-4 sm:px-6 lg:px-8">
         <div className="flex h-full items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="flex items-center">
-              <Image src="/DOSLogo.png" alt="logo" width={115} height={100} />
+              <Image src="/Final-Logo.svg" alt="logo" width={65} height={100} />
             </div>
             <div className="flex items-center gap-4">
-              <div className="flex gap-3">
+              <div className="flex gap-8">
                 {Object.values(navList).map((item) => (
                   <button
                     key={item.path}
-                    className="px-3 py-1  text-sm font-medium flex items-center gap-2 hover:text-gray-700 hover:border-b-1 hover:border-gray-400"
+                    className="px-3 py-1   text-md font-medium flex items-center justify-center text-neutral-white hover:[box-shadow:0_2px_12px_0_rgba(0,191,255,0.5)] gap-2 rounded-md hover:text-neutral-aqua/70 transition-all duration-400 ease-in-out "
                     onClick={() => router.push(item.path)}
                   >
-                    <span className="text-sm font-medium">{item.name}</span>
-                    <span >{item.icon}</span>
+                    <span className="text-md font-light">{item.name}</span>
+                    {/* <span>{item.icon}</span> */}
                   </button>
                 ))}
               </div>
@@ -58,17 +64,10 @@ export default function MainNavbar(): React.ReactElement {
           </div>
           <div className="flex items-center gap-2 ">
             <div className="flex items-center ">
-              <span className="px-2 py-2 rounded-md text-sm font-medium  hover:text-gray-700">
-                {t('search')}
-              </span>
-              <Search width={16} height={16} />
-            </div>
-            <div className="flex items-center ">
-              <span className="px-2 py-2 rounded-md text-sm font-medium hover:text-gray-700">
+              <span className="px-4 py-2 border-2 border-neutral-aqua rounded-md text-sm font-normal text-neutral-white hover:text-gray-700 hover:[box-shadow:0_0_25px_0_rgba(0,191,255,0.6)]">
                 {' '}
                 {t('login')}
               </span>
-              <Image src="/login.svg" alt="login" width={16} height={16} />
             </div>
           </div>
         </div>

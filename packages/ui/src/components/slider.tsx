@@ -16,8 +16,12 @@ export default function EmblaCards({
   const { i18n } = useTranslation();
   const isRTL = i18n.language === 'ar';
 
-  // Calculate the width percentage for each card
-  const cardWidth = `${100 / cardsPerSlide}%`;
+  // Calculate the width for each card accounting for gaps
+  // We have (cardsPerSlide - 1) gaps, each 16px (1rem = gap-4)
+  // Use calc() to subtract pixel gaps from percentage width
+  const numberOfGaps = cardsPerSlide - 1;
+  const totalGapWidth = numberOfGaps * 12; // 16px per gap
+  const cardWidth = `calc((100% - ${totalGapWidth}px) / ${cardsPerSlide})`;
 
   // Embla Carousel
   const [emblaRef, emblaApi] = useEmblaCarousel({
@@ -52,16 +56,18 @@ export default function EmblaCards({
   return (
     <div
       dir={isRTL ? 'rtl' : 'ltr'}
-      className="w-full flex items-center justify-center gap-4"
+      className="w-full flex items-center mx-auto justify-center gap-5"
     >
       <button
         onClick={() => (isRTL ? scrollNext() : scrollPrev())}
-        className="bg-white/80 hover:bg-white text-gray-700 p-3 rounded-xl h-full shadow transition"
+        className="bg-neutral-aqua hover:shadow-[0_4px_20px_#0B438133] border-2 border-neutral-white text-gray-700 p-3 rounded-full  shadow transition"
       >
-        <ChevronLeft className={`w-6 h-6 ${isRTL ? 'rotate-180' : ''}`} />
+        <ChevronLeft
+          className={`w-6 h-6 ${isRTL ? 'rotate-180' : ''} text-white`}
+        />
       </button>
-      <div className="overflow-hidden flex-1 py-2" ref={emblaRef}>
-        <div className="flex gap-4 pr-5">
+      <div className="overflow-hidden flex-1 py-2 px-3" ref={emblaRef}>
+        <div className="flex gap-5 pr-5">
           {slides.map((slide, index) => (
             <div
               key={index}
@@ -76,9 +82,11 @@ export default function EmblaCards({
 
       <button
         onClick={() => (isRTL ? scrollPrev() : scrollNext())}
-        className="bg-white/80 hover:bg-white text-gray-700 p-3 rounded-xl h-full shadow transition"
+        className="bg-neutral-aqua hover:shadow-[0_4px_20px_rgba(0,0,0,0.12)] border-2 border-neutral-white text-gray-700 p-3 rounded-full  shadow transition"
       >
-        <ChevronRight className={`w-6 h-6 ${isRTL ? 'rotate-180' : ''}`} />
+        <ChevronRight
+          className={`w-6 h-6 ${isRTL ? 'rotate-180' : ''} text-white`}
+        />
       </button>
     </div>
   );

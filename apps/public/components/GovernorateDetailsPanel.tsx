@@ -1,16 +1,24 @@
-import { GovernorateData } from '../lib/data/governorate-data';
+import { governorateData, GovernorateData } from '../lib/data/governorate-data';
+import { MapPinned, X, MoveRight, Users } from 'lucide-react';
+import Image from 'next/image';
+import { useTranslation } from 'react-i18next';
+import { useRouter } from 'next/navigation';
 
 interface GovernorateDetailsPanelProps {
   governorate: GovernorateData;
   language: 'en' | 'ar';
+
   onClose: () => void;
 }
+const totalPopulation = '011,911,620';
 
 export function GovernorateDetailsPanel({
   governorate,
   language,
   onClose,
 }: GovernorateDetailsPanelProps) {
+  const { t } = useTranslation('homepage');
+  const router = useRouter();
   const dataFields = [
     {
       label: 'المساحة الإجمالية',
@@ -46,41 +54,27 @@ export function GovernorateDetailsPanel({
 
   return (
     <div
-      className="flex-1 lg:flex-[1] rounded-lg shadow-lg p-6 bg-white animate-fade-in"
+      className="flex-1 lg:flex-[1]  border-2 border-neutral-aqua20  rounded-lg shadow-lg bg-neutral-white/50 p-5  animate-fade-in"
       dir="rtl"
+      // style={{
+      //   background:
+      //     'linear-gradient(180deg, #EFF6FF 0%, #EEF2FF 53.37%, #F5F3FF 100%)',
+      // }}
     >
       {/* Header with close button */}
-      <div className="flex items-start justify-between mb-6">
+      <div className="flex items-center justify-between  mb-6">
         <div className="flex items-center gap-3">
           {/* Location Icon */}
-          <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
-            <svg
-              className="w-6 h-6 text-blue-600"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-              />
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-              />
-            </svg>
-          </div>
+
+          <MapPinned
+            width={60}
+            height={60}
+            className=" p-3 border-1 border-neutral-aqua bg-neutral-icon-bg10 stroke-1 rounded-xl text-neutral-aqua"
+          />
           <div>
-            <h2 className="text-2xl font-bold text-gray-900">
+            <h2 className="text-lg font-medium text-brand-steel-blue">
               {language === 'ar' ? governorate.nameAr : governorate.nameEn}
             </h2>
-            <span className="inline-block mt-1 px-3 py-1 bg-blue-100 text-blue-600 text-sm font-semibold rounded-full">
-              2024
-            </span>
           </div>
         </div>
         <button
@@ -88,55 +82,75 @@ export function GovernorateDetailsPanel({
           className="text-gray-400 hover:text-gray-600 transition-colors"
           aria-label="Close panel"
         >
-          <svg
-            className="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M6 18L18 6M6 6l12 12"
-            />
-          </svg>
+          <X className="w-10 h-10 stroke-1 text-blue-800 " />
         </button>
+      </div>
+      <div className="flex items-center   mb-6">
+        <Users width={45} height={45} className=" p-3  text-neutral-aqua" />
+        <h2 className="text-xl px-2 font-light text-neutral-aqua">
+          {t('PopulationClock')}
+        </h2>
+      </div>
+
+      {/* Total Population */}
+      <div className="flex items-center justify-center border-b-3 border-neutral-aqua pb-7 gap-1 flex-wrap">
+        {totalPopulation.split('').map((char, index) => {
+          if (char === ',') {
+            return (
+              <span
+                key={index}
+                className="text-neutral-aqua text-4xl font-bold "
+              >
+                {char}
+              </span>
+            );
+          }
+          return (
+            <div
+              key={index}
+              className="bg-neutral-aqua rounded-xl px-2 py-2  shadow-md flex items-center justify-center min-w-[50px] h-[70px]"
+              style={{
+                boxShadow: '0 0 20px 0 rgba(0, 191, 255, 0.4)',
+              }}
+            >
+              <span className="text-white text-4xl font-bold ">{char}</span>
+            </div>
+          );
+        })}
       </div>
 
       {/* Data Fields */}
-      <div className="space-y-4">
+      <div className="flex flex-col gap-4 pt-6">
+        <span className="text-md  text-brand-steel-blue "> بيانات 2024</span>
         {dataFields.map((field, index) => (
           <div
             key={index}
-            className="bg-gray-50 rounded-lg p-4 flex items-center justify-between animate-slide-in hover:bg-gray-100 transition-colors"
+            className="bg-white rounded-lg p-4 border border-gray-200 shadow-sm flex items-center justify-between relative overflow-hidden animate-slide-in hover:shadow-md transition-all"
             style={{ animationDelay: field.delay }}
           >
-            <span className="text-blue-600 font-semibold">{field.label}</span>
-            <span className="text-gray-900 font-bold text-lg">
+            <span className="text-neutral-aqua font-medium text-base">
+              {field.label}:
+            </span>
+            <span className="text-neutral-dark-neutral font-light  ">
               {field.value}
             </span>
+            {/* Vertical gradient bar on right edge */}
+            <div className="absolute right-0 top-0 bottom-0 w-2 rounded-r-lg bg-gradient-to-r from-brand-blue to-neutral-aqua" />
           </div>
         ))}
       </div>
 
       {/* View Details Link */}
       <div className="mt-6 pt-6 border-t border-gray-200">
-        <button className="w-full flex items-center justify-center gap-2 text-blue-600 hover:text-blue-700 font-semibold transition-colors">
-          <span>الذهاب للبيانات التفصيلية</span>
-          <svg
-            className="w-5 h-5"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M15 19l-7-7 7-7"
-            />
-          </svg>
+        <button
+          className="w-full cursor-pointer flex items-center justify-center gap-2  hover:text-neutral-aqua font-medium transition-colors"
+          onClick={() => {
+            router.push(`/governorate/${governorate.code}`);
+            console.log(governorate, governorateData);
+          }}
+        >
+          <MoveRight className="w-5 h-5 " />
+          <span>{t('Details')}</span>
         </button>
       </div>
     </div>

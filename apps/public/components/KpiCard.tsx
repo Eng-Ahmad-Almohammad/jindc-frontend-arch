@@ -1,46 +1,68 @@
 import React from 'react';
-import { ArrowDown, ArrowUp } from 'lucide-react';
+import { TrendingDown, TrendingUp } from 'lucide-react';
+import * as LucideIcons from 'lucide-react';
 
 interface KpiCardProps {
-  icon: React.ReactNode;
+  selectedIcon: string;
   label: string;
   value: string | number;
   trend?: 'up' | 'down' | null;
   trendColor?: string;
   date?: string | null;
+  description?: string;
 }
 
 export default function KpiCard({
-  icon,
+  selectedIcon,
   label,
   value,
   trend = null,
   trendColor = '#22C55E',
+  description,
 }: KpiCardProps) {
+  const SelectedIcon = selectedIcon
+    ? ((LucideIcons as any)[toComponentName(selectedIcon)] as
+        | React.ComponentType<{ className?: string }>
+        | undefined)
+    : null;
+  function toComponentName(iconKey: string): string {
+    return iconKey
+      .split('-')
+      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+      .join('');
+  }
+
   return (
-    <div className="flex flex-col items-center justify-center h-full gap-4 bg-neutral-light-grey rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.08)] p-6 w-full max-w-sm mx-auto transition-transform duration-200 hover:shadow-[0_4px_12px_rgba(0,0,0,0.12)] hover:scale-[1.03]">
+    <div className="flex flex-col items-center justify-center h-full gap-2 bg-neutral-white/50 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.08)] p-6 w-full max-w-sm mx-auto transition-transform duration-200 hover:shadow-[0_4px_12px_rgba(0,0,0,0.12)] hover:scale-[1.03]">
       {/* Icon Section */}
-      <div className="flex items-center justify-center">{icon}</div>
+      <div className="flex items-center p-2 border-2 border-neutral-aqua bg-neutral-icon-bg10 rounded-full justify-center">
+        {SelectedIcon && (
+          <SelectedIcon className="w-7 h-7 text-neutral-aqua flex-shrink-0 stroke-2" />
+        )}
+      </div>
 
       {/* Label Section */}
       <div className="text-center">
-        <p className="text-xs font-medium text-neutral-dark-neutral">{label}</p>
+        <p className="text-md font-medium text-brand-steel-blue">{label}</p>
       </div>
 
       {/* Value and Trend Section */}
       <div className="flex items-center justify-center gap-2">
-        <span className="text-2xl font-semibold text-neutral-dark-neutral font-english">
-          {value}
-        </span>
         {trend && (
           <div className="flex items-center" style={{ color: trendColor }}>
             {trend === 'down' ? (
-              <ArrowDown width={20} height={20} strokeWidth={2.5} />
+              <TrendingDown width={30} height={30} strokeWidth={2} />
             ) : (
-              <ArrowUp width={20} height={20} strokeWidth={2.5} />
+              <TrendingUp width={30} height={30} strokeWidth={2} />
             )}
           </div>
         )}
+        <span className="text-3xl  font-medium tracking-widest   text-brand-steel-blue ">
+          {value}
+        </span>
+      </div>
+      <div className="border-t border-neutral-rich-black/20">
+        <span className="text-xs text-brand-steel-blue">{description}</span>
       </div>
     </div>
   );

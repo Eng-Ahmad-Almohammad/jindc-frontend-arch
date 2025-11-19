@@ -1,4 +1,5 @@
 export interface GovernorateData {
+  code: string;
   nameAr: string;
   nameEn: string;
   area: number;
@@ -11,6 +12,7 @@ export interface GovernorateData {
 
 export const governorateData: Record<string, GovernorateData> = {
   'JO-AM': {
+    code: 'JO-AM',
     nameAr: 'عمان',
     nameEn: 'Amman',
     area: 7579,
@@ -21,6 +23,7 @@ export const governorateData: Record<string, GovernorateData> = {
     females: 48,
   },
   'JO-IR': {
+    code: 'JO-IR',
     nameAr: 'إربد',
     nameEn: 'Irbid',
     area: 1572,
@@ -31,6 +34,7 @@ export const governorateData: Record<string, GovernorateData> = {
     females: 48,
   },
   'JO-MA': {
+    code: 'JO-MA',
     nameAr: 'المفرق',
     nameEn: 'Mafraq',
     area: 26551,
@@ -41,6 +45,7 @@ export const governorateData: Record<string, GovernorateData> = {
     females: 48,
   },
   'JO-AZ': {
+    code: 'JO-AZ',
     nameAr: 'الزرقاء',
     nameEn: 'Zarqa',
     area: 4761,
@@ -51,6 +56,7 @@ export const governorateData: Record<string, GovernorateData> = {
     females: 47,
   },
   'JO-BA': {
+    code: 'JO-BA',
     nameAr: 'البلقاء',
     nameEn: 'Balqa',
     area: 1120,
@@ -61,6 +67,7 @@ export const governorateData: Record<string, GovernorateData> = {
     females: 48,
   },
   'JO-MD': {
+    code: 'JO-MD',
     nameAr: 'مادبا',
     nameEn: 'Madaba',
     area: 940,
@@ -71,6 +78,7 @@ export const governorateData: Record<string, GovernorateData> = {
     females: 48,
   },
   'JO-JA': {
+    code: 'JO-JA',
     nameAr: 'جرش',
     nameEn: 'Jerash',
     area: 410,
@@ -81,6 +89,7 @@ export const governorateData: Record<string, GovernorateData> = {
     females: 48,
   },
   'JO-AJ': {
+    code: 'JO-AJ',
     nameAr: 'عجلون',
     nameEn: 'Ajloun',
     area: 420,
@@ -91,6 +100,7 @@ export const governorateData: Record<string, GovernorateData> = {
     females: 49,
   },
   'JO-KA': {
+    code:'JO-KA',
     nameAr: 'الكرك',
     nameEn: 'Karak',
     area: 3495,
@@ -101,6 +111,7 @@ export const governorateData: Record<string, GovernorateData> = {
     females: 48,
   },
   'JO-AT': {
+    code:'JO-AT',
     nameAr: 'الطفيلة',
     nameEn: 'Tafilah',
     area: 2209,
@@ -111,6 +122,7 @@ export const governorateData: Record<string, GovernorateData> = {
     females: 48,
   },
   'JO-MN': {
+    code:'JO-MN',
     nameAr: 'معان',
     nameEn: "Ma'an",
     area: 32832,
@@ -121,6 +133,7 @@ export const governorateData: Record<string, GovernorateData> = {
     females: 48,
   },
   'JO-AQ': {
+    code:'JO-AQ',
     nameAr: 'العقبة',
     nameEn: 'Aqaba',
     area: 6583,

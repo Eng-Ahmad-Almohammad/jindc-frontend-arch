@@ -80,7 +80,7 @@ export default function Footer(): React.ReactElement {
 
   return (
     <footer
-      className="bg-neutral-dark-neutral text-white relative z-50"
+      className="bg-gradient-to-r from-brand-blue to-neutral-aqua text-white relative z-50"
       dir="rtl"
     >
       {/* Upper Section - Four Columns */}
@@ -251,7 +251,12 @@ export default function Footer(): React.ReactElement {
           <div className="flex items-center gap-4">
             {/* DOS Logo Placeholder - Replace with actual logo */}
             <div className="flex items-center gap-2">
-              <Image src="/DOSLogo.png" alt="logo" width={115} height={100} />
+              <Image
+                src="/Final-Logo.svg"
+                alt="logo"
+                width={115}
+                height={100}
+              />
             </div>
           </div>
         </div>

@@ -1,6 +1,8 @@
 {
   "home": "Home Page",
-  "BoardData": "Dashboard",
+  "staticalData": "Statistical Data",
+  "platforms": "Platforms",
+  "maps": "Maps",
   "services": "Services",
   "login": "Login",
   "search": "Search",

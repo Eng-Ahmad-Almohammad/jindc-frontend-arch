@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import * as Highcharts from 'highcharts';
 const HighchartsReact = dynamic(() => import('highcharts-react-official'), {
   ssr: false,
@@ -30,9 +30,9 @@ export default function Donut3DChart({
         backgroundColor: 'transparent',
         options3d: {
           enabled: true,
-          alpha: 35,
+          alpha: 50,
           beta: 0,
-          depth: 45,
+          depth: 55,
           viewDistance: 25,
         },
       },
@@ -44,7 +44,7 @@ export default function Donut3DChart({
       },
       plotOptions: {
         pie: {
-          innerSize: 100,
+          innerSize: 160,
           depth: 57,
 
           dataLabels: {
@@ -52,20 +52,17 @@ export default function Donut3DChart({
             useHTML: true, // ضروري لتفعيل HTML
             style: {
               fontFamily: 'Gotham',
-              fontSize: '12px',
-
+              fontSize: '24px',
               color: '#1e40af',
             },
             format: `
-    <div style="text-align:center; font-size:12px;">
-      <span>{point.name}</span>
-      <div style="border-top:1px solid #ccc; 0;"></div>
-      <span style="font-size:12px;">{point.y}%</span>
-      </div>
-      <span>{point.value}</span>
-    </div>
-  `,
-            distance: 15, // بعد اللابل عن القطعة
+              <div style="text-align:center; font-size:12px;">
+                <span>{point.name}</span>
+                <div style="border-top:1px solid #ccc; margin:2px 0;"></div>
+                <span style="font-size:12px;">{point.y}%</span>
+              </div>
+            `,
+            distance: 16, // بعد اللابل عن القطعة
           },
         },
       },
@@ -73,23 +70,26 @@ export default function Donut3DChart({
         {
           type: 'pie',
           name: 'Medals',
-          data: data,
+          data: data.map((item) => ({
+            name: item.name,
+            y: item.y,
+            color: item.color,
+            value: item.value,
+          })),
           size: '100%', // حجم الدائرة داخل الرسم
+          center: ['50%', '50%'],
         },
       ],
       credits: { enabled: false },
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [data]);
 
   if (!options)
     return <div className="p-8 text-center text-white">Loading chart...</div>;
 
   return (
-    <div className="w-full max-w-xl mx-auto ">
-      <div className="transform scale-x-125">
-        {' '}
-        {/* لجعل الدونات بيضاوية */}
+    <div className="w-full h-full flex items-center justify-center">
+      <div className="w-full h-full">
         <HighchartsReact highcharts={Highcharts} options={options} />
       </div>
     </div>

@@ -106,7 +106,7 @@ export default function MainTopicsPage() {
                   <div className="text-sm font-medium text-neutral-dark-neutral ">
                     {item.name}
                   </div>
-                  <div className="text-3xl font-semibold text-neutral-dark-black font-english">
+                  <div className="text-3xl font-semibold text-neutral-dark-black ">
                     {item.value}
                   </div>
                 </div>

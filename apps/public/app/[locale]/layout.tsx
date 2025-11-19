@@ -61,8 +61,8 @@ export default async function RootLayout({
               <SidebarWrapper />
               <main
                 className={`${
-                  locale === 'ar' ? 'md:mr-[60px]' : 'md:ml-[60px]'
-                } flex-1`}
+                  locale === 'ar' ? 'md:pr-[60px]' : 'md:pl-[60px]'
+                } flex-1 w-[95%]`}
               >
                 {children}
               </main>
