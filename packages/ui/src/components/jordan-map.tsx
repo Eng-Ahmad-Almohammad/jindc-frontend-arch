@@ -3,18 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
 
-export interface PopulationData {
-  Male: number;
-  Female: number;
-  Total: number;
-  TotalPct: number;
-}
-
 export interface JordanMapProps {
-  /**
-   * Population data keyed by governorate code (e.g., 'JO-AM')
-   */
-  populationData?: Record<string, PopulationData>;
   /**
    * Path to the GeoJSON file for Jordan's governorates
    * @default '/data/jo.geojson'
@@ -101,35 +90,8 @@ export interface JordanMapProps {
   className?: string;
 }
 
-const defaultPopulationData: Record<string, PopulationData> = {
-  'JO-AM': {
-    Male: 2643500,
-    Female: 2276600,
-    Total: 4920100,
-    TotalPct: 41.93,
-  },
-  'JO-BA': { Male: 324400, Female: 279300, Total: 603700, TotalPct: 5.14 },
-  'JO-AZ': { Male: 886600, Female: 789100, Total: 1675700, TotalPct: 14.28 },
-  'JO-MD': { Male: 122900, Female: 109400, Total: 232300, TotalPct: 1.98 },
-  'JO-IR': {
-    Male: 1123700,
-    Female: 1049500,
-    Total: 2173200,
-    TotalPct: 18.52,
-  },
-  'JO-MA': { Male: 348400, Female: 326800, Total: 675200, TotalPct: 5.75 },
-  'JO-JA': { Male: 151400, Female: 139600, Total: 291000, TotalPct: 2.48 },
-  'JO-AJ': { Male: 111400, Female: 104800, Total: 216200, TotalPct: 1.84 },
-  'JO-KA': { Male: 203200, Female: 185500, Total: 388700, TotalPct: 3.31 },
-  'JO-AT': { Male: 61900, Female: 56300, Total: 118200, TotalPct: 1.01 },
-  'JO-MN': { Male: 101600, Female: 92900, Total: 194500, TotalPct: 1.66 },
-  'JO-AQ': { Male: 133500, Female: 111700, Total: 245200, TotalPct: 2.09 },
-};
-
 export function JordanMap({
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  populationData: _populationData = defaultPopulationData,
-  geoJsonPath = '/data/jo.geojson',
+  geoJsonPath = '/api/governorates',
   mapStylePath = '/mapstyles/carto/style-light.json',
   center = [37.0, 31.35],
   zoom = 6.5,
@@ -246,8 +208,12 @@ export function JordanMap({
         },
       });
 
-      // Map is ready - show it with fade-in effect
-      setMapReady(true);
+      // Wait for the layer to be rendered before showing the map
+      // This prevents flash of base map while large GeoJSON is loading
+      mapRef.current.once('idle', () => {
+        // Map is ready - show it with fade-in effect
+        setMapReady(true);
+      });
 
       // ---- Plain fill with shadow effect ----
       mapRef.current.addSource('jordan', { type: 'geojson', data: geojson });
@@ -320,49 +286,12 @@ export function JordanMap({
         },
       });
 
-      // ---- Animated borders ----
+      // ---- Border lines ----
       if (animateBorders) {
-        mapRef.current.addSource('jordan-outline-anim', {
-          type: 'geojson',
-          data: { type: 'FeatureCollection', features: [] },
-        });
-
-        if (!mapRef.current) return;
-
-        mapRef.current.addLayer({
-          id: 'jordan-outline-anim',
-          type: 'line',
-          source: 'jordan-outline-anim',
-          paint: { 'line-color': theme.borderColor, 'line-width': 0.5 },
-        });
-
-        // Define the two groups of governorates
-        const northernGroup = [
-          'JO-MA',
-          'JO-AZ',
-          'JO-IR',
-          'JO-AJ',
-          'JO-JA',
-          'JO-AM',
-        ]; // Mafraq, Zarqa, Irbid, Ajloun, Jerash, Amman
-        const southernGroup = [
-          'JO-MN',
-          'JO-BA',
-          'JO-MD',
-          'JO-KA',
-          'JO-AT',
-          'JO-AQ',
-        ]; // Ma'an, Balqa, Madaba, Karak, Tafilah, Aqaba
-
-        // Separate features into two groups
+        // Convert all polygons to LineString features for borders
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const group1Features: any[] = [];
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const group2Features: any[] = [];
-
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        geojson.features.forEach((polygon: any) => {
-          const lineFeature = {
+        const borderFeatures = geojson.features.map((polygon: any) => {
+          return {
             type: 'Feature',
             geometry: {
               type: 'LineString',
@@ -370,141 +299,31 @@ export function JordanMap({
             },
             properties: polygon.properties,
           };
-
-          if (northernGroup.includes(polygon.properties.shapeISO)) {
-            group1Features.push(lineFeature);
-          } else if (southernGroup.includes(polygon.properties.shapeISO)) {
-            group2Features.push(lineFeature);
-          }
         });
 
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const drawnFeatures: any[] = [];
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const animatedFeatures: any[] = [];
-
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        function animateLine(lineFeature: any, index: number) {
-          const coords = lineFeature.geometry.coordinates;
-          let currentStep = 0;
-          let frameCount = 0;
-          const animatedFeature = {
-            type: 'Feature',
-            geometry: {
-              type: 'LineString',
-              coordinates: [] as [number, number][],
-            },
-            properties: lineFeature.properties,
-          };
-
-          animatedFeatures[index] = animatedFeature;
-
-          function step() {
-            if (currentStep < coords.length) {
-              frameCount++;
-              // Add 1 point every 2 frames for slower animation
-              if (frameCount % 2 === 0) {
-                if (coords[currentStep] && Array.isArray(coords[currentStep])) {
-                  animatedFeature.geometry.coordinates.push(
-                    coords[currentStep] as [number, number]
-                  );
-                }
-                currentStep++;
-              }
-              if (mapRef.current) {
-                const source = mapRef.current.getSource(
-                  'jordan-outline-anim'
-                ) as maplibregl.GeoJSONSource;
-                if (source && 'setData' in source) {
-                  source.setData({
-                    type: 'FeatureCollection',
-                    features: [
-                      ...drawnFeatures,
-                      ...animatedFeatures.filter(
-                        (f) => f && f.geometry.coordinates.length > 0
-                      ),
-                    ],
-                  });
-                }
-              }
-              requestAnimationFrame(step);
-            } else {
-              drawnFeatures.push(animatedFeature);
-            }
-          }
-          step();
-        }
-
-        // Start animating both groups simultaneously
-        let animationIndex = 0;
-
-        // Animate all governorates in Group 1 simultaneously
-        group1Features.forEach((feature) => {
-          animateLine(feature, animationIndex++);
+        mapRef.current.addSource('jordan-outline', {
+          type: 'geojson',
+          data: {
+            type: 'FeatureCollection',
+            features: borderFeatures,
+          },
         });
 
-        // Animate all governorates in Group 2 simultaneously
-        group2Features.forEach((feature) => {
-          animateLine(feature, animationIndex++);
+        if (!mapRef.current) return;
+
+        mapRef.current.addLayer({
+          id: 'jordan-outline',
+          type: 'line',
+          source: 'jordan-outline',
+          paint: { 'line-color': theme.borderColor, 'line-width': 0.5 },
         });
       }
 
       // ---- Hover effect ----
       if (enableHover) {
-        // Load location icon as a bitmap image
-        const img = new Image(32, 32);
-        img.crossOrigin = 'anonymous';
-        img.onload = () => {
-          // Convert the SVG image to black pixels
-          const canvas = document.createElement('canvas');
-          canvas.width = img.width;
-          canvas.height = img.height;
-          const ctx = canvas.getContext('2d');
-
-          if (ctx) {
-            ctx.drawImage(img, 0, 0);
-            const imageData = ctx.getImageData(
-              0,
-              0,
-              canvas.width,
-              canvas.height
-            );
-            const data = imageData.data;
-
-            for (let i = 0; i < data.length; i += 4) {
-              const alpha = data[i + 3];
-              // skip fully transparent pixels
-              if (alpha !== undefined && alpha > 0) {
-                data[i] = 0; // R
-                data[i + 1] = 0; // G
-                data[i + 2] = 0; // B
-              }
-            }
-
-            ctx.putImageData(imageData, 0, 0);
-
-            const blackIcon = new Image();
-            blackIcon.onload = () => {
-              if (mapRef.current && !mapRef.current.hasImage('location-icon')) {
-                mapRef.current.addImage('location-icon', blackIcon);
-              }
-            };
-            blackIcon.src = canvas.toDataURL();
-          }
-        };
-        img.onerror = (err) => {
-          console.error('Failed to load location icon:', err);
-        };
-        img.src = '/location.svg';
         if (!mapRef.current) return;
 
         mapRef.current.addSource('hover-governorate', {
-          type: 'geojson',
-          data: { type: 'FeatureCollection', features: [] },
-        });
-
-        // Separate source for the icon (point geometry)
-        mapRef.current.addSource('hover-icon', {
           type: 'geojson',
           data: { type: 'FeatureCollection', features: [] },
         });
@@ -522,36 +341,8 @@ export function JordanMap({
           },
         });
 
-        // Icon layer uses separate point source
-        mapRef.current.addLayer({
-          id: 'hover-icon-layer',
-          type: 'symbol',
-          source: 'hover-icon',
-          layout: {
-            'icon-image': 'location-icon',
-            'icon-size': 0.6,
-            'icon-anchor': 'bottom',
-            'icon-offset': [20, 50],
-            'icon-allow-overlap': true,
-            'icon-ignore-placement': true,
-          },
-        });
-
         if (!mapRef.current) return;
-        const iconOffsets: Record<string, [number, number]> = {
-          'JO-AM': [30, 30], // Amman
-          'JO-IR': [7, -35], // Irbid
-          'JO-AQ': [10, 90], // Aqaba
-          'JO-MA': [338, -40], // Mafraq
-          'JO-BA': [0, 0],
-          'JO-AZ': [100, 50],
-          'JO-MD': [-15, 20],
-          'JO-JA': [4, 5],
-          'JO-AJ': [-5, 20],
-          'JO-KA': [10, -5],
-          'JO-AT': [0, 5],
-          'JO-MN': [195, -97],
-        };
+
         mapRef.current.on('mousemove', 'jordan-fill', (e) => {
           if (e.features && e.features.length > 0 && mapRef.current) {
             const polygon = e.features[0];
@@ -567,55 +358,6 @@ export function JordanMap({
                 features: [polygon],
               });
             }
-
-            // Calculate centroid of the polygon (approximate)
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            const geometry = polygon.geometry as any;
-            if (geometry && geometry.coordinates && geometry.coordinates[0]) {
-              const coords = geometry.coordinates[0];
-              if (coords && coords.length > 0) {
-                const center = coords.reduce(
-                  (acc: [number, number], curr: [number, number]) => {
-                    acc[0] += curr[0];
-                    acc[1] += curr[1];
-                    return acc;
-                  },
-                  [0, 0]
-                );
-                const centroid: [number, number] = [
-                  center[0] / coords.length,
-                  center[1] / coords.length,
-                ];
-
-                // Update the hover icon source
-                const hoverIconSource = mapRef.current.getSource(
-                  'hover-icon'
-                ) as maplibregl.GeoJSONSource;
-                if (hoverIconSource && 'setData' in hoverIconSource) {
-                  hoverIconSource.setData({
-                    type: 'FeatureCollection',
-                    features: [
-                      {
-                        type: 'Feature',
-                        geometry: { type: 'Point', coordinates: centroid },
-                        properties: {},
-                      },
-                    ],
-                  });
-                }
-              }
-            }
-
-            const code = polygon.properties?.shapeISO;
-            const offset = iconOffsets[code] || [0, -10]; // fallback
-
-            if (mapRef.current) {
-              mapRef.current.setLayoutProperty(
-                'hover-icon-layer',
-                'icon-offset',
-                offset
-              );
-            }
           }
         });
 
@@ -626,18 +368,9 @@ export function JordanMap({
             const hoverFillSource = mapRef.current.getSource(
               'hover-governorate'
             ) as maplibregl.GeoJSONSource;
-            const hoverIconSource = mapRef.current.getSource(
-              'hover-icon'
-            ) as maplibregl.GeoJSONSource;
 
             if (hoverFillSource && 'setData' in hoverFillSource) {
               hoverFillSource.setData({
-                type: 'FeatureCollection',
-                features: [],
-              });
-            }
-            if (hoverIconSource && 'setData' in hoverIconSource) {
-              hoverIconSource.setData({
                 type: 'FeatureCollection',
                 features: [],
               });
@@ -968,8 +701,10 @@ export function JordanMap({
           style={{
             height,
             width,
+            visibility: mapReady ? 'visible' : 'hidden',
             opacity: mapReady ? 1 : 0,
             transition: 'opacity 0.5s ease-in-out',
+            backgroundColor: theme.background,
           }}
         />
       </div>
