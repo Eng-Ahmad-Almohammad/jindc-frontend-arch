@@ -1,6 +1,6 @@
 import { Category, ApiError, CategoryNode } from '../types/category';
 
-const API_BASE_URL = `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/categories`;
+const API_BASE_URL = `${process.env.BASE_BACKEND_API}/api/v1/categories`;
 
 export class CategoryApiError extends Error {
   constructor(

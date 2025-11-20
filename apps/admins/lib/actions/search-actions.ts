@@ -1,6 +1,6 @@
 'use server';
 
-const API_BASE_URL = `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/search`;
+const API_BASE_URL = `${process.env.BASE_BACKEND_API}/api/v1/search`;
 
 export interface SearchResult {
   id: string | number;
@@ -56,7 +56,7 @@ type SearchParams = {
 
 function buildQuery(params: SearchParams): string {
   const search = new URLSearchParams();
-  
+
   if (params.q) {
     search.set('q', params.q.trim());
   }
@@ -75,7 +75,7 @@ function buildQuery(params: SearchParams): string {
   if (typeof params.is_published === 'boolean') {
     search.set('is_published', params.is_published ? 'true' : 'false');
   }
-  
+
   const query = search.toString();
   return query ? `?${query}` : '';
 }
@@ -122,4 +122,3 @@ export async function searchContent(
     };
   }
 }
-

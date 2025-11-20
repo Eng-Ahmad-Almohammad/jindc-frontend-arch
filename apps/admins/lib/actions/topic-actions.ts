@@ -43,7 +43,8 @@ export interface UpdateTopicApiResponse {
   error?: TopicApiError;
 }
 
-const API_BASE_URL = `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/content/topics`;
+const API_BASE_URL = `${process.env.BASE_BACKEND_API}/api/v1/content/topics`;
+console.log('API_BASE_URL', API_BASE_URL);
 
 /**
  * Reusable function to handle network errors

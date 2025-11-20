@@ -1,17 +1,14 @@
 export interface SupersetAvailableDataset {
   id: number;
   table_name: string;
-  columns: string[];
+  columns?: string[];
 }
 
 export interface SupersetAvailableDatasetsResponse {
   page: number;
   page_size: number;
   total: number;
-  results: Array<{
-    id: number;
-    table_name: string;
-  }>;
+  results: SupersetAvailableDataset[];
 }
 
 export interface SupersetAvailableDatasetsError {

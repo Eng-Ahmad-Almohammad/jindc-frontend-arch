@@ -58,7 +58,6 @@ export default function DatasetsPage(): React.ReactElement {
     closeDialog,
     handleDialogOpenChange,
     activeStepIndex,
-    goToStep,
     updateSelectedDatasetId,
     handleNextStep,
     handlePreviousStep,

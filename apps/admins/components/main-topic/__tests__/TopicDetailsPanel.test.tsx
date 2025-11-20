@@ -4,17 +4,17 @@ import TopicDetailsPanel from '../TopicDetailsPanel';
 import type { Topic } from '@/lib/actions/topic-actions';
 import type { Section } from '@/lib/actions/section-actions';
 
-const mockMainTopicDetailsPanel = jest.fn(() => (
+const mockMainTopicDetailsPanel = jest.fn((props: unknown) => (
   <div data-testid="main-topic-panel" />
 ));
-const mockSectionDetailsPanel = jest.fn(() => (
+const mockSectionDetailsPanel = jest.fn((props: unknown) => (
   <div data-testid="section-panel" />
 ));
 
 jest.mock('../MainTopicDetailsPanel', () => {
   return {
     __esModule: true,
-    default: (props: any) => {
+    default: (props: unknown) => {
       mockMainTopicDetailsPanel(props);
       return <div data-testid="main-topic-panel" />;
     },
@@ -24,7 +24,7 @@ jest.mock('../MainTopicDetailsPanel', () => {
 jest.mock('../SectionDetailsPanel', () => {
   return {
     __esModule: true,
-    default: (props: any) => {
+    default: (props: unknown) => {
       mockSectionDetailsPanel(props);
       return <div data-testid="section-panel" />;
     },
@@ -92,12 +92,22 @@ describe('TopicDetailsPanel', () => {
     );
 
     expect(mockMainTopicDetailsPanel).toHaveBeenCalledTimes(1);
-    const props = mockMainTopicDetailsPanel.mock.calls[0][0];
-    expect(props.selectedTopic).toEqual(topic);
-    expect(props.locale).toBe('en');
-    expect(props.arabicSummary).toBe(topic.description_ar);
-    expect(props.englishSummary).toBe(topic.description_en);
-    expect(typeof props.onDescriptionUpdate).toBe('function');
+    const props = mockMainTopicDetailsPanel.mock.calls[0]?.[0];
+    expect(props).toBeDefined();
+    if (props && typeof props === 'object') {
+      expect((props as { selectedTopic: Topic }).selectedTopic).toEqual(topic);
+      expect((props as { locale: string }).locale).toBe('en');
+      expect((props as { arabicSummary: string }).arabicSummary).toBe(
+        topic.description_ar
+      );
+      expect((props as { englishSummary: string }).englishSummary).toBe(
+        topic.description_en
+      );
+      expect(
+        typeof (props as { onDescriptionUpdate: () => void })
+          .onDescriptionUpdate
+      ).toBe('function');
+    }
     expect(mockSectionDetailsPanel).not.toHaveBeenCalled();
   });
 
@@ -129,14 +139,31 @@ describe('TopicDetailsPanel', () => {
     );
 
     expect(mockSectionDetailsPanel).toHaveBeenCalledTimes(1);
-    const props = mockSectionDetailsPanel.mock.calls[0][0];
-    expect(props.selectedSection).toEqual(section);
-    expect(props.arabicSummary).toBe('updated arabic');
-    expect(props.englishSummary).toBe('updated english');
-    expect(props.initialArabicSummary).toBe('initial arabic');
-    expect(props.initialEnglishSummary).toBe('initial english');
-    expect(props.onDescriptionUpdate).toBe(handleSectionUpdate);
-    expect(props.isUpdatingDescription).toBe(true);
+    const props = mockSectionDetailsPanel.mock.calls[0]?.[0];
+    expect(props).toBeDefined();
+    if (props && typeof props === 'object') {
+      expect((props as { selectedSection: Section }).selectedSection).toEqual(
+        section
+      );
+      expect((props as { arabicSummary: string }).arabicSummary).toBe(
+        'updated arabic'
+      );
+      expect((props as { englishSummary: string }).englishSummary).toBe(
+        'updated english'
+      );
+      expect(
+        (props as { initialArabicSummary: string }).initialArabicSummary
+      ).toBe('initial arabic');
+      expect(
+        (props as { initialEnglishSummary: string }).initialEnglishSummary
+      ).toBe('initial english');
+      expect(
+        (props as { onDescriptionUpdate: () => void }).onDescriptionUpdate
+      ).toBe(handleSectionUpdate);
+      expect(
+        (props as { isUpdatingDescription: boolean }).isUpdatingDescription
+      ).toBe(true);
+    }
     expect(mockMainTopicDetailsPanel).not.toHaveBeenCalled();
   });
 });

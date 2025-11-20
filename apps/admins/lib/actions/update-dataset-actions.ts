@@ -39,7 +39,7 @@ export interface UpdateDatasetApiResponse {
   error?: UpdateDatasetApiError;
 }
 
-const API_BASE_URL = `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/superset`;
+const API_BASE_URL = `${process.env.BASE_BACKEND_API}/api/v1/superset`;
 
 function handleNetworkError(error: unknown): UpdateDatasetApiResponse {
   const message =
