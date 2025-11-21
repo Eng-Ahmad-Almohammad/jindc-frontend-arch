@@ -4,15 +4,14 @@ import { useEffect, useState, useRef } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import * as echarts from 'echarts';
-import maplibregl from 'maplibre-gl';
-import 'maplibre-gl/dist/maplibre-gl.css';
 import { useTranslation } from 'react-i18next';
-import { MoveRight, ChartBarIcon, ChevronLeft, MapPinned } from 'lucide-react';
+import { MoveRight, ChevronLeft, MapPinned } from 'lucide-react';
 import SearchInput from '@/components/SearchInput';
 import Card from '@/components/Card';
 import MainSectors from '@/components/mainSectors';
 import KpiCard from '@/components/KpiCard';
 import EmblaCards from '@jindc/ui/components/slider';
+import { GovernorateMap } from '@jindc/ui/components/governorate-map';
 // Population data (same as in map page)
 const populationData = {
   'JO-AM': {
@@ -380,10 +379,6 @@ export default function GovernorateDetail() {
   const educationChartRef = useRef<HTMLDivElement>(null);
   const growthChartRef = useRef<HTMLDivElement>(null);
 
-  // Map refs
-  const mapContainer = useRef<HTMLDivElement>(null);
-  const mapRef = useRef<maplibregl.Map | null>(null);
-
   useEffect(() => {
     const population = populationData[code as keyof typeof populationData];
     const additionalData = generateFakeData(code);
@@ -657,137 +652,6 @@ export default function GovernorateDetail() {
     };
   }, [data, fakeData]);
 
-  // Initialize map - with proper timing
-  useEffect(() => {
-    console.log('Map useEffect triggered, code:', code);
-    console.log('Map container ref:', mapContainer.current);
-    console.log('Map ref current:', mapRef.current);
-
-    if (mapRef.current) {
-      console.log('Map already initialized');
-      return;
-    }
-
-    // Wait for container to be available
-    const initMap = () => {
-      if (!mapContainer.current) {
-        console.log('No map container found, retrying...');
-        setTimeout(initMap, 100);
-        return;
-      }
-
-      console.log('Container found, initializing map...');
-
-      try {
-        mapRef.current = new maplibregl.Map({
-          container: mapContainer.current,
-          style: '/mapstyles/darkmatter/style.json',
-          center: [36.0, 31.0],
-          zoom: 6,
-        });
-
-        console.log('Map created successfully');
-
-        mapRef.current.addControl(
-          new maplibregl.NavigationControl(),
-          'top-right'
-        );
-
-        mapRef.current.on('load', async () => {
-          console.log('Map load event triggered');
-          try {
-            const response = await fetch('/data/jo.geojson');
-            const geojson = await response.json();
-
-            const currentGovernorate = geojson.features.find(
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              (feature: any) => feature.properties.shapeISO === code
-            );
-
-            if (currentGovernorate) {
-              console.log(
-                'Found current governorate:',
-                currentGovernorate.properties.shapeName
-              );
-
-              // Add the current governorate
-              mapRef.current!.addSource('current-governorate', {
-                type: 'geojson',
-                data: {
-                  type: 'FeatureCollection',
-                  features: [currentGovernorate],
-                },
-              });
-
-              mapRef.current!.addLayer({
-                id: 'current-governorate-fill',
-                type: 'fill',
-                source: 'current-governorate',
-                paint: {
-                  'fill-color': '#667eea',
-                  'fill-opacity': 0.4,
-                },
-              });
-
-              mapRef.current!.addLayer({
-                id: 'current-governorate-border',
-                type: 'line',
-                source: 'current-governorate',
-                paint: {
-                  'line-color': '#667eea',
-                  'line-width': 4,
-                },
-              });
-
-              // Don't add other governorates - show only the selected one
-
-              // Fit to bounds
-              const bounds = new maplibregl.LngLatBounds();
-              currentGovernorate.geometry.coordinates[0].forEach(
-                (coord: number[]) => {
-                  if (
-                    coord &&
-                    coord.length >= 2 &&
-                    coord[0] !== undefined &&
-                    coord[1] !== undefined
-                  ) {
-                    bounds.extend([coord[0], coord[1]]);
-                  }
-                }
-              );
-
-              mapRef.current!.fitBounds(bounds, {
-                padding: 50,
-                maxZoom: 10,
-              });
-
-              // Set zoom constraints to prevent losing the geometry
-              mapRef.current!.setMaxZoom(15); // Allow zooming in for detail
-              mapRef.current!.setMinZoom(6); // Prevent zooming out too far
-
-              console.log('Map layers added successfully');
-            }
-          } catch (error) {
-            console.error('Error loading map data:', error);
-          }
-        });
-      } catch (error) {
-        console.error('Error creating map:', error);
-      }
-    };
-
-    // Start the initialization process
-    initMap();
-
-    return () => {
-      if (mapRef.current) {
-        console.log('Cleaning up map');
-        mapRef.current.remove();
-        mapRef.current = null;
-      }
-    };
-  }, [code]);
-
   if (!data || !fakeData) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
@@ -798,23 +662,7 @@ export default function GovernorateDetail() {
       </div>
     );
   }
-  const keyData = [
-    {
-      name: 'معدل بطالة الاردنيين',
-      value: fakeData.economicData.unemploymentRate.toFixed(1),
-      icon: <ChartBarIcon className="w-4 h-4" />,
-    },
-    {
-      name: 'معدل بطالة الاردنيين',
-      value: fakeData.economicData.unemploymentRate.toFixed(1),
-      icon: <ChartBarIcon className="w-4 h-4" />,
-    },
-    {
-      name: 'معدل بطالة الاردنيين',
-      value: fakeData.economicData.unemploymentRate.toFixed(1),
-      icon: <ChartBarIcon className="w-4 h-4" />,
-    },
-  ];
+
   const governorateName =
     governorateNames[code as keyof typeof governorateNames] || 'Unknown';
   return (
@@ -862,23 +710,20 @@ export default function GovernorateDetail() {
           <div className="mb-8 w-[70%]">
             <div className="bg-white rounded-lg shadow overflow-hidden">
               <div className="relative">
-                <div
-                  ref={mapContainer}
-                  style={{
-                    height: '500px',
-                    width: '100%',
-                    minHeight: '500px',
-                    position: 'relative',
-                    backgroundColor: '#f0f0f0',
-                    border: '2px dashed #ccc',
-                  }}
+                <GovernorateMap
+                  governorateCode={code}
+                  height="500px"
+                  width="100%"
+                  showBorders={true}
+                  enableHover={true}
+                  language={language}
+                  isDark={false}
                   className="rounded-b-lg"
-                >
-                  <div className="absolute inset-0 flex items-center justify-center text-gray-500">
-                    Loading map...
-                  </div>
-                </div>
-                <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-2 shadow-lg">
+                  fillColor="#F8F8F8"
+                  borderColor="#000000"
+                  fillOpacity={0.8}
+                />
+                <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-2 shadow-lg z-10">
                   <div className="flex items-center text-sm">
                     <div className="flex items-center">
                       <div className="w-3 h-3 bg-blue-500 rounded-full mr-2"></div>
