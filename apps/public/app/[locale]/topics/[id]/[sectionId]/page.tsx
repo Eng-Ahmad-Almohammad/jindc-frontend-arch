@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useRef, useMemo } from 'react';
+import { useEffect, useRef, useMemo } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import * as echarts from 'echarts';
@@ -24,7 +24,6 @@ import {
 } from '@jindc/ui/components/accordion';
 import KpiCard from '@/components/KpiCard';
 import EmblaCards from '@jindc/ui/components/slider';
-import CalendarWithEvents from '@/components/EventCalender';
 // Population data (same as in map page)
 
 // Demo data for charts
@@ -92,7 +91,7 @@ const generateDemoData = () => {
 export default function SectionPage() {
   const params = useParams();
   const sectionId = params.sectionId as string;
-  const { i18n, t } = useTranslation('sections');
+  const { t } = useTranslation('sections');
 
   // Chart refs
   const genderChartRef = useRef<HTMLDivElement>(null);
@@ -631,7 +630,7 @@ export default function SectionPage() {
               <Accordion
                 type="multiple"
                 className="w-full"
-                defaultValue="item-1"
+                defaultValue={['item-1']}
               >
                 {passedItem?.StatisticalProducts?.map((product) => (
                   <AccordionItem

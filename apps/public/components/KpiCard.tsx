@@ -21,6 +21,7 @@ export default function KpiCard({
   description,
 }: KpiCardProps) {
   const SelectedIcon = selectedIcon
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     ? ((LucideIcons as any)[toComponentName(selectedIcon)] as
         | React.ComponentType<{ className?: string }>
         | undefined)

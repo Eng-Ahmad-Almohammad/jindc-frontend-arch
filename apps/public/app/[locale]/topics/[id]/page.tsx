@@ -1,12 +1,6 @@
 'use client';
 import { useParams, useRouter } from 'next/navigation';
 import {
-  Cloud,
-  Sprout,
-  Settings,
-  Network,
-  ShoppingCart,
-  Truck,
   Download,
   CalendarRange,
 } from 'lucide-react';

@@ -3,8 +3,7 @@
   "ui": "tui",
   "globalEnv": [
     "BASE_BACKEND_API",
-    "NEXT_PUBLIC_BASE_SUPERSET_API",
-    "NEXT_PUBLIC_NGROK_HOSTNAME"
+    "NEXT_PUBLIC_BASE_SUPERSET_API"
   ],
   "tasks": {
     "build": {

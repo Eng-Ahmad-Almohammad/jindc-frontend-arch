@@ -8,11 +8,12 @@ export function generateStaticParams() {
 }
 export default async function sectionLayout({
   children,
-  params: { locale },
+  params,
 }: {
   children: React.ReactNode;
-  params: { locale: string };
+  params: Promise<{ locale: string; id: string; sectionId: string }>;
 }) {
+  const { locale } = await params;
   if (!i18nConfig.locales.includes(locale)) {
     notFound();
   }

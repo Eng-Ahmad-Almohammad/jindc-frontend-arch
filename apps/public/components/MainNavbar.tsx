@@ -1,7 +1,6 @@
 'use client';
 import { useTranslation } from 'react-i18next';
 import { useRouter } from 'next/navigation';
-import { ChevronDown, Search } from 'lucide-react';
 import Image from 'next/image';
 import Accessibility from './Accessibility';
 

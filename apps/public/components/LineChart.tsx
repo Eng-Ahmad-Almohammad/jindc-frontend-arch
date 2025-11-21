@@ -16,10 +16,10 @@ export default function TrendChart() {
       backgroundColor: 'transparent',
       height: 280,
       spacing: [10, 0, 10, 0],
-      marginLeft: 0, // 👈 أزل الهامش الأيسر كليًا
+      marginLeft: 0,
     },
     title: { text: '' },
-    credits: { enabled: false }, // إخفاء Highcharts.com
+    credits: { enabled: false },
     xAxis: {
       categories: [
         'يناير',
@@ -42,11 +42,12 @@ export default function TrendChart() {
     yAxis: {
       title: { text: '' },
       gridLineWidth: 0,
-      lineWidth: 0, // 👈 يخفي خط المحور العمودي
+      lineWidth: 0,
       labels: {
         align: 'left',
-        x: 5, // 👈 قرب الأرقام بدون ترك فراغ
+        x: 5,
         style: { color: 'var(--color-brand-steel-blue)', fontSize: '13px' },
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         formatter: function (this: any) {
           return this.value === 0 ? '0' : this.value / 1000 + 'K';
         },

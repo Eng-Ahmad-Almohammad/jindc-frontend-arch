@@ -33,7 +33,6 @@ export function PopulationClockPanel({
   // femalePopulation,
   // malePercentage,
   // femalePercentage,
-  currentDay,
   currentMonth,
   currentYear,
   currentDate,

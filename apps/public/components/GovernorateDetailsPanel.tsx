@@ -1,6 +1,5 @@
 import { governorateData, GovernorateData } from '../lib/data/governorate-data';
 import { MapPinned, X, MoveRight, Users } from 'lucide-react';
-import Image from 'next/image';
 import { useTranslation } from 'react-i18next';
 import { useRouter } from 'next/navigation';
 

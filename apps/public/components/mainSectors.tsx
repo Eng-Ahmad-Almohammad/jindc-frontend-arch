@@ -1,4 +1,3 @@
-import { Cloud, Sprout, Network, ShoppingCart, Truck } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 import * as LucideIcons from 'lucide-react';
@@ -20,6 +19,7 @@ export default function MainSectors({
   const router = useRouter();
   const { t } = useTranslation('mainTopics');
   const SelectedIcon = icon
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     ? ((LucideIcons as any)[toComponentName(icon)] as
         | React.ComponentType<{ className?: string }>
         | undefined)
