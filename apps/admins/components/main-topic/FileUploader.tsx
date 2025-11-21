@@ -103,7 +103,7 @@ export default function FileUploader({
       return url;
     }
     // If it's a relative path, prepend the backend base URL
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_BACKEND_API || '';
+    const baseUrl = process.env.BASE_BACKEND_API || '';
     return baseUrl + url;
   };
 

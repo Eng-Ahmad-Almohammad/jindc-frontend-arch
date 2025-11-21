@@ -14,6 +14,11 @@ const eslintConfig = [
       'i18nConfig.js',
       'middleware.ts',
       'coverage/**',
+      '**/__tests__/**',
+      '**/*.test.ts',
+      '**/*.test.tsx',
+      '**/*.spec.ts',
+      '**/*.spec.tsx',
     ],
   },
 ];

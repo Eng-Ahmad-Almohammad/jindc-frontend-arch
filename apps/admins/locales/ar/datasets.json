@@ -1,0 +1,225 @@
+{
+  "title": "الجداول الإحصائية",
+  "emptyState": {
+    "title": "قم بإضافة الجداول الإحصائية لعرضها هنا",
+    "subtitle": "لا توجد جداول إحصائية",
+    "cta": "إضافة جدول إحصائي"
+  },
+  "tabs": {
+    "unpublished": "الجداول الإحصائية غير المنشورة",
+    "published": "الجداول الإحصائية المنشورة"
+  },
+  "overview": {
+    "supportingLabel": "مجموعات الجداول",
+    "headingUnpublished": "الجداول الإحصائية غير المنشورة",
+    "headingPublished": "الجداول الإحصائية المنشورة",
+    "description": "راجع الجداول قيد الإعداد، وأكمل بياناتها الوصفية، ثم انشرها على البوابة العامة.",
+    "actions": {
+      "addDataset": "إضافة جدول"
+    }
+  },
+  "filters": {
+    "global": {
+      "title": "ابحث عن الجداول",
+      "description": "ابحث في كامل شجرة المحتوى للعثور على الجدول المطلوب.",
+      "placeholder": "ابحث بالاسم أو مكان العرض…",
+      "clear": "مسح البحث"
+    },
+    "title": "تصفية المؤشرات",
+    "description": "استخدم عوامل التصفية لتضييق النتائج حسب الموضوع أو مكان العرض.",
+    "mainTopics": {
+      "label": "المواضيع الرئيسية",
+      "options": {
+        "all": "جميع المواضيع الرئيسية",
+        "economy": "الاقتصاد",
+        "trade": "التجارة",
+        "education": "التعليم"
+      }
+    },
+    "subTopics": {
+      "label": "المواضيع الفرعية",
+      "options": {
+        "all": "جميع المواضيع الفرعية",
+        "internalTrade": "التجارة الداخلية",
+        "externalTrade": "التجارة الخارجية",
+        "services": "الخدمات"
+      }
+    },
+    "locations": {
+      "label": "مكان العرض",
+      "options": {
+        "all": "جميع المواقع",
+        "landing": "الصفحة الرئيسية",
+        "superset": "Superset",
+        "reports": "التقارير"
+      }
+    },
+    "search": {
+      "label": "البحث عن اسم الجدول",
+      "placeholder": "ابحث في الجداول…"
+    },
+    "actions": {
+      "reset": "إعادة التعيين",
+      "apply": "تطبيق التصفية"
+    }
+  },
+  "list": {
+    "heading": "الجداول المتاحة",
+    "totalLabel": "عرض {{count}} نتائج",
+    "columnsCount": "{{used}} / {{total}} أعمدة",
+    "topicLabel": "{{folderTitle}} / {{subTopic}}",
+    "selectedColumnsTitle": "الأعمدة المختارة ({{count}})",
+    "moreTags": "+{{count}} المزيد",
+    "status": {
+      "unpublished": "جاهز للنشر",
+      "published": "تم النشر",
+      "inReview": "بانتظار المراجعة"
+    },
+    "actions": {
+      "publish": "نشر",
+      "unpublish": "إلغاء النشر",
+      "open": "فتح الجدول",
+      "more": "إجراءات إضافية",
+      "edit": "تعديل",
+      "delete": "حذف"
+    },
+    "tags": {
+      "category": "الفئة",
+      "productName": "اسم المنتج",
+      "identifier": "المعرف",
+      "rating": "التقييم"
+    },
+    "samples": {
+      "suppliers": {
+        "title": "الموردين",
+        "mainTopic": "التجارة الداخلية",
+        "subTopic": "تجارة الحرير"
+      },
+      "employees": {
+        "title": "الموظفين",
+        "mainTopic": "التجارة الداخلية",
+        "subTopic": "تجارة الحرير"
+      },
+      "customers": {
+        "title": "العملاء",
+        "mainTopic": "التجارة الداخلية",
+        "subTopic": "تجارة الحرير"
+      },
+      "products": {
+        "title": "المنتجات",
+        "mainTopic": "التجارة الداخلية",
+        "subTopic": "تجارة الحرير"
+      },
+      "financialMetrics": {
+        "title": "المؤشرات المالية",
+        "mainTopic": "الاقتصاد",
+        "subTopic": "الأسواق المالية"
+      },
+      "development": {
+        "title": "مؤشرات التنمية",
+        "mainTopic": "الاقتصاد",
+        "subTopic": "التنمية الاقتصادية"
+      },
+      "logistics": {
+        "title": "أداء الخدمات اللوجستية",
+        "mainTopic": "التجارة",
+        "subTopic": "الخدمات اللوجستية"
+      },
+      "inventory": {
+        "title": "حالة المخزون",
+        "mainTopic": "التجارة",
+        "subTopic": "عمليات المستودعات"
+      }
+    }
+  },
+  "dialog": {
+    "title": "إضافة جدول إحصائي",
+    "editTitle": "تعديل الجدول",
+    "steps": {
+      "selectDataset": "اختيار الجدول",
+      "selectColumns": "اختيار الأعمدة",
+      "selectClassification": "اختيار التصنيف",
+      "tableName": "إدخال اسم الجدول"
+    },
+    "searchPlaceholder": "ابحث في الجداول…",
+    "clearSearch": "مسح",
+    "noResults": "لا توجد جداول مطابقة لبحثك.",
+    "actions": {
+      "cancel": "إلغاء",
+      "next": "التالي",
+      "previous": "السابق",
+      "confirm": "تأكيد الإضافة",
+      "edit": "تعديل"
+    },
+    "sampleOptions": {
+      "pre2009": "جداول قبل ٢٠٠٩"
+    },
+    "columnStep": {
+      "selectAll": "اختيار جميع الأعمدة",
+      "selectedTableLabel": "الجدول المحدد:",
+      "noColumns": "لا توجد أعمدة متاحة.",
+      "searchPlaceholder": "ابحث في الأعمدة…",
+      "columns": {
+        "id": "ID",
+        "name": "اسم المنتج",
+        "category": "الفئة",
+        "price": "السعر",
+        "status": "الحالة",
+        "addedAt": "تاريخ الإضافة"
+      }
+    },
+    "classificationStep": {
+      "selectedTableLabel": "الجدول المحدد:",
+      "selectedColumnsLabel": "عدد الأعمدة المختارة:",
+      "noResults": "لا توجد تصنيفات مطابقة لبحثك.",
+      "searchPlaceholder": "ابحث عن جداول...",
+      "startTyping": "ابدأ بالكتابة للبحث عن المجلدات…",
+      "untitledSection": "بدون قسم",
+      "groups": {
+        "education": "تعليم",
+        "economy": "اقتصاد"
+      },
+      "options": {
+        "educationModern": "جداول التعليم الحديثة",
+        "economyRecent": "الجداول الاقتصادية الحديثة"
+      }
+    },
+    "metadataStep": {
+      "nameArLabel": "الاسم العربي",
+      "nameEnLabel": "الاسم الإنجليزي",
+      "nameArPlaceholder": "أدخل الاسم العربي…",
+      "nameEnPlaceholder": "أدخل الاسم الإنجليزي…"
+    }
+  },
+  "publishSuccessTitle": "تم نشر الجدول",
+  "publishSuccessMessage": "تم نشر الجدول الإحصائي بنجاح.",
+  "deleteDatasetTitle": "حذف الجدول",
+  "deleteDatasetMessage": "هل أنت متأكد أنك تريد حذف هذا الجدول؟ سيؤدي ذلك إلى حذف الجدول وجميع البيانات المرتبطة به بشكل دائم. لا يمكن التراجع عن هذا الإجراء.",
+  "confirmDelete": "حذف",
+  "cancel": "إلغاء",
+  "deleteSuccessTitle": "تم حذف الجدول",
+  "deleteSuccessMessage": "تم حذف الجدول بنجاح.",
+  "updateSuccessTitle": "تم تحديث الجدول",
+  "updateSuccessMessage": "تم تحديث بيانات الجدول بنجاح.",
+  "confirmPublishTitle": "نشر الجدول",
+  "confirmPublishMessage": "هل أنت متأكد من رغبتك في نشر هذا الجدول؟ سيصبح متاحًا للعامة.",
+  "confirmUnpublishTitle": "إلغاء نشر الجدول",
+  "confirmUnpublishMessage": "هل أنت متأكد من رغبتك في إلغاء نشر هذا الجدول؟ لن يكون مرئيًا للعامة.",
+  "errors": {
+    "notFoundTitle": "غير موجود",
+    "notFoundMessage": "لم يتم العثور على واجهة نشر الجداول.",
+    "datasetNotFoundMessage": "لم يتم العثور على الجدول في Superset.",
+    "noPermissionTitle": "وصول مرفوض",
+    "noPermissionMessage": "ليست لديك صلاحية لنشر الجداول.",
+    "rateLimitTitle": "تم تجاوز الحد",
+    "rateLimitMessage": "طلبات كثيرة. الرجاء المحاولة لاحقاً.",
+    "serverErrorTitle": "خطأ في الخادم",
+    "serverErrorMessage": "حدث خطأ داخلي في الخادم. الرجاء المحاولة لاحقاً.",
+    "genericPublishError": "حدث خطأ أثناء نشر الجدول."
+  },
+  "validation": {
+    "required": "هذا الحقل مطلوب.",
+    "cannotBeEmpty": "هذا الحقل لا يمكن أن يكون فارغاً.",
+    "maxLength": "هذا الحقل لا يمكن أن يتجاوز {{max}} حرفاً."
+  }
+}

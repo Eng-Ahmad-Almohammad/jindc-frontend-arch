@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import FullCalendar from '@fullcalendar/react';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
@@ -36,79 +36,85 @@ export default function CalendarWithEvents() {
   const calendarRef = useRef<FullCalendar>(null);
 
   // Color palette for events - each event gets a unique color
-  const eventColors = [
-    {
-      backgroundColor: 'var(--color-neutral-aqua)',
-      borderColor: 'var(--color-neutral-aqua)',
-      textColor: 'var(--color-neutral-white)',
-    }, // yellow-600
-    {
-      backgroundColor: 'var(--color-brand-blue)',
-      borderColor: 'var(--color-brand-blue)',
-      textColor: 'var(--color-neutral-white)',
-    }, // pink-400
-    {
-      backgroundColor: 'var(--color-brand-steel)',
-      borderColor: 'var(--color-brand-steel)',
-      textColor: 'var(--color-neutral-white)',
-    }, // red-500
-    {
-      backgroundColor: 'var(--color-brand-navy)',
-      borderColor: 'var(--color-brand-navy)',
-      textColor: 'var(--color-neutral-white)',
-    }, // blue-500
-    {
-      backgroundColor: '#10b981',
-      borderColor: '#059669',
-      textColor: '#ffffff',
-    }, // green-500
-    {
-      backgroundColor: '#8b5cf6',
-      borderColor: '#7c3aed',
-      textColor: '#ffffff',
-    }, // purple-500
-    {
-      backgroundColor: '#f59e0b',
-      borderColor: '#d97706',
-      textColor: '#ffffff',
-    }, // amber-500
-    {
-      backgroundColor: '#06b6d4',
-      borderColor: '#0891b2',
-      textColor: '#ffffff',
-    }, // cyan-500
-  ];
+  const eventColors = useMemo(
+    () => [
+      {
+        backgroundColor: 'var(--color-neutral-aqua)',
+        borderColor: 'var(--color-neutral-aqua)',
+        textColor: 'var(--color-neutral-white)',
+      }, // yellow-600
+      {
+        backgroundColor: 'var(--color-brand-blue)',
+        borderColor: 'var(--color-brand-blue)',
+        textColor: 'var(--color-neutral-white)',
+      }, // pink-400
+      {
+        backgroundColor: 'var(--color-brand-steel)',
+        borderColor: 'var(--color-brand-steel)',
+        textColor: 'var(--color-neutral-white)',
+      }, // red-500
+      {
+        backgroundColor: 'var(--color-brand-navy)',
+        borderColor: 'var(--color-brand-navy)',
+        textColor: 'var(--color-neutral-white)',
+      }, // blue-500
+      {
+        backgroundColor: '#10b981',
+        borderColor: '#059669',
+        textColor: '#ffffff',
+      }, // green-500
+      {
+        backgroundColor: '#8b5cf6',
+        borderColor: '#7c3aed',
+        textColor: '#ffffff',
+      }, // purple-500
+      {
+        backgroundColor: '#f59e0b',
+        borderColor: '#d97706',
+        textColor: '#ffffff',
+      }, // amber-500
+      {
+        backgroundColor: '#06b6d4',
+        borderColor: '#0891b2',
+        textColor: '#ffffff',
+      }, // cyan-500
+    ],
+    []
+  );
 
-  const events = [
-    {
-      id: '1',
-      title: 'Fall Harvest Festival',
-      date: '2025-11-12',
-      description: 'تفاصيل الحدث 1',
-      ...eventColors[0],
-    },
-    {
-      id: '2',
-      title: 'Event 2',
-      date: '2025-11-12',
-      description: 'تفاصيل الحدث 2',
-      ...eventColors[1],
-    },
-    {
-      id: '3',
-      title: 'Event 3',
-      date: '2025-11-12',
-      description: 'تفاصيل الحدث 3',
-      ...eventColors[2],
-    },
-    {
-      id: '4',
-      title: 'Conference',
-      date: '2025-11-15',
-      description: 'تفاصيل الحدث 4',
-      ...eventColors[3],
-    },
-  ];
+  const events = useMemo(
+    () => [
+      {
+        id: '1',
+        title: 'Fall Harvest Festival',
+        date: '2025-11-12',
+        description: 'تفاصيل الحدث 1',
+        ...eventColors[0],
+      },
+      {
+        id: '2',
+        title: 'Event 2',
+        date: '2025-11-12',
+        description: 'تفاصيل الحدث 2',
+        ...eventColors[1],
+      },
+      {
+        id: '3',
+        title: 'Event 3',
+        date: '2025-11-12',
+        description: 'تفاصيل الحدث 3',
+        ...eventColors[2],
+      },
+      {
+        id: '4',
+        title: 'Conference',
+        date: '2025-11-15',
+        description: 'تفاصيل الحدث 4',
+        ...eventColors[3],
+      },
+    ],
+    [eventColors]
+  );
 
   const handleDateClick = (arg: { dateStr: string }) => {
     // Check if the clicked date has any events
@@ -193,7 +199,7 @@ export default function CalendarWithEvents() {
       });
     }
   }, [selectedDate, eventsList, events]);
-
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const renderEventContent = (eventInfo: any) => {
     const event = eventInfo.event;
     const bgColor = event.backgroundColor || '#3b82f6';

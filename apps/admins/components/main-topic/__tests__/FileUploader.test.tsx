@@ -135,8 +135,8 @@ describe('FileUploader', () => {
   });
 
   it('normalises relative URLs using backend base and displays derived filename', async () => {
-    const previousBase = process.env.NEXT_PUBLIC_BASE_BACKEND_API;
-    process.env.NEXT_PUBLIC_BASE_BACKEND_API = 'https://api.example.com';
+    const previousBase = process.env.BASE_BACKEND_API;
+    process.env.BASE_BACKEND_API = 'https://api.example.com';
 
     renderUploader({
       existingFileUrl: '/download/metadata/data_summary--123abc.png',
@@ -152,7 +152,7 @@ describe('FileUploader', () => {
       'https://api.example.com/download/metadata/data_summary--123abc.png'
     );
 
-    process.env.NEXT_PUBLIC_BASE_BACKEND_API = previousBase;
+    process.env.BASE_BACKEND_API = previousBase;
   });
 
   it('renders filenames without extension when derived from download path', async () => {
@@ -192,8 +192,8 @@ describe('FileUploader', () => {
   });
 
   it('uses relative path when backend base URL is not defined', async () => {
-    const previousBase = process.env.NEXT_PUBLIC_BASE_BACKEND_API;
-    delete process.env.NEXT_PUBLIC_BASE_BACKEND_API;
+    const previousBase = process.env.BASE_BACKEND_API;
+    delete process.env.BASE_BACKEND_API;
 
     renderUploader({ existingFileUrl: '/images/report.png' });
 
@@ -202,7 +202,7 @@ describe('FileUploader', () => {
       expect(img).toHaveAttribute('src', '/images/report.png');
     });
 
-    process.env.NEXT_PUBLIC_BASE_BACKEND_API = previousBase;
+    process.env.BASE_BACKEND_API = previousBase;
   });
 
   it('rejects files larger than maximum size', () => {
@@ -454,7 +454,10 @@ describe('FileUploader', () => {
   });
 
   it('handles preview rendering when filename is undefined', () => {
-    const mockFile = { name: undefined, type: 'application/pdf' } as unknown as File;
+    const mockFile = {
+      name: undefined,
+      type: 'application/pdf',
+    } as unknown as File;
 
     renderUploader({ file: mockFile });
 

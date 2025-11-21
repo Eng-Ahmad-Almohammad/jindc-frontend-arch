@@ -2,19 +2,17 @@
 import Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import { eachYearOfInterval } from 'date-fns';
-import { Button } from '@jindc/ui/components/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@jindc/ui/components/dropdown-menu';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowDown, ChevronDown } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 export default function ChartsSection() {
   const { t } = useTranslation('homepage');
   const cities: {

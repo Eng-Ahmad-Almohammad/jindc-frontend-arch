@@ -12,7 +12,7 @@ export default function SearchInput({
   showButton?: boolean;
   ButtonText?: string;
 }) {
-  const { t, i18n } = useTranslation('homepage');
+  const { i18n } = useTranslation('homepage');
   const language = i18n.language as unknown as 'en' | 'ar';
   return (
     <div className="relative">

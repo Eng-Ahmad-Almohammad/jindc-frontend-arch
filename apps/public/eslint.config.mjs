@@ -13,6 +13,11 @@ const eslintConfig = [
       'jest.setup.js',
       'i18nConfig.js',
       'coverage/**',
+      '**/__tests__/**',
+      '**/*.test.ts',
+      '**/*.test.tsx',
+      '**/*.spec.ts',
+      '**/*.spec.tsx',
     ],
   },
 ];

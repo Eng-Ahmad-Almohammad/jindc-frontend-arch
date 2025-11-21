@@ -7,7 +7,7 @@ import * as echarts from 'echarts';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useTranslation } from 'react-i18next';
-import { MoveRight, ChartBarIcon, ChevronLeft, MapPinned } from 'lucide-react';
+import { MoveRight, ChevronLeft, MapPinned } from 'lucide-react';
 import SearchInput from '@/components/SearchInput';
 import Card from '@/components/Card';
 import MainSectors from '@/components/mainSectors';
@@ -798,23 +798,7 @@ export default function GovernorateDetail() {
       </div>
     );
   }
-  const keyData = [
-    {
-      name: 'معدل بطالة الاردنيين',
-      value: fakeData.economicData.unemploymentRate.toFixed(1),
-      icon: <ChartBarIcon className="w-4 h-4" />,
-    },
-    {
-      name: 'معدل بطالة الاردنيين',
-      value: fakeData.economicData.unemploymentRate.toFixed(1),
-      icon: <ChartBarIcon className="w-4 h-4" />,
-    },
-    {
-      name: 'معدل بطالة الاردنيين',
-      value: fakeData.economicData.unemploymentRate.toFixed(1),
-      icon: <ChartBarIcon className="w-4 h-4" />,
-    },
-  ];
+
   const governorateName =
     governorateNames[code as keyof typeof governorateNames] || 'Unknown';
   return (
