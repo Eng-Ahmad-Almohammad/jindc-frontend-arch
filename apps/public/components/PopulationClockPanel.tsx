@@ -236,10 +236,7 @@ export function PopulationClockPanel({
   }, [selectedDate, isValidDate]);
 
   return (
-    <div
-      className="flex-1 lg:flex-[1] border-2 border-neutral-aqua20  rounded-lg shadow-lg bg-neutral-white/50 animate-fade-in p-6"
-      dir="rtl"
-    >
+    <div className="flex-1 lg:flex-[1] border-2 border-neutral-aqua20  rounded-lg shadow-lg bg-neutral-white/50 animate-fade-in p-6">
       {/* Header */}
       <div className="flex items-center p-6 gap-3  mb-6">
         <Users

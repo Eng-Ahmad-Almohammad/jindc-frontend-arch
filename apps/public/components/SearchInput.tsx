@@ -25,7 +25,6 @@ export default function SearchInput({
         type="text"
         placeholder={placeholder}
         className={`w-full ${showIcon ? 'px-10' : 'px-6'} py-4 h-[56px]  text-right border-2 border-gray-200 rounded-full focus:outline-none focus:border-blue-500 bg-white`}
-        dir="rtl"
         aria-label="Search"
       />
 

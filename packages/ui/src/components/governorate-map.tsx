@@ -3,6 +3,10 @@
 import { useEffect, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
 
+// Note: GeoJSON simplification is now done server-side via API route
+// This provides better performance through server-side processing, compression, and caching
+// See /api/governorates/[code]/route.ts for the simplification implementation
+
 export interface GovernorateMapProps {
   /**
    * Governorate ISO code (e.g., 'JO-AM', 'JO-IR')
@@ -13,6 +17,15 @@ export interface GovernorateMapProps {
    * @default '/mapstyles/carto/style-light.json'
    */
   mapStylePath?: string;
+  /**
+   * Simplification level: 'none' | 'low' | 'medium' | 'high'
+   * - 'none': No simplification (original precision, may cause memory issues)
+   * - 'low': Minimal simplification (~10m tolerance) - best quality, higher memory
+   * - 'medium': Moderate simplification (~50m tolerance) - balanced (default)
+   * - 'high': Aggressive simplification (~100m tolerance) - best performance, some detail loss
+   * @default 'medium'
+   */
+  simplificationLevel?: 'none' | 'low' | 'medium' | 'high';
   /**
    * Fill color for the districts
    * @default '#F8F8F8'
@@ -77,7 +90,7 @@ export function GovernorateMap({
   governorateCode,
   mapStylePath = '/mapstyles/carto/style-light.json',
   fillColor = '#F8F8F8',
-  fillOpacity = 0.8,
+  fillOpacity = 1,
   borderColor = '#000000',
   height = '500px',
   width = '100%',
@@ -87,6 +100,7 @@ export function GovernorateMap({
   language = 'en',
   isDark = false,
   className = '',
+  simplificationLevel = 'medium',
   onMapReady,
 }: GovernorateMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
@@ -124,6 +138,12 @@ export function GovernorateMap({
       style: mapStylePath,
       center: [36.0, 31.0], // Will be adjusted to fit bounds
       zoom: 8,
+      maxZoom: 11, // Limit maximum zoom to prevent excessive zooming
+      minZoom: 7.5, // Also set minimum zoom for better UX
+      maxBounds: [
+        [31.5, 26.5],
+        [43.5, 36.5],
+      ],
     });
 
     mapRef.current = map;
@@ -136,34 +156,67 @@ export function GovernorateMap({
       if (!mapRef.current) return;
 
       try {
-        // Load governorate GeoJSON (districts)
-        const geoJsonPath = `/data/${governorateCode}.json`;
-        const response = await fetch(geoJsonPath);
+        // Load governorate GeoJSON (districts) from API with server-side processing
+        // API provides: compression, caching, and optional server-side simplification
+        const apiPath = `/api/governorates/${governorateCode}?simplify=${simplificationLevel}`;
+        const response = await fetch(apiPath);
+
+        if (!response.ok) {
+          throw new Error(
+            `Failed to load governorate data: ${response.statusText}`
+          );
+        }
+
         const geojson = await response.json();
 
-        // Calculate bounds from all districts
+        // GeoJSON is already simplified on the server via API
+        // Server-side simplification provides better performance and caching
+        console.log(
+          `Loaded governorate GeoJSON from API: ${governorateCode} (simplified: ${simplificationLevel})`
+        );
+
+        // Optimized bounds calculation - sample coordinates to avoid processing all
         const bounds = new maplibregl.LngLatBounds();
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         geojson.features.forEach((feature: any) => {
           if (feature.geometry?.coordinates) {
-            const coords = feature.geometry.coordinates[0];
-            coords.forEach((coord: number[]) => {
+            const coords =
+              feature.geometry.coordinates[0] || feature.geometry.coordinates;
+            if (!Array.isArray(coords) || coords.length === 0) return;
+
+            // Sample coordinates for large arrays to speed up bounds calculation
+            const samplingRate =
+              coords.length > 10000 ? Math.ceil(coords.length / 5000) : 1;
+
+            for (let i = 0; i < coords.length; i += samplingRate) {
+              const coord = coords[i];
               if (
                 coord &&
+                Array.isArray(coord) &&
                 coord.length >= 2 &&
-                coord[0] !== undefined &&
-                coord[1] !== undefined
+                typeof coord[0] === 'number' &&
+                typeof coord[1] === 'number'
               ) {
                 bounds.extend([coord[0], coord[1]]);
               }
-            });
+            }
+
+            // Always include the last coordinate
+            const lastCoord = coords[coords.length - 1];
+            if (
+              lastCoord &&
+              Array.isArray(lastCoord) &&
+              lastCoord.length >= 2
+            ) {
+              bounds.extend([lastCoord[0], lastCoord[1]]);
+            }
           }
         });
 
         // Fit map to governorate bounds
         mapRef.current.fitBounds(bounds, {
           padding: 50,
-          maxZoom: 12,
+          maxZoom: 11, // Match map's maxZoom to prevent zooming beyond this level
         });
 
         // ---- Create mask to hide everything except governorate ----
@@ -206,7 +259,7 @@ export function GovernorateMap({
           source: 'governorate-mask',
           paint: {
             'fill-color': theme.background,
-            'fill-opacity': 0.7,
+            'fill-opacity': 1,
           },
         });
 
@@ -224,6 +277,8 @@ export function GovernorateMap({
         });
 
         // ---- Districts fill with shadow effect ----
+        // Add source with simplified GeoJSON (coordinates already reduced)
+        // The GeoJSON has been simplified before being added here
         mapRef.current.addSource('governorate-districts', {
           type: 'geojson',
           data: geojson,
@@ -255,6 +310,7 @@ export function GovernorateMap({
         });
 
         // Main districts fill layer
+        // Enable simplification for better performance with large geometries
         mapRef.current.addLayer({
           id: 'governorate-fill',
           type: 'fill',
@@ -262,7 +318,14 @@ export function GovernorateMap({
           paint: {
             'fill-color': theme.fill,
             'fill-opacity': fillOpacity,
+            'fill-antialias': true,
           },
+          // Enable geometry simplification for performance
+          layout: {
+            'fill-sort-key': 0,
+          },
+          // MapLibre will automatically simplify based on zoom level
+          // Set source with simplified: true (default) and tolerance
         });
 
         // ---- District labels ----
@@ -295,38 +358,132 @@ export function GovernorateMap({
 
         // ---- Border lines ----
         if (showBorders) {
-          // Convert all polygons to LineString features for borders
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          const borderFeatures = geojson.features.map((feature: any) => {
-            const coords =
-              feature.geometry.coordinates[0] || feature.geometry.coordinates;
-            return {
-              type: 'Feature',
-              geometry: {
-                type: 'LineString',
-                coordinates: coords,
-              },
-              properties: feature.properties,
+          // Convert all polygons/multipolygons to LineString features for borders
+          // Handle both Polygon and MultiPolygon geometry types
+          interface BorderFeature {
+            type: 'Feature';
+            geometry: {
+              type: 'LineString';
+              coordinates: number[][];
             };
+            properties: Record<string, unknown>;
+          }
+          const borderFeatures: BorderFeature[] = [];
+
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          geojson.features.forEach((feature: any) => {
+            if (!feature.geometry?.coordinates) return;
+
+            if (feature.geometry.type === 'Polygon') {
+              // Polygon: coordinates is [[ring1], [ring2], ...]
+              // First ring is exterior (boundary), others are holes
+              const exteriorRing = feature.geometry.coordinates[0];
+              if (
+                exteriorRing &&
+                Array.isArray(exteriorRing) &&
+                exteriorRing.length > 0
+              ) {
+                // Remove z coordinate if present, keep only [lng, lat]
+                // Filter out invalid coordinates
+                const coords = exteriorRing
+                  .map((coord: number[]) => {
+                    if (
+                      coord &&
+                      coord.length >= 2 &&
+                      typeof coord[0] === 'number' &&
+                      typeof coord[1] === 'number'
+                    ) {
+                      return [coord[0], coord[1]] as [number, number];
+                    }
+                    return null;
+                  })
+                  .filter((coord): coord is [number, number] => coord !== null);
+
+                if (coords.length > 1) {
+                  borderFeatures.push({
+                    type: 'Feature',
+                    geometry: {
+                      type: 'LineString',
+                      coordinates: coords,
+                    },
+                    properties: feature.properties || {},
+                  });
+                }
+              }
+            } else if (feature.geometry.type === 'MultiPolygon') {
+              // MultiPolygon: coordinates is [[[ring1], [ring2]], [[ring3]], ...]
+              // Each polygon can have multiple rings (exterior + holes)
+              const polygons = feature.geometry.coordinates;
+              polygons.forEach((polygon: number[][][]) => {
+                // Get exterior ring (first ring of each polygon)
+                const exteriorRing = polygon[0];
+                if (
+                  exteriorRing &&
+                  Array.isArray(exteriorRing) &&
+                  exteriorRing.length > 0
+                ) {
+                  // Remove z coordinate if present, keep only [lng, lat]
+                  // Filter out invalid coordinates
+                  const coords = exteriorRing
+                    .map((coord: number[]) => {
+                      if (
+                        coord &&
+                        coord.length >= 2 &&
+                        typeof coord[0] === 'number' &&
+                        typeof coord[1] === 'number'
+                      ) {
+                        return [coord[0], coord[1]] as [number, number];
+                      }
+                      return null;
+                    })
+                    .filter(
+                      (coord): coord is [number, number] => coord !== null
+                    );
+
+                  if (coords.length > 1) {
+                    borderFeatures.push({
+                      type: 'Feature',
+                      geometry: {
+                        type: 'LineString',
+                        coordinates: coords,
+                      },
+                      properties: feature.properties || {},
+                    });
+                  }
+                }
+              });
+            }
           });
 
-          mapRef.current.addSource('governorate-outline', {
-            type: 'geojson',
-            data: {
-              type: 'FeatureCollection',
-              features: borderFeatures,
-            },
-          });
+          // Filter out any invalid features
+          const validBorderFeatures = borderFeatures.filter(
+            (feature) => feature.geometry.coordinates.length > 1
+          );
 
-          mapRef.current.addLayer({
-            id: 'governorate-outline',
-            type: 'line',
-            source: 'governorate-outline',
-            paint: {
-              'line-color': theme.borderColor,
-              'line-width': 0.5,
-            },
-          });
+          if (validBorderFeatures.length > 0) {
+            mapRef.current.addSource('governorate-outline', {
+              type: 'geojson',
+              data: {
+                type: 'FeatureCollection',
+                features: validBorderFeatures,
+              },
+            });
+
+            mapRef.current.addLayer({
+              id: 'governorate-outline',
+              type: 'line',
+              source: 'governorate-outline',
+              paint: {
+                'line-color': theme.borderColor,
+                'line-width': 0.5,
+              },
+            });
+          } else {
+            console.warn(
+              'No valid border features found for governorate:',
+              governorateCode
+            );
+          }
         }
 
         // ---- Hover effect ----

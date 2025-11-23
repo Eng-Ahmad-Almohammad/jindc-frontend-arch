@@ -2,11 +2,20 @@
   "Governorate": "Governorate",
   "totalArea": "Total Area",
   "neighboringGovernorates": "Neighboring Governorates",
-  "mainBrigades": "Main Brigades",
+  "mainBrigades": "Districts",
   "DemographicInformation": "Demographic Information",
   "search": "Search",
   "searchPlaceholder": "Search for statistics, reports, and data within the governorate...",
   "homepage": "Homepage",
   "governorateData": "Governorate Data",
-  "km2": "km²"
+  "km2": "km²",
+  "populationDensity": "Population Density",
+  "birthRate": "Birth Rate",
+  "malePercentage": "Male Percentage",
+  "femalePercentage": "Female Percentage",
+  "perKm2": "per km²",
+  "region": "Region",
+  "districts": "Districts",
+  "population": "Population",
+  "people": "People"
 }

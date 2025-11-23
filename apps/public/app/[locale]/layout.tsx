@@ -5,6 +5,7 @@ import { dir } from 'i18next';
 import i18nConfig from '@/i18nConfig';
 import initTranslations from '@/app/i18n';
 import TranslationsProvider from '@/components/TranslationsProvider';
+import { ReactQueryProvider } from '@/components/ReactQueryProvider';
 import { Toaster } from 'react-hot-toast';
 import MainNavbar from '@/components/MainNavbar';
 import Footer from '@/components/Footer';
@@ -56,19 +57,21 @@ export default async function RootLayout({
             locale={locale}
             resources={resources}
           >
-            <MainNavbar />
-            <div className="relative w-full flex">
-              <SidebarWrapper />
-              <main
-                className={`${
-                  locale === 'ar' ? 'md:pr-[60px]' : 'md:pl-[60px]'
-                } flex-1 w-[95%]`}
-              >
-                {children}
-              </main>
-            </div>
-            <Footer />
-            <Toaster />
+            <ReactQueryProvider>
+              <MainNavbar />
+              <div className="relative w-full flex">
+                <SidebarWrapper />
+                <main
+                  className={`${
+                    locale === 'ar' ? 'md:pr-[60px]' : 'md:pl-[60px]'
+                  } flex-1 w-[95%]`}
+                >
+                  {children}
+                </main>
+              </div>
+              <Footer />
+              <Toaster />
+            </ReactQueryProvider>
           </TranslationsProvider>
         </AccessibilityWrapper>
       </body>

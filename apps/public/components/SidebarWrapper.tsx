@@ -26,7 +26,7 @@ export default function SidebarWrapper(): React.ReactElement {
       showBorder: true,
     },
     {
-      id: 'topics',
+      id: 'topicss',
       label: t('sidebar.topics'),
       icon: '/list.svg',
       hasSubmenu: true,

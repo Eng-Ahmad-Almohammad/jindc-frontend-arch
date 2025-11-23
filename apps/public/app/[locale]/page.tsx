@@ -6,7 +6,6 @@ import { useTranslation } from 'react-i18next';
 import MainSectors from '@/components/mainSectors';
 import { PopulationClockPanel } from '@/components/PopulationClockPanel';
 import { GovernorateDetailsPanel } from '@/components/GovernorateDetailsPanel';
-import { governorateData } from '@/lib/data/governorate-data';
 import { formatArabicDate } from '@/lib/utils/date-utils';
 import { usePopulationClock } from '@/lib/hooks/usePopulationClock';
 import '@/styles/animations.css';
@@ -251,10 +250,9 @@ export default function Home() {
                 currentDate={arabicDate.date}
               />
             ) : (
-              governorateData[selectedGovernorate] && (
+              selectedGovernorate && (
                 <GovernorateDetailsPanel
-                  governorate={governorateData[selectedGovernorate]}
-                  language={language}
+                  governorateCode={selectedGovernorate}
                   onClose={handleClosePanel}
                 />
               )
