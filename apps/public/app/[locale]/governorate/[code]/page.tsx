@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useMemo } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import * as echarts from 'echarts';
@@ -12,6 +12,13 @@ import MainSectors from '@/components/mainSectors';
 import KpiCard from '@/components/KpiCard';
 import EmblaCards from '@jindc/ui/components/slider';
 import { GovernorateMap } from '@jindc/ui/components/governorate-map';
+import { useGovernorateDetails } from '@/lib/hooks/useGovernorateDetails';
+import { Skeleton } from '@jindc/ui/components/skeleton';
+import type {
+  District,
+  NearestGovernorate,
+  Region,
+} from '@/lib/types/governorate';
 // Population data (same as in map page)
 const populationData = {
   'JO-AM': {
@@ -41,8 +48,7 @@ const populationData = {
 // Fake additional data for charts
 
 export default function GovernorateDetail() {
-  console.log('GovernorateDetail component rendering');
-  const { i18n, t } = useTranslation('governorate');
+  const { i18n, t } = useTranslation(['governorate']);
   const language = i18n.language as 'en' | 'ar';
   const kpis = [
     // <KpiCard
@@ -168,118 +174,6 @@ export default function GovernorateDetail() {
       id={5}
     />,
   ];
-  const populationData2 = {
-    'JO-AM': [
-      { name: t('totalArea'), value: 32.832 },
-      {
-        name: t('neighboringGovernorates'),
-        value: 'الكرك , الطفيلة ,العقبة ',
-      },
-      { name: t('mainBrigades'), value: 'معان,الحسا,الجفر' },
-      { name: 'اقليم', value: 'شمال' },
-    ],
-    'JO-BA': [
-      { name: t('totalArea'), value: 32.832 },
-      {
-        name: t('neighboringGovernorates'),
-        value: 'الكرك , الطفيلة ,العقبة ',
-      },
-      { name: t('mainBrigades'), value: 'معان,الحسا,الجفر' },
-      { name: 'اقليم', value: 'شمال' },
-    ],
-    'JO-AZ': [
-      { name: t('totalArea'), value: 32.832 },
-      {
-        name: t('neighboringGovernorates'),
-        value: 'الكرك , الطفيلة ,العقبة ',
-      },
-      { name: t('mainBrigades'), value: 'معان,الحسا,الجفر' },
-
-      { name: 'اقليم', value: 'شمال' },
-    ],
-    'JO-MD': [
-      { name: t('totalArea'), value: '32.832 ' + t('km2') },
-      {
-        name: t('neighboringGovernorates'),
-        value: 'الكرك , الطفيلة ,العقبة ',
-      },
-      { name: t('mainBrigades'), value: 'معان,الحسا,الجفر' },
-
-      { name: 'اقليم', value: 'شمال' },
-    ],
-    'JO-IR': [
-      { name: t('totalArea'), value: 32.832 },
-      {
-        name: t('neighboringGovernorates'),
-        value: ['الكرك ', 'الطفيلة', 'العقبة'],
-      },
-      { name: t('mainBrigades'), value: ['معان', 'الحسا', 'الجفر'] },
-      { name: 'اقليم', value: 'شمال' },
-    ],
-    'JO-MA': [
-      { name: t('totalArea'), value: 32.832 },
-      {
-        name: t('neighboringGovernorates'),
-        value: ['الكرك ', 'الطفيلة', 'العقبة'],
-      },
-      { name: t('mainBrigades'), value: ['معان', 'الحسا', 'الجفر'] },
-      { name: 'اقليم', value: 'شمال' },
-    ],
-    'JO-JA': [
-      { name: t('totalArea'), value: 32.832 },
-      {
-        name: t('neighboringGovernorates'),
-        value: 'الكرك , الطفيلة ,العقبة ',
-      },
-      { name: t('mainBrigades'), value: 'معان,الحسا,الجفر' },
-      { name: 'اقليم', value: 'شمال' },
-    ],
-    'JO-AJ': [
-      { name: t('totalArea'), value: 32.832 },
-      {
-        name: t('neighboringGovernorates'),
-        value: ['الكرك ', 'الطفيلة', 'العقبة'],
-      },
-      { name: t('mainBrigades'), value: 'معان,الحسا,الجفر' },
-      { name: 'اقليم', value: 'شمال' },
-    ],
-    'JO-KA': [
-      { name: t('totalArea'), value: 32.832 },
-      {
-        name: t('neighboringGovernorates'),
-        value: 'الكرك , الطفيلة ,العقبة ',
-      },
-      { name: t('mainBrigades'), value: 'معان,الحسا,الجفر' },
-      { name: 'اقليم', value: 'جنوب' },
-    ],
-    'JO-AT': [
-      { name: t('totalArea'), value: 32.832 },
-      {
-        name: t('neighboringGovernorates'),
-        value: 'الكرك , الطفيلة ,العقبة ',
-      },
-      { name: t('mainBrigades'), value: 'معان,الحسا,الجفر' },
-      { name: 'اقليم', value: 'شمال' },
-    ],
-    'JO-MN': [
-      { name: t('totalArea'), value: 32.832 },
-      {
-        name: t('neighboringGovernorates'),
-        value: 'الكرك , الطفيلة ,العقبة ',
-      },
-      { name: t('mainBrigades'), value: 'معان,الحسا,الجفر' },
-      { name: 'اقليم', value: 'شمال' },
-    ],
-    'JO-AQ': [
-      { name: t('totalArea'), value: 32.832 },
-      {
-        name: t('neighboringGovernorates'),
-        value: 'الكرك , الطفيلة ,العقبة ',
-      },
-      { name: t('mainBrigades'), value: 'معان,الحسا,الجفر' },
-      { name: 'اقليم', value: 'جنوب' },
-    ],
-  };
   const generateFakeData = (code: string) => {
     const baseData = populationData[code as keyof typeof populationData];
     if (!baseData) return null;
@@ -365,7 +259,14 @@ export default function GovernorateDetail() {
   };
   const params = useParams();
   const code = params.code as string;
-  console.log('Governorate code:', code);
+
+  // Fetch governorate details from API
+  const { data: governorateDetailsList, isLoading: isLoadingDetails } =
+    useGovernorateDetails(code, {
+      enabled: !!code,
+    });
+
+  const governorateDetails = governorateDetailsList?.[0];
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [data, setData] = useState<any>(null);
@@ -382,15 +283,98 @@ export default function GovernorateDetail() {
   useEffect(() => {
     const population = populationData[code as keyof typeof populationData];
     const additionalData = generateFakeData(code);
-    console.log('population', population);
-    console.log('code', code);
-    console.log('populationData', populationData);
     if (population) {
       setData(population);
       setFakeData(additionalData);
     }
   }, [code]);
-  const dataPopulation = populationData2[code as keyof typeof populationData];
+  // Generate dataPopulation from API data - includes all fields from populationData2
+  const dataPopulation = useMemo(() => {
+    if (!governorateDetails) {
+      return [];
+    }
+
+    // Helper function to format array, string, or object values - always returns a string
+    const formatValue = (
+      value:
+        | string
+        | string[]
+        | NearestGovernorate
+        | NearestGovernorate[]
+        | District[]
+        | undefined
+        | null
+    ): string => {
+      if (!value || value === null || value === undefined) return '';
+
+      // Handle arrays
+      if (Array.isArray(value)) {
+        return value
+          .map((item) => {
+            // If item is an object with name_en/name_ar, extract the name
+            if (
+              typeof item === 'object' &&
+              item !== null &&
+              'name_en' in item &&
+              'name_ar' in item
+            ) {
+              return language === 'ar'
+                ? String(item.name_ar || '')
+                : String(item.name_en || '');
+            }
+            // Otherwise, it's a string or primitive
+            return String(item);
+          })
+          .filter((str) => str !== '') // Remove empty strings
+          .join(', ');
+      }
+
+      // Handle single object
+      if (typeof value === 'object' && value !== null) {
+        if ('name_en' in value && 'name_ar' in value) {
+          return language === 'ar'
+            ? String(value.name_ar || '')
+            : String(value.name_en || '');
+        }
+        // If it's an object but doesn't have name_en/name_ar, return empty string
+        return '';
+      }
+
+      // Handle string or primitive
+      return String(value);
+    };
+
+    // Helper function to format region object
+    const formatRegion = (region: Region | undefined): string => {
+      if (!region) return '';
+      return language === 'ar' ? region.name_ar : region.name_en;
+    };
+
+    // Map API data to the expected format - matching the structure of populationData2
+    const populationArray = [
+      {
+        name: t('totalArea'),
+        value: governorateDetails.area
+          ? `${governorateDetails.area.toLocaleString('en-US')} ${t('km2')}`
+          : '',
+      },
+      {
+        name: t('neighboringGovernorates'),
+        value: formatValue(governorateDetails.nearest_governorates),
+      },
+      {
+        name: t('mainBrigades'),
+        value: formatValue(governorateDetails.districts),
+      },
+      {
+        name: t('region'),
+        value: formatRegion(governorateDetails.region),
+      },
+    ];
+
+    // Filter out empty values
+    return populationArray.filter((item) => item.value !== '');
+  }, [governorateDetails, t, language]);
   // Initialize charts when data is available
   useEffect(() => {
     if (!data || !fakeData) return;
@@ -665,6 +649,34 @@ export default function GovernorateDetail() {
 
   const governorateName =
     governorateNames[code as keyof typeof governorateNames] || 'Unknown';
+
+  // Governorate-specific default data: population and density
+  const GOVERNORATE_DEFAULTS: Record<
+    string,
+    { population: number; density: number }
+  > = {
+    'JO-IR': { population: 2050300, density: 1304 },
+    'JO-AJ': { population: 204000, density: 485.7 },
+    'JO-JA': { population: 274500, density: 669.5 },
+    'JO-MA': { population: 637000, density: 23.99 },
+    'JO-BA': { population: 569500, density: 508.5 },
+    'JO-AM': { population: 4642000, density: 612.5 },
+    'JO-AZ': { population: 1581000, density: 332.1 },
+    'JO-MD': { population: 219100, density: 233.1 },
+    'JO-KA': { population: 366700, density: 104.9 },
+    'JO-AT': { population: 111500, density: 50.48 },
+    'JO-MN': { population: 183500, density: 5.589 },
+    'JO-AQ': { population: 217900, density: 31.56 },
+  };
+
+  // Get population from API data or defaults
+  const population =
+    governorateDetails?.total_population ??
+    GOVERNORATE_DEFAULTS[code]?.population ??
+    0;
+
+  // Format population with commas
+  const formattedPopulation = population.toLocaleString('en-US');
   return (
     <div>
       {/* Header */}
@@ -723,14 +735,13 @@ export default function GovernorateDetail() {
                   borderColor="#000000"
                   fillOpacity={0.8}
                 />
-                <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-2 shadow-lg z-10">
-                  <div className="flex items-center text-sm">
-                    <div className="flex items-center">
-                      <div className="w-3 h-3 bg-blue-500 rounded-full mr-2"></div>
-                      <span className="font-medium">
-                        {governorateName} Governorate
+                <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-2 shadow-lg z-10">
+                  <div className="flex items-center text-sm gap-2">
+                    {population > 0 && (
+                      <span className="text-gray-600">
+                        {t('population')}: {formattedPopulation} {t('people')}
                       </span>
-                    </div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -747,18 +758,28 @@ export default function GovernorateDetail() {
                 </span>
               </div>
             </div>
-            {dataPopulation.map((item) => (
-              <Card key={item.name}>
-                <div className="flex flex-col gap-2 items-start">
-                  <span className="text-sm font-light text-brand-steel-blue">
-                    {item.name}
-                  </span>
-                  <span className="text-sm before:content-['•'] font-light text-brand-steel-blue">
-                    {item.value}
-                  </span>
-                </div>
-              </Card>
-            ))}
+            {isLoadingDetails
+              ? // Skeleton loading state
+                Array.from({ length: 5 }).map((_, index) => (
+                  <Card key={`skeleton-${index}`}>
+                    <div className="flex flex-col gap-2 items-start">
+                      <Skeleton className="h-4 w-32" />
+                      <Skeleton className="h-4 w-24" />
+                    </div>
+                  </Card>
+                ))
+              : dataPopulation.map((item) => (
+                  <Card key={item.name}>
+                    <div className="flex flex-col gap-2 items-start">
+                      <span className="text-sm font-bold text-brand-steel-blue text-bold">
+                        {item.name}
+                      </span>
+                      <span className="text-sm font-light text-brand-steel-blue">
+                        {String(item.value || '')}
+                      </span>
+                    </div>
+                  </Card>
+                ))}
           </div>
         </div>
         <div className="flex flex-col  gap-2 py-10 ">

@@ -15,5 +15,24 @@
   "Unemployment": "معدل البطالة للاردنيين",
   "Population": "السكان (مليون)",
   "people": "عدد السكان ",
-  "Details":"الذهاب للبيانات التفصيلية"
+  "Details": "الذهاب للبيانات التفصيلية",
+  "governorateData": "بيانات المحافظة",
+  "totalArea": "المساحة الإجمالية",
+  "populationDensity": "الكثافة السكانية",
+  "birthRate": "معدل المواليد",
+  "malePercentage": "نسبة الذكور",
+  "femalePercentage": "نسبة الإناث",
+  "data2024": "بيانات {{year}}",
+  "loadingGovernorateData": "جاري تحميل بيانات المحافظة...",
+  "errorLoadingData": "فشل تحميل بيانات المحافظة",
+  "perKm2": "نسمة/كم²",
+  "km2": "كم²",
+  "errors": {
+    "notFoundTitle": "غير موجود",
+    "notFoundMessage": "المحافظة غير موجودة.",
+    "rateLimitTitle": "تم تجاوز الحد المسموح",
+    "rateLimitMessage": "طلبات كثيرة جداً. يرجى المحاولة مرة أخرى لاحقاً.",
+    "serverErrorTitle": "خطأ في الخادم",
+    "serverErrorMessage": "حدث خطأ في الخادم. يرجى المحاولة مرة أخرى لاحقاً."
+  }
 }

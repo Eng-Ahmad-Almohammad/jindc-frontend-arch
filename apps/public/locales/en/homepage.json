@@ -11,5 +11,24 @@
   "Population": "Population (Millions)",
   "kpis": "Economic Indicators",
   "people": "Population",
-  "Details": "Go to Detailed Data"
+  "Details": "Go to Detailed Data",
+  "governorateData": "Governorate Data",
+  "totalArea": "Total Area",
+  "populationDensity": "Population Density",
+  "birthRate": "Birth Rate",
+  "malePercentage": "Male Percentage",
+  "femalePercentage": "Female Percentage",
+  "data2024": "{{year}} Data",
+  "loadingGovernorateData": "Loading governorate data...",
+  "errorLoadingData": "Failed to load governorate data",
+  "perKm2": "per km²",
+  "km2": "km²",
+  "errors": {
+    "notFoundTitle": "Not Found",
+    "notFoundMessage": "Governorate not found.",
+    "rateLimitTitle": "Rate Limit Exceeded",
+    "rateLimitMessage": "Too many requests. Please try again later.",
+    "serverErrorTitle": "Server Error",
+    "serverErrorMessage": "An error occurred on the server. Please try again later."
+  }
 }

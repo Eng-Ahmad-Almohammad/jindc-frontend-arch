@@ -11,5 +11,14 @@
   "km2": "كم²",
   "mainKpis": "المؤشرات الرئيسية",
   "mainSectors": "القطاعات ",
-  "viewData": "عرض الفاصيل"
+  "viewData": "عرض الفاصيل",
+  "populationDensity": "الكثافة السكانية",
+  "birthRate": "معدل المواليد",
+  "malePercentage": "نسبة الذكور",
+  "femalePercentage": "نسبة الإناث",
+  "perKm2": "نسمة/كم²",
+  "region": "اقليم",
+  "districts": "المناطق",
+  "population": "عدد السكان",
+  "people": "نسمة"
 }
