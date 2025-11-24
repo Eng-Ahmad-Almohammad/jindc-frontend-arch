@@ -1,6 +1,6 @@
 'use client';
 import { useParams, useRouter } from 'next/navigation';
-import { Download, CalendarRange } from 'lucide-react';
+import { Download } from 'lucide-react';
 import KpiCard from '../../../../components/KpiCard';
 import EmblaCards from '@jindc/ui/components/slider';
 import { useTranslation } from 'react-i18next';
