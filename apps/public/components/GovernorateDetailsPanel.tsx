@@ -180,10 +180,7 @@ export function GovernorateDetailsPanel({
       </div>
 
       {/* Total Population */}
-      <div
-        className="flex items-center justify-center border-b-3 border-neutral-aqua pb-7 gap-1 flex-wrap"
-        dir="ltr"
-      >
+      <div className=" pb-7 ">
         {isLoading ? (
           // Skeleton for population display
           Array.from({ length: 12 }).map((_, index) => (
@@ -196,7 +193,6 @@ export function GovernorateDetailsPanel({
           <div className="mb-6 text-center">
             <div
               className="flex items-center justify-center border-b-3 border-neutral-aqua pb-7 gap-1 flex-wrap"
-              dir="ltr"
             >
               <NumberCounter
                 to={totalPopulationValue}

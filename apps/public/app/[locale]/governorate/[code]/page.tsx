@@ -19,6 +19,14 @@ import type {
   NearestGovernorate,
   Region,
 } from '@/lib/types/governorate';
+import {
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbSeparator,
+  BreadcrumbPage,
+} from '@jindc/ui/components/breadcrumb';
 // Population data (same as in map page)
 const populationData = {
   'JO-AM': {
@@ -682,20 +690,22 @@ export default function GovernorateDetail() {
       <div className="shadow-lg h-[250px] border-b bg-gradient-to-r from-brand-blue to-neutral-aqua rounded-b-xl border-[#DBEAFE]">
         <div className="max-w-7xl h-full  px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col gap-6  pt-7 items-start justify-between">
-            <div className="flex items-center gap-2">
-              <MoveRight className="w-6 h-6 text-neutral-white stroke-2 hover:text-neutral-white/50" />
-              <span className="text-md font-light text-neutral-white hover:text-neutral-white/50">
-                <Link href="/"> {t('homepage')}</Link>
-              </span>
-              <ChevronLeft className="w-4 h-4 text-neutral-white" />
-              <span className="text-md font-light text-neutral-white hover:text-neutral-white/50">
-                <Link href="/">{t('Governorate')}</Link>
-              </span>
-              <ChevronLeft className="w-4 h-4 text-neutral-white" />
-              <span className="text-md font-light text-neutral-white/50">
-                {governorateName}
-              </span>
-            </div>
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink className="text-neutral-white" href="/">
+                    {t('homepage')}
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+
+                <BreadcrumbSeparator className="text-neutral-white" />
+                <BreadcrumbItem>
+                  <BreadcrumbPage className="text-neutral-white/70">
+                    {governorateName}
+                  </BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
             <div className="w-1/2 flex flex-col gap-3">
               <h1 className="text-4xl font-bold text-neutral-white">
                 {t('governorateData')} {governorateName}
@@ -790,14 +800,14 @@ export default function GovernorateDetail() {
               <EmblaCards data={kpis} />
             </div>
           </div>
-          <div className="flex flex-col gap-2 pt-10 ">
+          {/* <div className="flex flex-col gap-2 pt-10 ">
             <span className="text-2xl font-medium text-brand-steel">
               {t('mainSectors')}
             </span>
             <div className="flex gap-4 ">
               <EmblaCards data={subData} />
             </div>
-          </div>
+          </div> */}
         </div>
         {/* Charts Grid */}
 

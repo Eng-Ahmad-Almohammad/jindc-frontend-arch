@@ -12,5 +12,15 @@
   "viewTable": "View Table",
   "view": "View",
   "viewDetails": "View Details",
-  "new": "New"
+  "new": "New",
+  "displayMetadata": "Display Metadata",
+  "specifiedTable": "Specified Table",
+  "downloadPdf": "Download PDF",
+  "end": "End",
+  "createAPI": "Create API",
+  "selectCriteria": "Select Criteria",
+  "Male": "Male",
+  "Female": "Female",
+  "capital": "Capital",
+  "copy": "Copy"
 }

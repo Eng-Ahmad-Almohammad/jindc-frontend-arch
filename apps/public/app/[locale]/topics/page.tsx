@@ -5,8 +5,16 @@ import { useTopics } from '@/lib/hooks/useTopics';
 import type { Topic } from '@/lib/types/topic';
 import { useTranslation } from 'react-i18next';
 import MainSectors from '@/components/mainSectors';
+import {
+  Breadcrumb,
+  BreadcrumbSeparator,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+} from '@jindc/ui/components/breadcrumb';
 export default function MainTopicsPage() {
-  const { i18n } = useTranslation('mainTopics');
+  const { i18n, t } = useTranslation('mainTopics');
   const language = i18n.language as 'en' | 'ar';
   const { data: topics } = useTopics();
 
@@ -59,6 +67,18 @@ export default function MainTopicsPage() {
   return (
     <div className="min-h-screen w-[90%] py-15 mx-auto">
       <div className="flex flex-col gap-6 w-full">
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/">{t('homepage')}</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+
+            <BreadcrumbItem>
+              <BreadcrumbPage>{t('mainTopics')}</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
         <div className="flex flex-col gap-4 bg-white justify-between w-full p-6 pt-9 md:min-h-[349px] rounded-lg  mx-auto">
           <div className="flex items-center gap-2">
             <Image
