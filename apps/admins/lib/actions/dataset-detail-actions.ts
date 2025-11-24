@@ -2,7 +2,7 @@
 
 import type { ListedDatasetItem } from '@/lib/types/listed-dataset';
 
-const API_BASE_URL = `${process.env.BASE_BACKEND_API}/api/v1/superset`;
+const API_BASE_URL = `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/superset`;
 
 export interface DatasetDetailApiError {
   error?: string;

@@ -20,7 +20,7 @@ export default function ViewTopicPage() {
   const id = params.id as string;
   const { t, i18n } = useTranslation('mainTopics');
   const language = i18n.language as 'en' | 'ar';
-  const apiURL = process.env.BASE_BACKEND_API;
+  const apiURL = process.env.NEXT_PUBLIC_BASE_BACKEND_API;
   const { data: topic } = useContentSubtree(id);
   const name = language === 'ar' ? topic?.name_ar : topic?.name_en;
   const description =

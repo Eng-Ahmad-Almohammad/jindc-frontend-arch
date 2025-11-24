@@ -20,7 +20,7 @@ export interface ContentSubtreeApiResponse {
   error?: ContentApiError;
 }
 
-const API_BASE_URL = `${process.env.BASE_BACKEND_API}/api/v1/content`;
+const API_BASE_URL = `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/content`;
 
 /**
  * Reusable function to handle network errors

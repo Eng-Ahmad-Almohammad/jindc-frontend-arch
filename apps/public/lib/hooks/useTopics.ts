@@ -26,6 +26,7 @@ export function useTopics() {
     queryFn: async () => {
       try {
         const response: TopicApiResponse = await getTopics();
+        console.log('response', response);
 
         if (response.status === 200 && response.data) {
           return response.data;
@@ -112,7 +113,7 @@ export function useTopics() {
         throw error;
       }
     },
-    staleTime: 1 * 60 * 1000, // 1 minute
+    // staleTime: 1 * 60 * 1000, // 1 minute
   });
 }
 

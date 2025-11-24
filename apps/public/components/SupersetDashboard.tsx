@@ -12,7 +12,7 @@ export default function SupersetDashboard() {
       fetchGuestToken: async () => {
         try {
           const response = await fetch(
-            `${process.env.BASE_BACKEND_API}/api/v1/dashboards/guest-token/`,
+            `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/dashboards/guest-token/`,
             {
               method: 'POST',
               headers: {

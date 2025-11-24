@@ -1,7 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import type { PublishedDataset } from '../types/published-dataset';
 
-const API_BASE_URL = `${process.env.BASE_BACKEND_API}/api/v1/dashboards`;
+const API_BASE_URL = `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/dashboards`;
 
 export function usePublishedDatasets() {
   return useQuery({

@@ -6,7 +6,7 @@ import type {
   GovernorateDetailsApiResponse,
 } from '../types/governorate';
 
-const API_BASE_URL = `${process.env.BASE_BACKEND_API}/api/v1/content/governorate/`;
+const API_BASE_URL = `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/content/governorate/`;
 
 /**
  * Reusable function to handle network errors

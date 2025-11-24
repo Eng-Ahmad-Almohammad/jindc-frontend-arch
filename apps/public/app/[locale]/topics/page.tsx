@@ -12,7 +12,7 @@ export default function MainTopicsPage() {
 
   const mainTopics: Topic[] = (topics || []).map((topic: Topic) => {
     const name = language === 'ar' ? topic.name_ar : topic.name_en;
-    const apiURL = process.env.BASE_BACKEND_API;
+    const apiURL = process.env.NEXT_PUBLIC_BASE_BACKEND_API;
     const background = `${apiURL}${topic.topic_metadata?.banner}`;
     const description =
       language === 'ar' ? topic.description_ar : topic.description_en || '';

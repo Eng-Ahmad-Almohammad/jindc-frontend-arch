@@ -5,7 +5,7 @@ import type {
   ListedDatasetsPage,
 } from '@/lib/types/listed-dataset';
 
-const API_BASE_URL = `${process.env.BASE_BACKEND_API}/api/v1/superset`;
+const API_BASE_URL = `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/superset`;
 
 type ListDatasetsParams = {
   limit?: number;

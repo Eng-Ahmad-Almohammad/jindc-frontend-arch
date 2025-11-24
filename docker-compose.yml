@@ -4,11 +4,11 @@ services:
       context: .
       target: admins_runner
     ports:
-      - '3000:3000'
+      - "3000:3000"
     environment:
       - NODE_ENV=production
       - PORT=3000
-      - BASE_BACKEND_API=${BASE_BACKEND_API}
+      - NEXT_PUBLIC_BASE_BACKEND_API=${NEXT_PUBLIC_BASE_BACKEND_API}
     env_file:
       - .env
     restart: unless-stopped
@@ -18,11 +18,11 @@ services:
       context: .
       target: public_runner
     ports:
-      - '3001:3001'
+      - "3001:3001"
     environment:
       - NODE_ENV=production
       - PORT=3001
-      - BASE_BACKEND_API=${BASE_BACKEND_API}
+      - NEXT_PUBLIC_BASE_BACKEND_API=${NEXT_PUBLIC_BASE_BACKEND_API}
     env_file:
       - .env
     restart: unless-stopped

@@ -38,7 +38,7 @@ export interface UpdateSectionMetadataApiResponse {
   error?: SectionMetadataApiError;
 }
 
-const API_BASE_URL = `${process.env.BASE_BACKEND_API}/api/v1/content/topics`;
+const API_BASE_URL = `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/content/topics`;
 
 function handleNetworkError(error: unknown): {
   status: number;

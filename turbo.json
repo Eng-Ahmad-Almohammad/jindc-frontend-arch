@@ -2,7 +2,7 @@
   "$schema": "https://turborepo.com/schema.json",
   "ui": "tui",
   "globalEnv": [
-    "BASE_BACKEND_API",
+    "NEXT_PUBLIC_BASE_BACKEND_API",
     "NEXT_PUBLIC_BASE_SUPERSET_API"
   ],
   "tasks": {

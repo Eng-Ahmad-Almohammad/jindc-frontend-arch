@@ -1,6 +1,6 @@
 'use server';
 
-const API_BASE_URL = `${process.env.BASE_BACKEND_API}/api/v1/search`;
+const API_BASE_URL = `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/search`;
 
 export interface SearchResult {
   id: string | number;

@@ -45,7 +45,7 @@ export interface DeleteTopicApiResponse {
   error?: TopicApiError;
 }
 
-const API_BASE_URL = `${process.env.BASE_BACKEND_API}/api/v1/content/topics`;
+const API_BASE_URL = `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/content/topics`;
 
 /**
  * Reusable function to handle network errors

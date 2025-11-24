@@ -6,7 +6,7 @@ import type {
   SupersetAvailableDataset,
 } from '../types/superset-available-dataset';
 
-const API_BASE_URL = `${process.env.BASE_BACKEND_API}/api/v1/superset`;
+const API_BASE_URL = `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/superset`;
 
 class SupersetAvailableDatasetsApiError extends Error {
   status: number;

@@ -19,8 +19,8 @@ export default function MainSectors({
   const router = useRouter();
   const { t } = useTranslation('mainTopics');
   const SelectedIcon = icon
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    ? ((LucideIcons as any)[toComponentName(icon)] as
+    ? // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      ((LucideIcons as any)[toComponentName(icon)] as
         | React.ComponentType<{ className?: string }>
         | undefined)
     : null;
