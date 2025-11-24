@@ -31,7 +31,7 @@ export default async function sectionLayout({
         locale={locale}
         resources={resources}
       >
-        <main className="flex-1  w-[95%] ">{children}</main>
+        <div className="flex-1  w-[95%] ">{children}</div>
       </TranslationsProvider>
     </div>
   );

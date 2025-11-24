@@ -33,7 +33,7 @@ export default async function TopicsLayout({
         locale={locale}
         resources={resources}
       >
-        <main className="flex-1 ">{children}</main>
+        <div className=" w-full ">{children}</div>
       </TranslationsProvider>
     </div>
   );

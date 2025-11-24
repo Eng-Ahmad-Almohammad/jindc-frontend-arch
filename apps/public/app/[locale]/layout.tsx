@@ -51,13 +51,13 @@ export default async function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased  bg-main-background min-h-screen overflow-x-hidden`}
       >
-        <AccessibilityWrapper>
-          <TranslationsProvider
-            namespaces={i18nNamespaces}
-            locale={locale}
-            resources={resources}
-          >
-            <ReactQueryProvider>
+        <ReactQueryProvider>
+          <AccessibilityWrapper>
+            <TranslationsProvider
+              namespaces={i18nNamespaces}
+              locale={locale}
+              resources={resources}
+            >
               <MainNavbar />
               <div className="relative w-full flex">
                 <SidebarWrapper />
@@ -71,9 +71,9 @@ export default async function RootLayout({
               </div>
               <Footer />
               <Toaster />
-            </ReactQueryProvider>
-          </TranslationsProvider>
-        </AccessibilityWrapper>
+            </TranslationsProvider>
+          </AccessibilityWrapper>
+        </ReactQueryProvider>
       </body>
     </html>
   );

@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useEffect, useState } from 'react';
+import { useEffect,  useState } from 'react';
 import * as Highcharts from 'highcharts';
 const HighchartsReact = dynamic(() => import('highcharts-react-official'), {
   ssr: false,
@@ -44,25 +44,25 @@ export default function Donut3DChart({
       },
       plotOptions: {
         pie: {
-          innerSize: 160,
+          innerSize: 140,
           depth: 57,
 
           dataLabels: {
             enabled: true,
-            useHTML: true, // ضروري لتفعيل HTML
+            useHTML: true,
             style: {
               fontFamily: 'Gotham',
-              fontSize: '24px',
+              fontSize: '16px',
               color: '#1e40af',
             },
             format: `
-              <div style="text-align:center; font-size:12px;">
+              <div style="text-align:center;">
                 <span>{point.name}</span>
                 <div style="border-top:1px solid #ccc; margin:2px 0;"></div>
-                <span style="font-size:12px;">{point.y}%</span>
+                <span style="font-size:12px">{point.y}</span>
               </div>
             `,
-            distance: 16, // بعد اللابل عن القطعة
+            distance: 30,
           },
         },
       },
@@ -76,7 +76,7 @@ export default function Donut3DChart({
             color: item.color,
             value: item.value,
           })),
-          size: '100%', // حجم الدائرة داخل الرسم
+          size: '65%', // حجم الدائرة داخل الرسم
           center: ['50%', '50%'],
         },
       ],

@@ -1,7 +1,7 @@
 'use client';
 
 import useEmblaCarousel from 'embla-carousel-react';
-import { useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { ReactNode } from 'react';
@@ -16,12 +16,39 @@ export default function EmblaCards({
   const { i18n } = useTranslation();
   const isRTL = i18n.language === 'ar';
 
+  // Responsive cards per slide
+  const [responsiveCardsPerSlide, setResponsiveCardsPerSlide] =
+    useState(cardsPerSlide);
+
+  useEffect(() => {
+    const updateCardsPerSlide = () => {
+      const width = window.innerWidth;
+      if (width < 640) {
+        // Mobile: 1 card
+        setResponsiveCardsPerSlide(1);
+      } else if (width < 1024) {
+        // Tablet: 2 cards
+        setResponsiveCardsPerSlide(2);
+      } else if (width < 1280) {
+        // Small desktop: 3 cards
+        setResponsiveCardsPerSlide(3);
+      } else {
+        // Large desktop: use provided cardsPerSlide or default 4
+        setResponsiveCardsPerSlide(cardsPerSlide);
+      }
+    };
+
+    updateCardsPerSlide();
+    window.addEventListener('resize', updateCardsPerSlide);
+    return () => window.removeEventListener('resize', updateCardsPerSlide);
+  }, [cardsPerSlide]);
+
   // Calculate the width for each card accounting for gaps
-  // We have (cardsPerSlide - 1) gaps, each 16px (1rem = gap-4)
+  // We have (responsiveCardsPerSlide - 1) gaps, each 12px (gap-3)
   // Use calc() to subtract pixel gaps from percentage width
-  const numberOfGaps = cardsPerSlide - 1;
-  const totalGapWidth = numberOfGaps * 12; // 16px per gap
-  const cardWidth = `calc((100% - ${totalGapWidth}px) / ${cardsPerSlide})`;
+  const numberOfGaps = responsiveCardsPerSlide - 1;
+  const totalGapWidth = numberOfGaps * 12; // 12px per gap (gap-3)
+  const cardWidth = `calc((100% - ${totalGapWidth}px) / ${responsiveCardsPerSlide})`;
 
   // Embla Carousel
   const [emblaRef, emblaApi] = useEmblaCarousel({
@@ -30,7 +57,15 @@ export default function EmblaCards({
     direction: isRTL ? 'rtl' : 'ltr',
     containScroll: 'trimSnaps', // يحمي من الفراغ
     skipSnaps: false,
+    slidesToScroll: responsiveCardsPerSlide,
   });
+
+  // Reinitialize carousel when cards per slide changes
+  useEffect(() => {
+    if (emblaApi) {
+      emblaApi.reInit();
+    }
+  }, [emblaApi, responsiveCardsPerSlide]);
 
   const scrollPrev = useCallback(() => {
     if (!emblaApi) return;
@@ -52,40 +87,58 @@ export default function EmblaCards({
 
   // Slides are provided as ready React nodes
   const slides = data;
+  const hasData = data && data.length > 0;
 
   return (
     <div
       dir={isRTL ? 'rtl' : 'ltr'}
-      className="w-full flex items-center mx-auto justify-center gap-5"
+      className="w-full flex items-center mx-auto justify-center gap-2 sm:gap-5"
     >
       <button
         onClick={() => (isRTL ? scrollNext() : scrollPrev())}
-        className="bg-neutral-aqua hover:shadow-[0_4px_20px_#0B438133] border-2 border-neutral-white text-gray-700 p-3 rounded-full  shadow transition"
+        disabled={!hasData}
+        className="bg-neutral-aqua hover:shadow-[0_4px_20px_#0B438133] border-2 border-neutral-white text-gray-700 p-2 sm:p-3 rounded-full shadow transition shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
+        aria-label="Previous slide"
       >
         <ChevronLeft
-          className={`w-6 h-6 ${isRTL ? 'rotate-180' : ''} text-white`}
+          className={`w-4 h-4 sm:w-6 sm:h-6 ${isRTL ? 'rotate-180' : ''} text-white`}
         />
       </button>
-      <div className="overflow-hidden flex-1 py-2 px-3" ref={emblaRef}>
-        <div className="flex gap-5 pr-5">
-          {slides.map((slide, index) => (
-            <div
-              key={index}
-              className="shrink-0"
-              style={{ flex: `0 0 ${cardWidth}` }}
-            >
-              {slide}
-            </div>
-          ))}
-        </div>
+      <div
+        className="overflow-hidden flex-1 py-2 px-2 sm:px-3"
+        ref={hasData ? emblaRef : undefined}
+      >
+        {hasData ? (
+          <div className="flex gap-3 sm:gap-5 pr-3 sm:pr-5">
+            {slides.map((slide, index) => (
+              <div
+                key={index}
+                className="shrink-0"
+                style={{ flex: `0 0 ${cardWidth}` }}
+              >
+                {slide}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="flex items-center justify-center py-12 px-4">
+            <p className="text-gray-500 text-lg font-medium">
+              {i18n.language === 'ar'
+                ? 'لا يوجد بيانات حاليا '
+                : 'No data available currently'}
+            </p>
+          </div>
+        )}
       </div>
 
       <button
         onClick={() => (isRTL ? scrollPrev() : scrollNext())}
-        className="bg-neutral-aqua hover:shadow-[0_4px_20px_rgba(0,0,0,0.12)] border-2 border-neutral-white text-gray-700 p-3 rounded-full  shadow transition"
+        disabled={!hasData}
+        className="bg-neutral-aqua hover:shadow-[0_4px_20px_rgba(0,0,0,0.12)] border-2 border-neutral-white text-gray-700 p-2 sm:p-3 rounded-full shadow transition shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
+        aria-label="Next slide"
       >
         <ChevronRight
-          className={`w-6 h-6 ${isRTL ? 'rotate-180' : ''} text-white`}
+          className={`w-4 h-4 sm:w-6 sm:h-6 ${isRTL ? 'rotate-180' : ''} text-white`}
         />
       </button>
     </div>

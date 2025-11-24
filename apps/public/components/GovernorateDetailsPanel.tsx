@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useRouter } from 'next/navigation';
 import { useGovernorateDetails } from '../lib/hooks/useGovernorateDetails';
 import { Skeleton } from '@jindc/ui/components/skeleton';
+import { NumberCounter } from './counter';
 
 interface GovernorateDetailsPanelProps {
   governorateCode: string;
@@ -106,12 +107,6 @@ export function GovernorateDetailsPanel({
         ? Math.round(governorateDetails.area * governorateDetails.density)
         : (govDefaults?.population ?? 0);
 
-  // Format with commas for display (same format as original component)
-  const totalPopulation = totalPopulationValue.toLocaleString('en-US', {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  });
-
   // Prepare data fields with translations (only compute when not loading)
   const dataFields = isLoading
     ? [
@@ -189,88 +184,84 @@ export function GovernorateDetailsPanel({
         className="flex items-center justify-center border-b-3 border-neutral-aqua pb-7 gap-1 flex-wrap"
         dir="ltr"
       >
-        {isLoading
-          ? // Skeleton for population display
-            Array.from({ length: 12 }).map((_, index) => (
-              <Skeleton
-                key={index}
-                className="h-[70px] min-w-[50px] rounded-xl"
+        {isLoading ? (
+          // Skeleton for population display
+          Array.from({ length: 12 }).map((_, index) => (
+            <Skeleton
+              key={index}
+              className="h-[70px] min-w-[50px] rounded-xl"
+            />
+          ))
+        ) : (
+          <div className="mb-6 text-center">
+            <div
+              className="flex items-center justify-center border-b-3 border-neutral-aqua pb-7 gap-1 flex-wrap"
+              dir="ltr"
+            >
+              <NumberCounter
+                to={totalPopulationValue}
+                duration={2}
+                from={0}
+                renderAsBoxes={true}
               />
-            ))
-          : totalPopulation.split('').map((char: string, index: number) => {
-              if (char === ',') {
-                return (
-                  <span
-                    key={index}
-                    className="text-neutral-aqua text-4xl font-bold "
-                  >
-                    {char}
-                  </span>
-                );
-              }
-              return (
+            </div>
+          </div>
+        )}
+
+        <div className="text-lg font-light text-brand-steel-blue mx-6 mb-4">
+          {t('populationGrowth')}
+        </div>
+
+        {/* Data Fields */}
+        <div className="flex flex-col gap-4 pt-6">
+          <span className="text-md text-brand-steel-blue">
+            {t('data2024', { year: currentYear })}
+          </span>
+
+          {/* Data fields with skeleton loading */}
+          {isLoading
+            ? dataFields.map((field, index) => (
                 <div
                   key={index}
-                  className="bg-neutral-aqua rounded-xl px-2 py-2  shadow-md flex items-center justify-center min-w-[50px] h-[70px]"
-                  style={{
-                    boxShadow: '0 0 20px 0 rgba(0, 191, 255, 0.4)',
-                  }}
+                  className="bg-white rounded-lg p-4 border border-gray-200 shadow-sm flex items-center justify-between relative overflow-hidden"
+                  style={{ animationDelay: field.delay }}
                 >
-                  <span className="text-white text-4xl font-bold ">{char}</span>
+                  <Skeleton className="h-5 w-32" />
+                  <Skeleton className="h-5 w-24" />
+                  {/* Vertical gradient bar on right edge */}
+                  <div className="absolute right-0 top-0 bottom-0 w-2 rounded-r-lg bg-gradient-to-r from-brand-blue to-neutral-aqua" />
                 </div>
-              );
-            })}
-      </div>
+              ))
+            : dataFields.map((field, index) => (
+                <div
+                  key={index}
+                  className="bg-white rounded-lg p-4 border border-gray-200 shadow-sm flex items-center justify-between relative overflow-hidden animate-slide-in hover:shadow-md transition-all"
+                  style={{ animationDelay: field.delay }}
+                >
+                  <span className="text-neutral-aqua font-medium text-base">
+                    {field.label}:
+                  </span>
+                  <span className="text-neutral-dark-neutral font-light">
+                    {field.value}
+                  </span>
+                  {/* Vertical gradient bar on right edge */}
+                  <div className="absolute right-0 top-0 bottom-0 w-2 rounded-r-lg bg-gradient-to-r from-brand-blue to-neutral-aqua" />
+                </div>
+              ))}
+        </div>
 
-      {/* Data Fields */}
-      <div className="flex flex-col gap-4 pt-6">
-        <span className="text-md text-brand-steel-blue">
-          {t('data2024', { year: currentYear })}
-        </span>
-
-        {/* Data fields with skeleton loading */}
-        {isLoading
-          ? dataFields.map((field, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-lg p-4 border border-gray-200 shadow-sm flex items-center justify-between relative overflow-hidden"
-                style={{ animationDelay: field.delay }}
-              >
-                <Skeleton className="h-5 w-32" />
-                <Skeleton className="h-5 w-24" />
-                {/* Vertical gradient bar on right edge */}
-                <div className="absolute right-0 top-0 bottom-0 w-2 rounded-r-lg bg-gradient-to-r from-brand-blue to-neutral-aqua" />
-              </div>
-            ))
-          : dataFields.map((field, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-lg p-4 border border-gray-200 shadow-sm flex items-center justify-between relative overflow-hidden animate-slide-in hover:shadow-md transition-all"
-                style={{ animationDelay: field.delay }}
-              >
-                <span className="text-neutral-aqua font-medium text-base">
-                  {field.label}:
-                </span>
-                <span className="text-neutral-dark-neutral font-light">
-                  {field.value}
-                </span>
-                {/* Vertical gradient bar on right edge */}
-                <div className="absolute right-0 top-0 bottom-0 w-2 rounded-r-lg bg-gradient-to-r from-brand-blue to-neutral-aqua" />
-              </div>
-            ))}
-      </div>
-
-      {/* View Details Link */}
-      <div className="mt-6 pt-6 border-t border-gray-200">
-        <button
-          className="w-full cursor-pointer flex items-center justify-center gap-2  hover:text-neutral-aqua font-medium transition-colors"
-          onClick={() => {
-            router.push(`/governorate/${governorateCode}`);
-          }}
-        >
-          <MoveRight className="w-5 h-5 " />
-          <span>{t('Details')}</span>
-        </button>
+        {/* View Details Link */}
+        <div className="mt-6 pt-6 border-t border-gray-200">
+          <button
+            className="w-full cursor-pointer flex items-center justify-center gap-2  hover:text-neutral-aqua font-medium transition-colors"
+            onClick={() => {
+              router.push(`/governorate/${governorateCode}`);
+            }}
+          >
+            <MoveRight className="w-5 h-5 " />
+            <span>{t('Details')}</span>
+          </button>
+        </div>
       </div>
     </div>
   );

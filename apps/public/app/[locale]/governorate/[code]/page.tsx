@@ -646,7 +646,6 @@ export default function GovernorateDetail() {
       </div>
     );
   }
-
   const governorateName =
     governorateNames[code as keyof typeof governorateNames] || 'Unknown';
 
