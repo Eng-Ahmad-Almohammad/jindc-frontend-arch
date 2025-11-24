@@ -3,8 +3,6 @@ import Donut3DChart from './Donuts3D';
 import { ChevronDown, ChevronUp, Users } from 'lucide-react';
 import { useState, useEffect, useMemo } from 'react';
 import {
-  addYears,
-  subYears,
   addDays,
   subDays,
   format,
@@ -146,15 +144,6 @@ export function PopulationClockPanel({
   const displayDate = isValidDate
     ? getDate(selectedDate)
     : new Date().getDate();
-
-  // Date control handlers
-  const handleYearUp = () => {
-    setSelectedDate(addYears(selectedDate, 1));
-  };
-
-  const handleYearDown = () => {
-    setSelectedDate(subYears(selectedDate, 1));
-  };
 
   const handleMonthUp = () => {
     const currentYear = getYear(selectedDate);

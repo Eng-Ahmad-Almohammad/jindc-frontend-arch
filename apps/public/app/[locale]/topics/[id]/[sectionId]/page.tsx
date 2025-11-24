@@ -5,7 +5,7 @@ import { useParams } from 'next/navigation';
 import * as echarts from 'echarts';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useTranslation } from 'react-i18next';
-import {Eye } from 'lucide-react';
+import { Eye } from 'lucide-react';
 import SearchInput from '@/components/SearchInput';
 import {
   Table,
@@ -23,7 +23,6 @@ import {
 } from '@jindc/ui/components/accordion';
 import KpiCard from '@/components/KpiCard';
 import EmblaCards from '@jindc/ui/components/slider';
-import CalendarWithEvents from '@/components/EventCalender';
 import {
   Breadcrumb,
   BreadcrumbList,
@@ -690,45 +689,47 @@ export default function SectionPage() {
                           </TableRow>
                         </TableHeader>
                         <TableBody>
-                          {product?.datasets?.map(
-                            (dataset) => (
-                              <TableRow
-                                key={dataset.id}
-                                className="bg-neutral-white hover:bg-neutral-aqua20 divide-x divide-gray-200"
-                              >
-                                <TableCell className="text-center break-words w-[20%] text-brand-steel-blue/80">
-                                  <p key={dataset.id}>{i18n.language === 'ar' ? dataset.name_ar : dataset.name_en}</p>
-                                </TableCell>
-                                <TableCell className="text-center w-[20%]">
-                                  <a
-                                    href="#"
-                                    className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer"
-                                  >
-                                    {t('view')}
-                                  </a>
-                                </TableCell>
-                                <TableCell className="text-center w-[20%]">
-                                  <a
-                                    href="#"
-                                    className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer"
-                                  >
-                                    {t('viewDetails')}
-                                  </a>
-                                </TableCell>
-                                <TableCell className="text-center w-[20%]">
-                                  <Eye className="w-5 h-5 text-brand-steel-blue/80 mx-auto" />
-                                </TableCell>
-                                <TableCell className="text-center w-[20%]">
-                                  <a
-                                    href="#"
-                                    className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer"
-                                  >
-                                    {t('new')}
-                                  </a>
-                                </TableCell>
-                              </TableRow>
-                            )
-                          )}
+                          {product?.datasets?.map((dataset) => (
+                            <TableRow
+                              key={dataset.id}
+                              className="bg-neutral-white hover:bg-neutral-aqua20 divide-x divide-gray-200"
+                            >
+                              <TableCell className="text-center break-words w-[20%] text-brand-steel-blue/80">
+                                <p key={dataset.id}>
+                                  {i18n.language === 'ar'
+                                    ? dataset.name_ar
+                                    : dataset.name_en}
+                                </p>
+                              </TableCell>
+                              <TableCell className="text-center w-[20%]">
+                                <a
+                                  href="#"
+                                  className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer"
+                                >
+                                  {t('view')}
+                                </a>
+                              </TableCell>
+                              <TableCell className="text-center w-[20%]">
+                                <a
+                                  href="#"
+                                  className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer"
+                                >
+                                  {t('viewDetails')}
+                                </a>
+                              </TableCell>
+                              <TableCell className="text-center w-[20%]">
+                                <Eye className="w-5 h-5 text-brand-steel-blue/80 mx-auto" />
+                              </TableCell>
+                              <TableCell className="text-center w-[20%]">
+                                <a
+                                  href="#"
+                                  className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer"
+                                >
+                                  {t('new')}
+                                </a>
+                              </TableCell>
+                            </TableRow>
+                          ))}
                         </TableBody>
                       </Table>
                     </AccordionContent>

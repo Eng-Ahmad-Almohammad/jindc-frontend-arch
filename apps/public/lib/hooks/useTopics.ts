@@ -120,7 +120,7 @@ export function useTopics() {
  * Hook to fetch a single topic by ID
  * @param id - Topic ID (null to disable query)
  */
-export function useTopic(id: number | null) {
+export function useTopic(id: string | null) {
   const { t } = useTranslation('layout');
   const { handleResponseLike, handleException, showToast } =
     useToastHttpHandler();
@@ -235,7 +235,7 @@ export function useTopic(id: number | null) {
  * Hook to fetch topic metadata
  * @param topicId - Topic ID (null to disable query)
  */
-export function useTopicMetadata(topicId: number | null) {
+export function useTopicMetadata(topicId: string | null) {
   const { t } = useTranslation('layout');
   const { handleResponseLike, handleException, showToast } =
     useToastHttpHandler();
@@ -248,9 +248,8 @@ export function useTopicMetadata(topicId: number | null) {
       }
 
       try {
-        const response: TopicMetadataApiResponse = await getTopicMetadata(
-          topicId
-        );
+        const response: TopicMetadataApiResponse =
+          await getTopicMetadata(topicId);
 
         if (response.status === 200 && response.data) {
           return response.data;
@@ -354,8 +353,8 @@ export function useTopicMetadata(topicId: number | null) {
  * @param metadataId - Metadata ID (null to disable query)
  */
 export function useSingleTopicMetadata(
-  topicId: number | null,
-  metadataId: number | null
+  topicId: string | null,
+  metadataId: string | null
 ) {
   const { t } = useTranslation('layout');
   const { handleResponseLike, handleException, showToast } =
@@ -467,4 +466,3 @@ export function useSingleTopicMetadata(
     staleTime: 1 * 60 * 1000, // 1 minute
   });
 }
-

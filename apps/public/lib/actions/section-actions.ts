@@ -48,7 +48,7 @@ export interface DeleteSectionApiResponse {
   error?: SectionApiError;
 }
 
-const API_BASE_URL = `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/content/topics`;
+const API_BASE_URL = `${process.env.BASE_BACKEND_API}/api/v1/content/topics`;
 
 /**
  * Reusable function to handle network errors
@@ -357,13 +357,13 @@ export async function getSectionMetadata(
  * Retrieve a single section metadata by ID
  * @param topicId - Topic ID (string ULID/UUID)
  * @param sectionId - Section ID (string ULID/UUID)
- * @param metadataId - Metadata ID (number)
+ * @param metadataId - Metadata ID (string)
  * @returns Response object with status, data (single metadata), or error
  */
 export async function getSingleSectionMetadata(
   topicId: string,
   sectionId: string,
-  metadataId: number
+  metadataId: string
 ): Promise<SingleSectionMetadataApiResponse> {
   try {
     const response = await fetch(
@@ -557,4 +557,3 @@ export async function patchSectionMetadata(
     return handleNetworkError(error);
   }
 }
-

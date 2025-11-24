@@ -6,13 +6,10 @@ import Accessibility from './Accessibility';
 import {
   NavigationMenu,
   NavigationMenuContent,
-  NavigationMenuIndicator,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-  NavigationMenuViewport,
-  navigationMenuTriggerStyle,
 } from '@jindc/ui/components/navigation-menu';
 export default function MainNavbar(): React.ReactElement {
   const router = useRouter();

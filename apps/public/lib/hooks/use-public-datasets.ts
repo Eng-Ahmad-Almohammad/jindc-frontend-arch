@@ -5,7 +5,7 @@ import type {
   DatasetDataResponse,
 } from '../types/dataset';
 
-const API_BASE_URL = `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/dashboards`;
+const API_BASE_URL = `${process.env.BASE_BACKEND_API}/api/v1/dashboards`;
 
 export function usePublicDatasets() {
   return useQuery({

@@ -123,7 +123,7 @@ export default function GovernorateDetail() {
       icon={'cloud'}
       name="الطقس"
       description="بيانات ودراسات حول المناخ والظروف الجوية في المملكة"
-      id={1}
+      id={'1'}
     />,
     <MainSectors
       key="main-sector-2"
@@ -131,7 +131,7 @@ export default function GovernorateDetail() {
       icon={'sprout'}
       name="الزراعه"
       description="بيانات ودراسات حول الزراعة والمحاصيل الغذائية في المملكة"
-      id={2}
+      id={'2'}
     />,
     <MainSectors
       key="main-sector-3"
@@ -139,7 +139,7 @@ export default function GovernorateDetail() {
       icon={'network'}
       name="الصناعه"
       description="بيانات ودراسات حول الصناعة والإنتاج في المملكة"
-      id={3}
+      id={'3'}
     />,
     <MainSectors
       key="main-sector-4"
@@ -147,7 +147,7 @@ export default function GovernorateDetail() {
       icon={'shopping-cart'}
       name="الاقتصاد"
       description="بيانات ودراسات حول الاقتصاد والمالية في المملكة"
-      id={4}
+      id={'4'}
     />,
     <MainSectors
       key="main-sector-5"
@@ -155,7 +155,7 @@ export default function GovernorateDetail() {
       icon={'truck'}
       name="النقل"
       description="بيانات ودراسات حول النقل والمواصلات في المملكة"
-      id={5}
+      id={'5'}
     />,
     <MainSectors
       key="main-sector-5"
@@ -163,7 +163,7 @@ export default function GovernorateDetail() {
       icon={'truck'}
       name="النقل"
       description="بيانات ودراسات حول النقل والمواصلات في المملكة"
-      id={5}
+      id={'5'}
     />,
     <MainSectors
       key="main-sector-5"
@@ -171,7 +171,7 @@ export default function GovernorateDetail() {
       icon={'truck'}
       name="النقل"
       description="بيانات ودراسات حول النقل والمواصلات في المملكة"
-      id={5}
+      id={'5'}
     />,
   ];
   const generateFakeData = (code: string) => {

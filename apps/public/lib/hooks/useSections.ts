@@ -367,12 +367,12 @@ export function useSectionMetadata(
  * Hook to fetch a single section metadata by ID
  * @param topicId - Topic ID (string ULID/UUID, null to disable query)
  * @param sectionId - Section ID (string ULID/UUID, null to disable query)
- * @param metadataId - Metadata ID (number, null to disable query)
+ * @param metadataId - Metadata ID (string, null to disable query)
  */
 export function useSingleSectionMetadata(
   topicId: string | null,
   sectionId: string | null,
-  metadataId: number | null
+  metadataId: string | null
 ) {
   const { t } = useTranslation('layout');
   const { handleResponseLike, handleException, showToast } =

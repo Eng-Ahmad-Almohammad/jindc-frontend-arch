@@ -45,7 +45,7 @@ export interface DeleteTopicApiResponse {
   error?: TopicApiError;
 }
 
-const API_BASE_URL = `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/content/topics`;
+const API_BASE_URL = `${process.env.BASE_BACKEND_API}/api/v1/content/topics`;
 
 /**
  * Reusable function to handle network errors
@@ -121,7 +121,7 @@ export async function getTopics(): Promise<TopicApiResponse> {
  * @param id - Topic ID
  * @returns Response object with status, data (single topic), or error
  */
-export async function getTopic(id: number): Promise<SingleTopicApiResponse> {
+export async function getTopic(id: string): Promise<SingleTopicApiResponse> {
   try {
     const response = await fetch(`${API_BASE_URL}/${id}/`, {
       method: 'GET',
@@ -150,7 +150,7 @@ export async function getTopic(id: number): Promise<SingleTopicApiResponse> {
  * @returns Response object with status, data (array of metadata), or error
  */
 export async function getTopicMetadata(
-  topicId: number
+  topicId: string
 ): Promise<TopicMetadataApiResponse> {
   try {
     const response = await fetch(`${API_BASE_URL}/${topicId}/metadata/`, {
@@ -181,8 +181,8 @@ export async function getTopicMetadata(
  * @returns Response object with status, data (single metadata), or error
  */
 export async function getSingleTopicMetadata(
-  topicId: number,
-  metadataId: number
+  topicId: string,
+  metadataId: string
 ): Promise<SingleTopicMetadataApiResponse> {
   try {
     const response = await fetch(
