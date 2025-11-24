@@ -251,10 +251,11 @@ async function getGovernorateGeoJSON(
 
 export async function GET(
   request: Request,
-  { params }: { params: { code: string } }
+  { params }: { params: Promise<{ code: string }> }
 ) {
   try {
-    const code = params.code.toUpperCase();
+    const { code: codeParam } = await params;
+    const code = codeParam.toUpperCase();
 
     // Get simplification level from query parameter
     const { searchParams } = new URL(request.url);

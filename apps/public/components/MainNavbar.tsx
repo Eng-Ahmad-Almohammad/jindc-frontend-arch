@@ -3,36 +3,56 @@ import { useTranslation } from 'react-i18next';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Accessibility from './Accessibility';
-
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from '@jindc/ui/components/navigation-menu';
 export default function MainNavbar(): React.ReactElement {
   const router = useRouter();
-  const { t } = useTranslation('layout');
+  const { t, i18n } = useTranslation('layout');
+  const currentLocale = i18n.language;
 
   const navList = {
     home: {
       name: t('home'),
       path: '/',
       icon: null,
+      children: null,
     },
     staticalData: {
       name: t('staticalData'),
       path: '/board-data',
       icon: null,
+      children: null,
     },
     services: {
       name: t('services'),
       path: '/services',
       icon: null,
+      children: [
+        {
+          name: 'طلب بيانات احصائية',
+        },
+        {
+          name: '  تحويل حساب الى باحث',
+        },
+      ],
     },
     platforms: {
       name: t('platforms'),
       path: '/platforms',
       icon: null,
+      children: null,
     },
     maps: {
       name: t('maps'),
       path: '/maps',
       icon: null,
+      children: null,
     },
   };
 
@@ -46,7 +66,7 @@ export default function MainNavbar(): React.ReactElement {
               <Image src="/Final-Logo.svg" alt="logo" width={65} height={100} />
             </div>
             <div className="flex items-center gap-4">
-              <div className="flex gap-8">
+              {/* <div className="flex gap-8">
                 {Object.values(navList).map((item) => (
                   <button
                     key={item.path}
@@ -54,10 +74,50 @@ export default function MainNavbar(): React.ReactElement {
                     onClick={() => router.push(item.path)}
                   >
                     <span className="text-md font-light">{item.name}</span>
-                    {/* <span>{item.icon}</span> */}
                   </button>
                 ))}
-              </div>
+              </div> */}
+              <NavigationMenu>
+                <NavigationMenuList
+                  className={`flex   flex-wrap ${currentLocale === 'ar' ? 'flex-row-reverse' : 'flex-row'}`}
+                >
+                  {Object.values(navList).map((item) => (
+                    <NavigationMenuItem
+                      key={item.path}
+                      // className="text-md font-medium flex !bg-transparent text-neutral-white hover:[box-shadow:0_2px_12px_0_rgba(0,191,255,0.5)] gap-2 rounded-md hover:text-neutral-aqua/70 transition-all duration-400 ease-in-out"
+                    >
+                      {item.children && item.children.length > 0 ? (
+                        <>
+                          <NavigationMenuTrigger className="text-md font-medium flex !bg-transparent text-neutral-white hover:[box-shadow:0_2px_12px_0_rgba(0,191,255,0.5)] gap-2 rounded-md hover:text-neutral-aqua/70 transition-all duration-400 ease-in-out">
+                            {item.name}
+                          </NavigationMenuTrigger>
+                          <NavigationMenuContent>
+                            <ul className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
+                              {item.children.map((child) => (
+                                <NavigationMenuLink key={child.name}>
+                                  {child.name}
+                                </NavigationMenuLink>
+                              ))}
+                            </ul>
+                          </NavigationMenuContent>
+                        </>
+                      ) : (
+                        <NavigationMenuLink
+                          href={item.path}
+                          className="text-md font-medium flex justify-items-start` !bg-transparent text-neutral-white hover:[box-shadow:0_2px_12px_0_rgba(0,191,255,0.5)] gap-2 rounded-md hover:!text-neutral-aqua/70 transition-all duration-400 ease-in-out"
+                          onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
+                            e.preventDefault();
+                            router.push(item.path);
+                          }}
+                        >
+                          {item.name}
+                        </NavigationMenuLink>
+                      )}
+                    </NavigationMenuItem>
+                  ))}
+                </NavigationMenuList>
+              </NavigationMenu>
+
               {/* <LanguageChanger /> */}
             </div>
           </div>

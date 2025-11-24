@@ -1,21 +1,35 @@
 'use client';
 import { useParams, useRouter } from 'next/navigation';
-import {
-  Download,
-  CalendarRange,
-} from 'lucide-react';
+import { Download, CalendarRange } from 'lucide-react';
 import KpiCard from '../../../../components/KpiCard';
 import EmblaCards from '@jindc/ui/components/slider';
 import { useTranslation } from 'react-i18next';
 import Card from '@/components/Card';
+import { useContentSubtree } from '@/lib/hooks/useContentTree';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@jindc/ui/components/breadcrumb';
 export default function ViewTopicPage() {
   const router = useRouter();
   const params = useParams();
   const id = params.id as string;
-  const { t } = useTranslation('mainTopics');
+  const { t, i18n } = useTranslation('mainTopics');
+  const language = i18n.language as 'en' | 'ar';
+  const apiURL = process.env.BASE_BACKEND_API;
+  const { data: topic } = useContentSubtree(id);
+  const name = language === 'ar' ? topic?.name_ar : topic?.name_en;
+  const description =
+    language === 'ar' ? topic?.description_ar : topic?.description_en;
+  const background = `${apiURL}${topic?.metadata?.banner}`;
+  const sections = topic?.sections;
   const subData = [
     {
-      id: 1,
+      id: 2,
       name: 'الطقس',
       description: 'بيانات ودراسات حول المناخ والظروف الجوية في المملكة',
       background: 'sky.jpg',
@@ -28,7 +42,7 @@ export default function ViewTopicPage() {
       },
     },
     {
-      id: 2,
+      id: 1,
       name: 'الزراعه',
       description: 'بيانات ودراسات حول الزراعة والمحاصيل الغذائية في المملكة',
       background: 'sky.jpg',
@@ -172,17 +186,32 @@ export default function ViewTopicPage() {
   const passedItem = subData.find((item) => item.id === parseInt(id));
   return (
     <div className="min-h-screen w-[90%] py-15 mx-auto">
-      <div className="flex flex-col gap-4 w-full bg-white">
+      <Breadcrumb className="relative top-[-20px]">
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href="/">{t('homepage')}</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbLink href="/topics">{t('mainTopics')}</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>{name}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+      <div className="flex flex-col gap-4 w-full rounded-t-xl bg-white">
         <div
           className="flex flex-col gap-4 bg-white items-start justify-ceter w-full  pt-15 px-15 md:min-h-[349px] rounded-2xl  mx-auto"
           style={{
-            backgroundImage: `url(/${passedItem?.background})`,
+            backgroundImage: `url(${background})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
           }}
         >
           <span className="text-7xl font-medium text-white drop-shadow-sm w-[90%] bg-gray-500/50 p-7 rounded-2xl">
-            {passedItem?.name}
+            {name}
           </span>
         </div>
         <div className="flex flex-col gap-8 w-full p-15">
@@ -193,7 +222,7 @@ export default function ViewTopicPage() {
             </span>
           </div>
           <p className="text-brand-steel-blue/80 leading-7 font-arabic">
-            {passedItem?.overview}
+            {description}
           </p>
         </div>
         <div className="flex flex-col gap-8 w-full p-15">
@@ -215,7 +244,7 @@ export default function ViewTopicPage() {
             </span>
           </div>
           <div className="grid grid-cols-3 gap-4">
-            {passedItem?.subTopics?.map((item) => (
+            {sections?.map((item) => (
               <Card
                 onClick={() => {
                   router.push(`/topics/${id}/${item.id}`);
@@ -225,7 +254,7 @@ export default function ViewTopicPage() {
               >
                 <div className="  p-10  text-center    transition-all duration-300 cursor-pointer">
                   <span className="text-xl  font-medium text-brand-steel-blue group-hover:underline">
-                    {item.name}
+                    {language === 'ar' ? item.name_ar : item.name_en}
                   </span>
                 </div>
               </Card>
@@ -241,22 +270,30 @@ export default function ViewTopicPage() {
           </div>
           <div className="flex items-center gap-2 px-5 h-6">
             <div className="p-[0.20em] bg-gradient-to-b from-brand-blue to-neutral-aqua  rounded-2xl h-full" />{' '}
-            <span className="text-lg  font-medium text-black underline">
-              {passedItem?.file?.name}
-            </span>
-            <Download
-              onClick={() => {
-                if (passedItem?.file) {
-                  const link = document.createElement('a');
-                  link.href = passedItem.file.link as string;
-                  link.download = `${passedItem.name}_data.xlsx`;
-                  document.body.appendChild(link);
-                  link.click();
-                  document.body.removeChild(link);
-                }
-              }}
-              className="w-6 h-6 cursor-pointer text-black"
-            />
+            {topic?.metadata?.quality_standards_file && (
+              <a
+                className="flex items-center gap-2 text-lg font-medium text-black underline cursor-pointer hover:text-brand-blue transition-colors"
+                href={`${apiURL}${topic.metadata.quality_standards_file}`}
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Download className="w-5 h-5" />
+                {(() => {
+                  const fileName = topic.metadata.quality_standards_file;
+                  // Split on "1--" if it exists, otherwise split on first dash
+                  const splitIndex = fileName.indexOf('1--');
+                  if (splitIndex !== -1) {
+                    return fileName.substring(0, splitIndex).trim();
+                  }
+                  // Fallback to first dash
+                  const dashIndex = fileName.indexOf('-');
+                  return dashIndex !== -1
+                    ? fileName.substring(0, dashIndex).trim()
+                    : fileName;
+                })()}
+              </a>
+            )}
           </div>
         </div>
         <div className="flex flex-col gap-8 w-full p-15">

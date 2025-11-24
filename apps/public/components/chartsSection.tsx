@@ -231,9 +231,9 @@ export default function ChartsSection() {
   };
 
   return (
-    <div className="w-full flex gap-15 h-full">
-      <div className="bg-neutral-white/50 rounded-2xl w-[50%] h-full p-6">
-        <div className="flex items-center mb-6 gap-6 justify-start">
+    <div className="w-full flex gap-15 flex-col md:flex-row h-full">
+      <div className="bg-neutral-white/50 rounded-2xl w-full md:w-[50%] h-full p-6">
+        <div className="flex flex-col md:flex-row items-center mb-6 gap-6 justify-start">
           <span className="text-lg font-light text-brand-steel">
             {t('Unemployment')}
           </span>
@@ -292,8 +292,8 @@ export default function ChartsSection() {
           options={options2}
         />
       </div>
-      <div className="bg-neutral-white/50 rounded-2xl w-[50%] h-full p-6">
-        <div className="flex items-center mb-6 gap-6 justify-start">
+      <div className="bg-neutral-white/50 rounded-2xl w-full md:w-[50%] h-full p-6">
+        <div className="flex flex-col md:flex-row items-center mb-6 gap-6 justify-start">
           <span className="text-lg font-light text-brand-steel">
             {t('kpis')}
           </span>

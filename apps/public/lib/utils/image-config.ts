@@ -35,20 +35,5 @@ export function getImageRemotePatterns() {
     },
   ];
 
-  // Add specific ngrok hostname if provided via environment variable
-  const ngrokHostname = process.env.NEXT_PUBLIC_NGROK_HOSTNAME;
-  if (ngrokHostname) {
-    patterns.push({
-      protocol: 'https' as const,
-      hostname: ngrokHostname,
-      pathname: '/api/v1/dashboard/**',
-    });
-    patterns.push({
-      protocol: 'http' as const,
-      hostname: ngrokHostname,
-      pathname: '/api/v1/dashboard/**',
-    });
-  }
-
   return patterns;
 }

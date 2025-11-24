@@ -19,6 +19,7 @@ export default function KpiCard({
   trend = null,
   trendColor = '#22C55E',
   description,
+  date = null,
 }: KpiCardProps) {
   const SelectedIcon = selectedIcon
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -46,6 +47,7 @@ export default function KpiCard({
       <div className="text-center">
         <p className="text-md font-medium text-brand-steel-blue">{label}</p>
       </div>
+      {date && <span className="text-lg text-brand-steel-blue">{date}</span>}
 
       {/* Value and Trend Section */}
       <div className="flex items-center justify-center gap-2">

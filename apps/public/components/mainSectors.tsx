@@ -4,10 +4,10 @@ import * as LucideIcons from 'lucide-react';
 
 interface MainSectorsProps {
   background: string;
-  icon: string;
+  icon: string | 'tree';
   name: string;
   description: string;
-  id: number;
+  id: string;
 }
 export default function MainSectors({
   background,
@@ -36,9 +36,16 @@ export default function MainSectors({
     background.startsWith('http://') || background.startsWith('https://');
   const backgroundImage = isUrl ? background : `/${background}`;
 
+  // Limit name to first 2 words
+  const truncatedName = name.split(' ').slice(0, 2).join(' ');
+
+  // Check if name has more than 10 letters (excluding spaces)
+  const nameLength = name.replace(/\s/g, '').length;
+  const isLongName = nameLength > 20;
+
   return (
-    <div className="w-full group ">
-      <div className="flex flex-col bg-neutral-white/50 rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.08)] overflow-hidden transition-transform duration-200  ">
+    <div className="w-full group h-full min-h-[290px] ">
+      <div className="flex flex-col bg-neutral-white/50 h-full justify-between rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.08)] overflow-hidden transition-transform duration-200  ">
         <div className="relative h-44 overflow-hidden ">
           <div
             className="absolute inset-0 bg-cover bg-center  transition-transform duration-500 ease-out group-hover:scale-150"
@@ -49,24 +56,44 @@ export default function MainSectors({
             style={{ backgroundColor: 'rgba(0, 191, 255, 0.5)' }}
           />
           <div className="absolute inset-0 bg-gradient-to-tr from-black/10 via-black/10 to-black/10 " />
-          <div className="absolute top-4 right-4  group-hover:top-20 group-hover:right-19 transition-all duration-400 ease-in-out">
+          {/* Icon - starts in top-right corner, moves to center (slightly above) on hover, hidden if long name */}
+          <div
+            className={`absolute top-4 right-4 group-hover:top-[40%]  group-hover:right-1/3 group-hover:-translate-x-1/2 group-hover:-translate-y-1/2 transition-all duration-500 ease-out z-10 will-change-transform ${isLongName ? 'group-hover:opacity-0 group-hover:invisible' : ''}`}
+          >
             {SelectedIcon && (
               <SelectedIcon className="w-9 h-9 text-neutral-white flex-shrink-0 stroke-2" />
             )}
           </div>
-          <div className="absolute right-35 bottom-10  group-hover:bottom-15 group-hover:right-32 transition-all duration-400 ease-in-out">
-            <div className=" text-3xl md:text-4xl font-bold text-white drop-shadow-sm font-arabic">
-              {name}
+          {/* Name - starts in bottom-left corner, moves to center (slightly below) on hover */}
+          <div
+            className={`absolute bottom-10 left-4  group-hover:bottom-auto group-hover:left-[53%] group-hover:-translate-x-1/2 group-hover:-translate-y-1/2 transition-all duration-500 ease-out z-10 will-change-transform ${isLongName ? 'group-hover:top-[50%]' : 'group-hover:top-[60%]'}`}
+          >
+            {/* Show truncated name by default, full name on hover if long */}
+            <div
+              className={`text-2xl md:text-2xl font-bold text-white drop-shadow-sm font-arabic text-center ${isLongName ? '' : 'whitespace-nowrap'}`}
+            >
+              <span
+                className={`${isLongName ? 'group-hover:hidden transition-opacity duration-300' : ''}`}
+              >
+                {truncatedName}
+              </span>
+              {isLongName && (
+                <span className="hidden group-hover:inline transition-opacity duration-300">
+                  {name}
+                </span>
+              )}
             </div>
           </div>
         </div>
         <div className="flex flex-col items-center text-center px-6 py-8 gap-6">
-          <p className="text-brand-steel/80 leading-7 font-arabic">
+          <p className="text-brand-steel/80 word-break leading-7 line-clamp-2">
             {description}
           </p>
           <button
             type="button"
-            onClick={() => router.push(`/topics/${id}`)}
+            onClick={() => {
+              router.push(`/topics/${id}`);
+            }}
             className="inline-flex items-center justify-center  gap-2 rounded-lg bg-neutral-aqua px-6 py-1 text-white font-light shadow-md  focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-neutral-aqua group-hover:bg-neutral-aqua/70"
           >
             <span className="text-xl">→</span> {t('viewData')}

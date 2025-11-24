@@ -14,39 +14,39 @@ let lastModified: Date | null = null;
 
 async function getGeoJSON() {
   const filePath = path.join(process.cwd(), 'public/data/governorates.json');
-  
+
   // Check if file was modified
   const stats = await fs.promises.stat(filePath);
   const fileModified = stats.mtime;
-  
+
   // If file hasn't changed, return cached version
   if (cachedGeoJSON && lastModified && fileModified <= lastModified) {
     return { json: cachedGeoJSON, gzip: cachedGzip };
   }
-  
+
   // Read and cache the file
   const fileContent = await readFile(filePath, 'utf8');
   const gzipped = await gzipAsync(Buffer.from(fileContent));
-  
+
   cachedGeoJSON = fileContent;
   cachedGzip = gzipped;
   lastModified = fileModified;
-  
+
   return { json: fileContent, gzip: gzipped };
 }
 
 export async function GET(request: Request) {
   try {
     const { json, gzip: gzipped } = await getGeoJSON();
-    
+
     // Check if client accepts gzip encoding
     const acceptEncoding = request.headers.get('accept-encoding') || '';
     const supportsGzip = acceptEncoding.includes('gzip');
-    
+
     // Get ETag for caching
     const etag = `"${lastModified?.getTime() || Date.now()}"`;
     const ifNoneMatch = request.headers.get('if-none-match');
-    
+
     // Return 304 Not Modified if ETag matches
     if (ifNoneMatch === etag) {
       return new NextResponse(null, {
@@ -57,10 +57,11 @@ export async function GET(request: Request) {
         },
       });
     }
-    
+
     // Return compressed version if supported
     if (supportsGzip && gzipped) {
-      return new NextResponse(gzipped, {
+      const gzipArray = new Uint8Array(gzipped);
+      return new NextResponse(gzipArray, {
         headers: {
           'Content-Type': 'application/json',
           'Content-Encoding': 'gzip',
@@ -71,7 +72,7 @@ export async function GET(request: Request) {
         },
       });
     }
-    
+
     // Fallback to uncompressed
     return new NextResponse(json, {
       headers: {

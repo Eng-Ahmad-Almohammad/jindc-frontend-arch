@@ -2,11 +2,10 @@
 
 import { useEffect, useRef, useMemo } from 'react';
 import { useParams } from 'next/navigation';
-import Link from 'next/link';
 import * as echarts from 'echarts';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useTranslation } from 'react-i18next';
-import { MoveRight, ChevronLeft, Eye } from 'lucide-react';
+import { Eye } from 'lucide-react';
 import SearchInput from '@/components/SearchInput';
 import {
   Table,
@@ -24,6 +23,16 @@ import {
 } from '@jindc/ui/components/accordion';
 import KpiCard from '@/components/KpiCard';
 import EmblaCards from '@jindc/ui/components/slider';
+import {
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbSeparator,
+  BreadcrumbPage,
+} from '@jindc/ui/components/breadcrumb';
+import { useSection } from '@/lib/hooks/useSections';
+import { useTopic } from '@/lib/hooks/useTopics';
 // Population data (same as in map page)
 
 // Demo data for charts
@@ -90,9 +99,16 @@ const generateDemoData = () => {
 
 export default function SectionPage() {
   const params = useParams();
+  const topicId = params.id as string;
   const sectionId = params.sectionId as string;
-  const { t } = useTranslation('sections');
-
+  const { i18n, t } = useTranslation('sections');
+  const { data: section } = useSection(topicId || null, sectionId || null);
+  const { data: topic } = useTopic(topicId);
+  const topicName = i18n.language === 'ar' ? topic?.name_ar : topic?.name_en;
+  const name = i18n.language === 'ar' ? section?.name_ar : section?.name_en;
+  const description =
+    i18n.language === 'ar' ? section?.description_ar : section?.description_en;
+  console.log('section', section);
   // Chart refs
   const genderChartRef = useRef<HTMLDivElement>(null);
   const ageChartRef = useRef<HTMLDivElement>(null);
@@ -541,23 +557,33 @@ export default function SectionPage() {
   return (
     <div>
       {/* Header */}
-      <div className="shadow-lg h-[250px] border-b bg-gradient-to-r from-brand-blue to-neutral-aqua rounded-b-xl border-[#DBEAFE]">
+      <div className="shadow-lg h-[250px] sm:px-6 border-b bg-gradient-to-r from-brand-blue to-neutral-aqua rounded-b-xl border-[#DBEAFE]">
         <div className="max-w-7xl h-full  px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col gap-6  pt-7 items-start justify-between">
-            <div className="flex items-center gap-2">
-              <MoveRight className="w-6 h-6 text-neutral-white stroke-2 hover:text-neutral-white/50" />
-              <span className="text-md font-light text-neutral-white hover:text-neutral-white/50">
-                <Link href="/"> {t('homepage')}</Link>
-              </span>
-              <ChevronLeft className="w-4 h-4 text-neutral-white" />
-              <span className="text-md font-light text-neutral-white hover:text-neutral-white/50">
-                <Link href="/">{t('Governorate')}</Link>
-              </span>
-              <ChevronLeft className="w-4 h-4 text-neutral-white" />
-              <span className="text-md font-light text-neutral-white/50">
-                {passedItem?.name}
-              </span>
-            </div>
+            <Breadcrumb className="relative top-[-20px]">
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink className="text-neutral-white" href="/">
+                    {t('homepage')}
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator className="text-neutral-white" />
+                <BreadcrumbItem>
+                  <BreadcrumbLink
+                    className="text-neutral-white"
+                    href={`/topics/${topicId}`}
+                  >
+                    {topicName}
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator className="text-neutral-white" />
+                <BreadcrumbItem>
+                  <BreadcrumbPage className="text-neutral-white/70">
+                    {name}
+                  </BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
             <div className="w-1/2 flex flex-col gap-3">
               <h1 className="text-4xl font-bold text-neutral-white">
                 {passedItem?.name}
@@ -590,7 +616,7 @@ export default function SectionPage() {
               <EmblaCards data={passedItem?.kpis || []} />
             </div>
           </div>
-          <div className="flex flex-col gap-8 w-full p-15">
+          <div className="flex flex-col gap-8 w-full p-10">
             <div className="flex items-center gap-2 h-6">
               <div className="p-[0.20em] bg-gradient-to-b from-brand-blue to-neutral-aqua  rounded-2xl h-full" />
               <span className="text-3xl  font-bold text-brand-steel-blue">
@@ -598,10 +624,10 @@ export default function SectionPage() {
               </span>
             </div>
             <p className="text-brand-steel-blue/80 leading-7 font-arabic">
-              {passedItem?.overview}
+              {description}
             </p>
           </div>
-          <div className="flex flex-col gap-8 w-full p-15">
+          <div className="flex flex-col gap-8 w-full p-10">
             <div className="flex items-center gap-2 h-6">
               <div className="p-[0.20em] bg-gradient-to-b from-brand-blue to-neutral-aqua  rounded-2xl h-full" />
               <span className="text-3xl  font-bold text-brand-steel-blue">
@@ -619,7 +645,7 @@ export default function SectionPage() {
               ))}
             </div>
           </div>
-          <div className="flex flex-col gap-8 w-full p-15">
+          <div className="flex flex-col gap-8 w-full p-10">
             <div className="flex items-center gap-2 h-6">
               <div className="p-[0.20em] bg-gradient-to-b from-brand-blue to-neutral-aqua  rounded-2xl h-full" />
               <span className="text-3xl  font-bold text-brand-steel-blue">
@@ -632,16 +658,20 @@ export default function SectionPage() {
                 className="w-full"
                 defaultValue={['item-1']}
               >
-                {passedItem?.StatisticalProducts?.map((product) => (
+                {section?.children_hierarchy?.map((product) => (
                   <AccordionItem
-                    key={product.name}
-                    value={product.name}
+                    key={product.id}
+                    value={
+                      i18n.language === 'ar' ? product.name_ar : product.name_en
+                    }
                     className="shadow-[0_10px_30px_rgba(0,0,0,0.08)] border-2 border-neutral-aqua20 my-4 px-4 py-2 rounded-4xl"
                   >
                     <AccordionTrigger className=" text-brand-steel-blue/80 font-medium text-lg flex justify-between">
                       <div className="flex items-center gap-2">
                         <div className="p-[0.10em] bg-gradient-to-b from-brand-blue to-neutral-aqua  rounded-2xl h-full" />
-                        {product.name}{' '}
+                        {i18n.language === 'ar'
+                          ? product.name_ar
+                          : product.name_en}{' '}
                       </div>
                     </AccordionTrigger>
                     <AccordionContent className="flex flex-col gap-4 text-balance">
@@ -659,13 +689,17 @@ export default function SectionPage() {
                           </TableRow>
                         </TableHeader>
                         <TableBody>
-                          {product.datasets.map((dataset) => (
+                          {product?.datasets?.map((dataset) => (
                             <TableRow
-                              key={dataset.name}
+                              key={dataset.id}
                               className="bg-neutral-white hover:bg-neutral-aqua20 divide-x divide-gray-200"
                             >
                               <TableCell className="text-center break-words w-[20%] text-brand-steel-blue/80">
-                                <p key={dataset.name}>{dataset.name}</p>
+                                <p key={dataset.id}>
+                                  {i18n.language === 'ar'
+                                    ? dataset.name_ar
+                                    : dataset.name_en}
+                                </p>
                               </TableCell>
                               <TableCell className="text-center w-[20%]">
                                 <a

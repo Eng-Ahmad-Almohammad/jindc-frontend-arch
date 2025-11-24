@@ -44,5 +44,15 @@
     "copyright": "Copyright © 2025 Department of Statistics, Developed by the Electronic Publishing Department.",
     "termsConditions": "Terms and Conditions",
     "privacyPolicy": "Privacy Policy"
+  },
+  "errors": {
+    "notFoundTitle": "Not Found",
+    "notFoundMessage": "The requested resource was not found.",
+    "rateLimitTitle": "Rate Limit Exceeded",
+    "rateLimitMessage": "Too many requests. Please try again later.",
+    "serverErrorTitle": "Server Error",
+    "serverErrorMessage": "An internal server error occurred. Please try again later.",
+    "noPermissionTitle": "Access Denied",
+    "noPermissionMessage": "You do not have permission to perform this action."
   }
 }

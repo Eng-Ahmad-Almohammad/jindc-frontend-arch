@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useRouter } from 'next/navigation';
 import SidebarMenu from '@jindc/ui/components/Sidebar';
 import type { SidebarMenuItem } from '@jindc/ui/components/Sidebar';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function SidebarWrapper(): React.ReactElement {
   const router = useRouter();
@@ -41,8 +42,10 @@ export default function SidebarWrapper(): React.ReactElement {
       headerTitle={t('home')}
       headerSubtitle={t('sidebar.details')}
       currentLocale={currentLocale}
-      arrowIconLTR="/arrows/arrowRight01.png"
-      arrowIconRTL="/arrows/arrowLeft01.png"
+      arrowIconLTR={<ChevronRight className="w-4 h-4 text-white" />}
+      arrowIconRTL={<ChevronLeft className="w-4 h-4 text-white" />}
+      submenuIconLTR={<ChevronRight className="w-4 h-4 text-black" />}
+      submenuIconRTL={<ChevronLeft className="w-4 h-4 text-black" />}
       initialCollapsed={true}
     />
   );

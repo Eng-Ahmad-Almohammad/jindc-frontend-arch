@@ -52,6 +52,7 @@
     "node": ">=18"
   },
   "dependencies": {
+    "@esri/maplibre-arcgis": "^1.0.0",
     "@fullcalendar/daygrid": "^6.1.19",
     "@fullcalendar/interaction": "^6.1.19",
     "@fullcalendar/list": "^6.1.19",

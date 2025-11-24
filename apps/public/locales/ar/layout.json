@@ -44,5 +44,15 @@
     "copyright": "حقوق الطبع والنشر محفوظة ٢٠٢٥ دائرة الإحصاءات العامة، تطوير قسم النشر الإلكتروني.",
     "termsConditions": "الشروط والأحكام",
     "privacyPolicy": "سياسة الخصوصية"
+  },
+  "errors": {
+    "notFoundTitle": "غير موجود",
+    "notFoundMessage": "لم يتم العثور على المورد المطلوب.",
+    "rateLimitTitle": "تم تجاوز الحد المسموح",
+    "rateLimitMessage": "طلبات كثيرة جداً. يرجى المحاولة مرة أخرى لاحقاً.",
+    "serverErrorTitle": "خطأ في الخادم",
+    "serverErrorMessage": "حدث خطأ داخلي في الخادم. يرجى المحاولة مرة أخرى لاحقاً.",
+    "noPermissionTitle": "تم رفض الوصول",
+    "noPermissionMessage": "ليس لديك صلاحية لتنفيذ هذا الإجراء."
   }
 }
