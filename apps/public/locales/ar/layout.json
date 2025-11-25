@@ -41,9 +41,10 @@
     "faq": "الاسئلة الشائعة",
     "sitemap": "خارطة الموقع",
     "relatedLinks": "روابط ذات صلة",
-    "copyright": "حقوق الطبع والنشر محفوظة ٢٠٢٥ دائرة الإحصاءات العامة، تطوير قسم النشر الإلكتروني.",
+    "copyright": "حقوق الطبع والنشر محفوظة © 2025 دائرة الإحصاءات العامة",
     "termsConditions": "الشروط والأحكام",
-    "privacyPolicy": "سياسة الخصوصية"
+    "privacyPolicy": "سياسة الخصوصية",
+    "developedBy": "تطوير Polaris Technology"
   },
   "errors": {
     "notFoundTitle": "غير موجود",

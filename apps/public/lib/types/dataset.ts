@@ -38,6 +38,19 @@ export interface DatasetQueryContext {
   };
 }
 
+export interface DatasetDataRow {
+  [columnName: string]: unknown;
+}
+
+export interface QueryResult {
+  data: DatasetDataRow[];
+  rowcount: number;
+  query?: string;
+  status: string;
+}
+
 export interface DatasetDataResponse {
-  result: Record<string, unknown>[];
+  result: QueryResult[];
+  cache_key?: string;
+  cache_timeout?: number;
 }

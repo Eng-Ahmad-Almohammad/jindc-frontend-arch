@@ -9,6 +9,8 @@ import { Eye, X, Copy } from 'lucide-react';
 import SearchInput from '@/components/SearchInput';
 import { Checkbox } from '@jindc/ui/components/checkbox';
 import { Label } from '@jindc/ui/components/label';
+import { useKPIs } from '@/lib/hooks/useKPIs';
+
 import {
   Table,
   TableBody,
@@ -48,7 +50,30 @@ import {
 import { Button } from '@jindc/ui/components/button';
 import { Skeleton } from '@jindc/ui/components/skeleton';
 // Population data (same as in map page)
+const DEFAULT_KPI_ICONS = [
+  'chart-line',
+  'trending-up',
+  'bar-chart',
+  'pie-chart',
+  'activity',
+  'target',
+  'gauge',
+  'arrow-up-right',
+  'arrow-down-right',
+  'dollar-sign',
+  'users',
+  'building',
+];
 
+// Helper function to get an icon for a KPI based on its ID
+const getKpiIcon = (kpiId: string): string => {
+  // Use the KPI ID to deterministically select an icon
+  const hash = kpiId
+    .split('')
+    .reduce((acc, char) => acc + char.charCodeAt(0), 0);
+  const iconIndex = hash % DEFAULT_KPI_ICONS.length;
+  return DEFAULT_KPI_ICONS[iconIndex] || 'chart-line'; // Fallback to first icon
+};
 // Demo data for charts
 const generateDemoData = () => {
   // Sample population data
@@ -116,10 +141,16 @@ export default function SectionPage() {
   const topicId = params.id as string;
   const sectionId = params.sectionId as string;
   const { i18n, t } = useTranslation('sections');
+  const language = i18n.language as 'en' | 'ar';
   const { data: section, isLoading } = useSection(
     topicId || null,
     sectionId || null
   );
+  const { data: sectionKpis, isLoading: isLoadingSectionKPIs } = useKPIs(
+    'section',
+    sectionId
+  );
+
   const { data: topic } = useTopic(topicId);
   const topicName = i18n.language === 'ar' ? topic?.name_ar : topic?.name_en;
   const name = i18n.language === 'ar' ? section?.name_ar : section?.name_en;
@@ -142,178 +173,50 @@ export default function SectionPage() {
     t('viewTable'),
     t('view'),
   ];
-  const subTopics = [
-    {
-      id: 1,
-      name: 'الثروة الحيوانيه ',
-      overview:
-        'تعتبر التجارة الخارجية اللغة الأكثر وضوحاً التي تعبر عن العلاقات الاقتصادية بين الدول المبنية على أساس المصالح المشتركة ولذلك فإن الحكومات تسعى وبشكل دائم إلى استحداث أساليب علمية متطورة ذات قدرة على الرقي نحو مستقبل مشرف ليبقى شاهدا على مدى اهتمام الإنسان بكل ما هو أفضل ليخدم البشرية بالأسلوب الأفضل والمتميز.لقد سعت الحكومة الأردنية جاهدة لتطوير الأساليب المتبعة في المؤسسات والدوائر التابعة لها لتحقيق أعلى المنجزات ومنها دائرة الإحصاءات العامة ودائرة الجمارك العامة المرتبطة ارتباطا وثيقا مع قسم التجارة الخارجية في دائرة الإحصاءات العامة حيث تمت مجموعة من الإجراءات الحكومية التي تخدم هذه العملية وتسهل الإجراءات على العاملين والمواطنين وتفيد في عملية التخطيط ودراسة الجدوى الاقتصادية للمشاريع وذلك من خلال توفير قاعدة من البيانات عن أرقام التجارة الخارجية من مستوردات وصادرات ومعاد تصديره حسب الصنف وحسب البلد وجداول إحصائيه أخرى منها ما يتعلق بالترانزيت والتجارة الخارجية الأردنية لعدة سنوات وغيرها، ضمن قواعد ترميز وتدقيق معينة وذلك لتزويد صانعي القرار والباحثين بقاعدة بيانات شاملة على أعلى درجة من الدقة والوضوح.',
-      kpis: [
+  const parseNumericValue = (
+    value: string | null | undefined
+  ): number | null => {
+    if (!value) return null;
+    // Remove all non-numeric characters except decimal point and minus sign
+    const cleaned = value.toString().replace(/[^\d.-]/g, '');
+    const parsed = parseFloat(cleaned);
+    return isNaN(parsed) ? null : parsed;
+  };
+  const kpiCards = useMemo(() => {
+    if (!sectionKpis || sectionKpis.length === 0) return [];
+
+    return sectionKpis.map((kpi) => {
+      const label = language === 'ar' ? kpi.name_ar : kpi.name_en;
+      const value = (kpi.value || kpi.last_value || 'N/A') as string;
+      const description =
+        language === 'ar' ? kpi.description_ar || '' : kpi.description_en || '';
+      // Use icon from API, fallback to deterministic icon if not provided
+      const icon = kpi.icon || getKpiIcon(kpi.id);
+
+      // Determine trend based on has_arrow and value comparison
+      let trend: 'up' | 'down' | null = null;
+      if (kpi.has_arrow && kpi.value && kpi.last_value) {
+        const currentValue = parseNumericValue(kpi.value);
+        const lastValue = parseNumericValue(kpi.last_value);
+
+        if (currentValue !== null && lastValue !== null) {
+          const difference = currentValue - lastValue;
+          trend = difference > 0 ? 'up' : difference < 0 ? 'down' : null;
+        }
+      }
+
+      return (
         <KpiCard
-          key="kpi-2"
-          selectedIcon={'settings'}
-          label={'الزراعة'}
-          value={'5215'}
-          description={'القيمة السابقة 10.9M السنه 2024'}
-          trend={'up'}
-        />,
-        <KpiCard
-          key="kpi-4"
-          selectedIcon={'building-2'}
-          label={'التجارة'}
-          value={'3654'}
-          description={'القيمة السابقة 10.9M السنه 2024'}
-          trend={'down'}
-        />,
-        <KpiCard
-          key="kpi-5"
-          selectedIcon={'box'}
-          label={'الاقتصاد'}
-          value={'5285'}
-          description={'القيمة السابقة 10.9M السنه 2024'}
-          trend={'down'}
-        />,
-        <KpiCard
-          key="kpi-6"
-          selectedIcon={'box'}
-          label={'البطالة'}
-          value={'5252'}
-          description={'القيمة السابقة 10.9M السنه 2024'}
-          trend={'up'}
-        />,
-        <KpiCard
-          key="kpi-6"
-          selectedIcon={'box'}
-          label={'البطالة'}
-          value={'5252'}
-          description={'القيمة السابقة 10.9M السنه 2024'}
-          trend={'up'}
-        />,
-        <KpiCard
-          key="kpi-6"
-          selectedIcon={'box'}
-          label={'البطالة'}
-          value={'5252'}
-          description={'القيمة السابقة 10.9M السنه 2024'}
-          trend={'up'}
-        />,
-        <KpiCard
-          key="kpi-6"
-          selectedIcon={'box'}
-          label={'البطالة'}
-          value={'5252'}
-          description={'القيمة السابقة 10.9M السنه 2024'}
-          trend={'up'}
-        />,
-      ],
-      popularWords: [
-        {
-          namear: 'اقتصاد',
-          nameen: 'Economy',
-        },
-        {
-          namear: 'تجارة',
-          nameen: 'Trade',
-        },
-        {
-          namear: 'صادرات',
-          nameen: 'Exports',
-        },
-        {
-          namear: 'مستوردات',
-          nameen: 'Imports',
-        },
-        {
-          namear: 'معاد تصديره',
-          nameen: 'Re-exports',
-        },
-      ],
-      StatisticalProducts: [
-        {
-          name: 'الجداول الاحصائية ما قبل 2009',
-          datasets: [
-            {
-              name: 'الناتج المحلي  للربع الثاني من عام 2025',
-            },
-            {
-              name: 'الناتج المحلي الإجمالي للربع الاول من عام 2025',
-            },
-            {
-              name: 'نشرة الحسابات القومية السنوية لعام 2023',
-            },
-          ],
-        },
-        {
-          name: '  التكاليف التسويقية وأسعار البيع في الأسواق المركزية وأسعار باب المزرعة للكميات المباعة حسب الأشهر ',
-          datasets: [
-            {
-              name: 'الناتج المحلي الإجمالي للربع الثاني من عام 2025',
-            },
-            {
-              name: 'الناتج المحلي الإجمالي للربع الاول من عام 2025',
-            },
-            {
-              name: 'نشرة الحسابات القومية السنوية لعام 2023',
-            },
-          ],
-        },
-        {
-          name: ' النسبة المئوية للكميات الشهرية المباعة الى إجمالي الكمية المباعة حسب منطقة الإنتاج',
-          datasets: [
-            {
-              name: 'الناتج المحلي الإجمالي للربع الثاني من عام 2025',
-            },
-            {
-              name: 'الناتج المحلي الإجمالي للربع الاول من عام 2025',
-            },
-            {
-              name: 'نشرة الحسابات القومية السنوية لعام 2023',
-            },
-          ],
-        },
-        {
-          name: ' التحليلات الإحصائية للبيانات المجمعة بعد 2009.. ',
-          datasets: [
-            {
-              name: 'الناتج المحلي الإجمالي للربع الثاني من عام 2025',
-            },
-            {
-              name: 'الناتج المحلي الإجمالي للربع الاول من عام 2025',
-            },
-            {
-              name: 'نشرة الحسابات القومية السنوية لعام 2023',
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 2,
-      name: 'الإنتاج الحيواني ',
-      kpis: [],
-    },
-    {
-      id: 3,
-      name: 'اسعار زراعية - نباتية',
-      kpis: [],
-    },
-    {
-      id: 4,
-      name: 'الميزانية الغذائية',
-      kpis: [],
-    },
-    {
-      id: 5,
-      name: 'الاستراتيجية الزراعية',
-      kpis: [],
-    },
-    {
-      id: 6,
-      name: 'اسعار زراعية - نباتية',
-      kpis: [],
-    },
-  ];
-  const passedItem = subTopics.find((item) => item.id === parseInt(sectionId));
+          key={kpi.id}
+          selectedIcon={icon}
+          label={label}
+          value={value}
+          description={description}
+          trend={trend}
+        />
+      );
+    });
+  }, [sectionKpis, language]);
 
   // Initialize charts
   useEffect(() => {
@@ -638,14 +541,14 @@ export default function SectionPage() {
               </span>
             </div>
             <div className="flex gap-4 ">
-              {isLoading ? (
+              {isLoadingSectionKPIs ? (
                 <div className="flex gap-4 w-full overflow-x-auto">
                   {Array.from({ length: 6 }).map((_, index) => (
                     <Skeleton key={index} className="h-32 w-48 flex-shrink-0" />
                   ))}
                 </div>
               ) : (
-                <EmblaCards data={passedItem?.kpis || []} />
+                <EmblaCards data={kpiCards} />
               )}
             </div>
           </div>
@@ -711,6 +614,15 @@ export default function SectionPage() {
                     </div>
                   ))}
                 </div>
+              ) : !section?.children_hierarchy ||
+                section.children_hierarchy.length === 0 ? (
+                <div className="w-full p-8 text-center text-gray-500">
+                  <p className="text-lg">
+                    {i18n.language === 'ar'
+                      ? 'لا توجد بيانات متاحة'
+                      : 'No data available'}
+                  </p>
+                </div>
               ) : (
                 <Accordion
                   type="multiple"
@@ -750,228 +662,245 @@ export default function SectionPage() {
                             </TableRow>
                           </TableHeader>
                           <TableBody>
-                            {product?.datasets?.map((dataset) => (
-                              <TableRow
-                                key={dataset.id}
-                                className="bg-neutral-white hover:bg-neutral-aqua20 divide-x divide-gray-200"
-                              >
-                                <TableCell className="text-center break-words w-[20%] text-brand-steel-blue/80">
-                                  <p key={dataset.id}>
-                                    {i18n.language === 'ar'
-                                      ? dataset.name_ar
-                                      : dataset.name_en}
-                                  </p>
-                                </TableCell>
-                                <TableCell className="text-center w-[20%]">
-                                  <Dialog>
-                                    <DialogTrigger>
-                                      <a
-                                        href="#"
-                                        className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer"
-                                      >
-                                        {t('view')}
-                                      </a>
-                                    </DialogTrigger>
-                                    <DialogContent
-                                      showCloseButton={false}
-                                      className="min-w-4xl min-h-[90vh] overflow-y-auto"
-                                    >
-                                      <DialogHeader className="flex flex-row h-[3rem] justify-between border-b border-neutral-border-grey">
-                                        <DialogTitle className="text-2xl font-bold text-brand-steel-blue">
-                                          {t('createAPI')}
-                                        </DialogTitle>
-                                        <DialogClose className="flex items-start justify-center cursor-pointer">
-                                          <X className="h-6 w-6" />
-                                        </DialogClose>
-                                      </DialogHeader>
-                                      <div className="flex flex-col gap-6 mt-4">
-                                        {/* Specified Table Section */}
-                                        <div className="border-2 border-gray-200 rounded-lg p-4 bg-gray-50">
-                                          <p className="text-sm font-medium text-gray-600 mb-2">
-                                            {t('specifiedTable')}
-                                          </p>
-                                          <p className="text-base text-brand-steel-blue font-medium">
-                                            {i18n.language === 'ar'
-                                              ? dataset.name_ar
-                                              : dataset.name_en}
-                                          </p>
-                                        </div>
-
-                                        {/* Descriptive Data Section */}
-                                        <div className="flex flex-col gap-3">
-                                          <h3 className="text-xl font-bold text-brand-steel-blue">
-                                            {t('metadata')}
-                                          </h3>
-                                          <DialogDescription className="text-base text-gray-700 leading-relaxed">
-                                            <p>
-                                              تلعب التجارة الخارجية دوراً مهماً
-                                              في العلاقات الاقتصادية بين الدول.
-                                              تسعى الحكومة الأردنية إلى تطوير
-                                              الأساليب العلمية وتحقيق التقدم في
-                                              هذا المجال. تقوم دائرة الإحصاءات
-                                              العامة والجمارك بتوفير بيانات
-                                              التجارة الخارجية (الواردات،
-                                              الصادرات، إعادة التصدير حسب النوع
-                                              والبلد) وجداول إحصائية أخرى متعلقة
-                                              بالعبور والتجارة الخارجية
-                                              الأردنية. يتميز هذا العمل بدقته
-                                              ووضوحه لصانعي القرار والباحثين.
-                                              تُعَدُّ التجارة الخارجية اللغة
-                                              الأكثر وضوحاً التي تعبِّر عن
-                                              العلاقات الاقتصادية بين الدول
-                                              المبنية على أساس المصالح المشتركة،
-                                              ولذلك فإن الحكومات تسعى وبشكل دائم
-                                              إلى استحداث أساليب علمية متطورة
-                                              ذات قدرة على الرقي نحو مستقبلٍ
-                                              مشرف ليبقى شاهداً على مدى اهتمام
-                                              الإنسان بكل ما هو أفضل ليخدم
-                                              الأسلوب البشرية بالأسلوب الأفضل
-                                              والمتميز.لقد سعت الحكومة الأردنية
-                                              جاهدة لتطوير الأساليب المتبعة في
-                                              المؤسسات والدوائر التابعة لها
-                                              لتحقيق أعلى المنجزات، ومنها دائرة
-                                              الإحصاءات العامة ودائرة الجمارك
-                                              العامة المرتبطة ارتباطاً وثيقاً مع
-                                              قسم التجارة الخارجية في دائرة
-                                              الإحصاءات العامة، حيث تمت مجموعة
-                                              من الإجراءات الحكومية التي تخدم
-                                              هذه العملية وتسهل الإجراءات على
-                                              العاملين والمواطنين وتفيد في عملية
-                                              التخطيط ودراسة الجدوى الاقتصادية
-                                              للمشاريع، وذلك من خلال توفير قاعدة
-                                              من البيانات عن أرقام التجارة
-                                              الخارجية من مستوردات وصادرات ومعاد
-                                              تصدير حسب الصنف وحسب البلد وجداول
-                                              إحصائية أخرى منها ما يتعلق
-                                              بالترانزيت والتجارة الخارجية
-                                              الأردنية لعدة سنوات وغيرها، ضمن
-                                              قواعد ترميز دقيقة وتدقيق معينة
-                                              وذلك لتزويد صانعي القرار والباحثين
-                                              بقاعدة بيانات شاملة على أعلى درجة
-                                              من الدقة والوضوح.
-                                            </p>
-                                          </DialogDescription>
-                                        </div>
-                                      </div>
-
-                                      {/* Action Buttons */}
-                                      <DialogFooter className="flex-row !justify-between gap-4 mt-6 pt-4 border-t border-gray-200">
-                                        <Button
-                                          variant="default"
-                                          className="bg-blue-600 hover:bg-blue-700 text-white"
-                                          onClick={() => {
-                                            // Handle PDF download
-                                            console.log('Download PDF');
-                                          }}
-                                        >
-                                          {t('downloadPdf')}
-                                        </Button>
-                                        <DialogClose asChild>
-                                          <Button
-                                            variant="destructive"
-                                            className="bg-red-600 hover:bg-red-700 text-white"
-                                          >
-                                            {t('end')}
-                                          </Button>
-                                        </DialogClose>
-                                      </DialogFooter>
-                                    </DialogContent>
-                                  </Dialog>
-                                </TableCell>
-                                <TableCell className="text-center w-[20%]">
-                                  <a
-                                    href="#"
-                                    className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer"
-                                  >
-                                    {t('viewDetails')}
-                                  </a>
-                                </TableCell>
-                                <TableCell className="text-center w-[20%]">
-                                  <Eye className="w-5 h-5 text-brand-steel-blue/80 mx-auto" />
-                                </TableCell>
-                                <TableCell className="text-center w-[20%]">
-                                  <Dialog>
-                                    <DialogTrigger>
-                                      <a
-                                        href="#"
-                                        className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer"
-                                      >
-                                        {t('new')}
-                                      </a>
-                                    </DialogTrigger>
-                                    <DialogContent
-                                      showCloseButton={false}
-                                      className="min-w-4xl  overflow-y-auto"
-                                    >
-                                      <DialogHeader className="flex flex-row h-[3rem] justify-between border-b border-neutral-border-grey">
-                                        <DialogTitle className="text-2xl font-bold text-brand-steel-blue">
-                                          {t('displayMetadata')}
-                                        </DialogTitle>
-                                        <DialogClose className="flex items-start justify-center cursor-pointer">
-                                          <X className="h-6 w-6" />
-                                        </DialogClose>
-                                      </DialogHeader>
-                                      <div className="flex flex-col gap-6 mt-4">
-                                        {/* Specified Table Section */}
-                                        <div className="border-2 border-gray-200 rounded-lg p-4 bg-gray-50">
-                                          <p className="text-sm font-medium text-gray-600 mb-2">
-                                            {t('specifiedTable')}
-                                          </p>
-                                          <p className="text-base text-brand-steel-blue font-medium">
-                                            {i18n.language === 'ar'
-                                              ? dataset.name_ar
-                                              : dataset.name_en}
-                                          </p>
-                                        </div>
-
-                                        {/* Descriptive Data Section */}
-                                        <div className="flex flex-col gap-3">
-                                          <h3 className="text-xl font-bold text-brand-steel-blue">
-                                            {t('selectCriteria')}:
-                                          </h3>
-                                          <DialogDescription className="text-base text-gray-700 leading-relaxed">
-                                            <div className="flex items-center gap-2 mb-2">
-                                              <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
-                                              <Label className="text-brand-steel-blue/80 text-lg font-medium">
-                                                {t('Male')}
-                                              </Label>
-                                            </div>
-                                            <div className="flex items-center gap-2 mb-2">
-                                              <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
-                                              <Label className="text-brand-steel-blue/80 text-lg font-medium">
-                                                {t('Female')}
-                                              </Label>
-                                            </div>
-                                            <div className="flex items-center gap-2 mb-2">
-                                              <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
-                                              <Label className="text-brand-steel-blue/80 text-lg font-medium">
-                                                {t('capital')}
-                                              </Label>
-                                            </div>
-                                          </DialogDescription>
-                                        </div>
-                                      </div>
-
-                                      {/* Action Buttons */}
-                                      <DialogFooter className="flex-row !justify-between gap-4 mt-6 pt-4 border-t border-gray-200">
-                                        <Button
-                                          variant="default"
-                                          className="bg-blue-600 hover:bg-blue-700 text-white"
-                                          onClick={() => {
-                                            navigator.clipboard.writeText(
-                                              dataset.id
-                                            );
-                                          }}
-                                        >
-                                          <Copy className="w-5 h-5 text-white" />
-                                          {t('copy')}
-                                        </Button>
-                                      </DialogFooter>
-                                    </DialogContent>
-                                  </Dialog>
+                            {!product?.datasets ||
+                            product.datasets.length === 0 ? (
+                              <TableRow>
+                                <TableCell
+                                  colSpan={tableHeader.length}
+                                  className="text-center py-8 text-gray-500"
+                                >
+                                  {i18n.language === 'ar'
+                                    ? 'لا توجد بيانات متاحة'
+                                    : 'No data available'}
                                 </TableCell>
                               </TableRow>
-                            ))}
+                            ) : (
+                              product?.datasets?.map((dataset) => (
+                                <TableRow
+                                  key={dataset.id}
+                                  className="bg-neutral-white hover:bg-neutral-aqua20 divide-x divide-gray-200"
+                                >
+                                  <TableCell className="text-center break-words w-[20%] text-brand-steel-blue/80">
+                                    <p key={dataset.id}>
+                                      {i18n.language === 'ar'
+                                        ? dataset.name_ar
+                                        : dataset.name_en}
+                                    </p>
+                                  </TableCell>
+                                  <TableCell className="text-center w-[20%]">
+                                    <Dialog>
+                                      <DialogTrigger>
+                                        <a
+                                          href="#"
+                                          className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer"
+                                        >
+                                          {t('view')}
+                                        </a>
+                                      </DialogTrigger>
+                                      <DialogContent
+                                        showCloseButton={false}
+                                        className="min-w-4xl min-h-[90vh] overflow-y-auto"
+                                      >
+                                        <DialogHeader className="flex flex-row h-[3rem] justify-between border-b border-neutral-border-grey">
+                                          <DialogTitle className="text-2xl font-bold text-brand-steel-blue">
+                                            {t('viewDataset')}
+                                          </DialogTitle>
+                                          <DialogClose className="flex items-start justify-center cursor-pointer">
+                                            <X className="h-6 w-6" />
+                                          </DialogClose>
+                                        </DialogHeader>
+                                        <div className="flex flex-col gap-6 mt-4">
+                                          {/* Specified Table Section */}
+                                          <div className="border-2 border-gray-200 rounded-lg p-4 bg-gray-50">
+                                            <p className="text-sm font-medium text-gray-600 mb-2">
+                                              {t('specifiedTable')}
+                                            </p>
+                                            <p className="text-base text-brand-steel-blue font-medium">
+                                              {i18n.language === 'ar'
+                                                ? dataset.name_ar
+                                                : dataset.name_en}
+                                            </p>
+                                          </div>
+
+                                          {/* Descriptive Data Section */}
+                                          <div className="flex flex-col gap-3">
+                                            <h3 className="text-xl font-bold text-brand-steel-blue">
+                                              {t('metadata')}
+                                            </h3>
+                                            <DialogDescription className="text-base text-gray-700 leading-relaxed">
+                                              <p>
+                                                تلعب التجارة الخارجية دوراً
+                                                مهماً في العلاقات الاقتصادية بين
+                                                الدول. تسعى الحكومة الأردنية إلى
+                                                تطوير الأساليب العلمية وتحقيق
+                                                التقدم في هذا المجال. تقوم دائرة
+                                                الإحصاءات العامة والجمارك بتوفير
+                                                بيانات التجارة الخارجية
+                                                (الواردات، الصادرات، إعادة
+                                                التصدير حسب النوع والبلد) وجداول
+                                                إحصائية أخرى متعلقة بالعبور
+                                                والتجارة الخارجية الأردنية.
+                                                يتميز هذا العمل بدقته ووضوحه
+                                                لصانعي القرار والباحثين. تُعَدُّ
+                                                التجارة الخارجية اللغة الأكثر
+                                                وضوحاً التي تعبِّر عن العلاقات
+                                                الاقتصادية بين الدول المبنية على
+                                                أساس المصالح المشتركة، ولذلك فإن
+                                                الحكومات تسعى وبشكل دائم إلى
+                                                استحداث أساليب علمية متطورة ذات
+                                                قدرة على الرقي نحو مستقبلٍ مشرف
+                                                ليبقى شاهداً على مدى اهتمام
+                                                الإنسان بكل ما هو أفضل ليخدم
+                                                الأسلوب البشرية بالأسلوب الأفضل
+                                                والمتميز.لقد سعت الحكومة
+                                                الأردنية جاهدة لتطوير الأساليب
+                                                المتبعة في المؤسسات والدوائر
+                                                التابعة لها لتحقيق أعلى
+                                                المنجزات، ومنها دائرة الإحصاءات
+                                                العامة ودائرة الجمارك العامة
+                                                المرتبطة ارتباطاً وثيقاً مع قسم
+                                                التجارة الخارجية في دائرة
+                                                الإحصاءات العامة، حيث تمت مجموعة
+                                                من الإجراءات الحكومية التي تخدم
+                                                هذه العملية وتسهل الإجراءات على
+                                                العاملين والمواطنين وتفيد في
+                                                عملية التخطيط ودراسة الجدوى
+                                                الاقتصادية للمشاريع، وذلك من
+                                                خلال توفير قاعدة من البيانات عن
+                                                أرقام التجارة الخارجية من
+                                                مستوردات وصادرات ومعاد تصدير حسب
+                                                الصنف وحسب البلد وجداول إحصائية
+                                                أخرى منها ما يتعلق بالترانزيت
+                                                والتجارة الخارجية الأردنية لعدة
+                                                سنوات وغيرها، ضمن قواعد ترميز
+                                                دقيقة وتدقيق معينة وذلك لتزويد
+                                                صانعي القرار والباحثين بقاعدة
+                                                بيانات شاملة على أعلى درجة من
+                                                الدقة والوضوح.
+                                              </p>
+                                            </DialogDescription>
+                                          </div>
+                                        </div>
+
+                                        {/* Action Buttons */}
+                                        <DialogFooter className="flex-row !justify-between gap-4 mt-6 pt-4 border-t border-gray-200">
+                                          <Button
+                                            variant="default"
+                                            className="bg-blue-600 hover:bg-blue-700 text-white"
+                                            onClick={() => {
+                                              // Handle PDF download
+                                              console.log('Download PDF');
+                                            }}
+                                          >
+                                            {t('downloadPdf')}
+                                          </Button>
+                                          <DialogClose asChild>
+                                            <Button
+                                              variant="destructive"
+                                              className="bg-red-600 hover:bg-red-700 text-white"
+                                            >
+                                              {t('end')}
+                                            </Button>
+                                          </DialogClose>
+                                        </DialogFooter>
+                                      </DialogContent>
+                                    </Dialog>
+                                  </TableCell>
+                                  <TableCell className="text-center w-[20%]">
+                                    <a
+                                      href={`/topics/${topicId}/${sectionId}/${dataset.id}`}
+                                      className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer"
+                                    >
+                                      {t('viewDetails')}
+                                    </a>
+                                  </TableCell>
+                                  <TableCell className="text-center w-[20%]">
+                                    <Eye className="w-5 h-5 text-brand-steel-blue/80 mx-auto" />
+                                  </TableCell>
+                                  <TableCell className="text-center w-[20%]">
+                                    <Dialog>
+                                      <DialogTrigger>
+                                        <a
+                                          href="#"
+                                          className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer"
+                                        >
+                                          {t('new')}
+                                        </a>
+                                      </DialogTrigger>
+                                      <DialogContent
+                                        showCloseButton={false}
+                                        className="min-w-4xl  overflow-y-auto"
+                                      >
+                                        <DialogHeader className="flex flex-row h-[3rem] justify-between border-b border-neutral-border-grey">
+                                          <DialogTitle className="text-2xl font-bold text-brand-steel-blue">
+                                            {t('displayMetadata')}
+                                          </DialogTitle>
+                                          <DialogClose className="flex items-start justify-center cursor-pointer">
+                                            <X className="h-6 w-6" />
+                                          </DialogClose>
+                                        </DialogHeader>
+                                        <div className="flex flex-col gap-6 mt-4">
+                                          {/* Specified Table Section */}
+                                          <div className="border-2 border-gray-200 rounded-lg p-4 bg-gray-50">
+                                            <p className="text-sm font-medium text-gray-600 mb-2">
+                                              {t('specifiedTable')}
+                                            </p>
+                                            <p className="text-base text-brand-steel-blue font-medium">
+                                              {i18n.language === 'ar'
+                                                ? dataset.name_ar
+                                                : dataset.name_en}
+                                            </p>
+                                          </div>
+
+                                          {/* Descriptive Data Section */}
+                                          <div className="flex flex-col gap-3">
+                                            <h3 className="text-xl font-bold text-brand-steel-blue">
+                                              {t('selectCriteria')}:
+                                            </h3>
+                                            <DialogDescription className="text-base text-gray-700 leading-relaxed">
+                                              <div className="flex items-center gap-2 mb-2">
+                                                <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
+                                                <Label className="text-brand-steel-blue/80 text-lg font-medium">
+                                                  {t('Male')}
+                                                </Label>
+                                              </div>
+                                              <div className="flex items-center gap-2 mb-2">
+                                                <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
+                                                <Label className="text-brand-steel-blue/80 text-lg font-medium">
+                                                  {t('Female')}
+                                                </Label>
+                                              </div>
+                                              <div className="flex items-center gap-2 mb-2">
+                                                <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
+                                                <Label className="text-brand-steel-blue/80 text-lg font-medium">
+                                                  {t('capital')}
+                                                </Label>
+                                              </div>
+                                            </DialogDescription>
+                                          </div>
+                                        </div>
+
+                                        {/* Action Buttons */}
+                                        <DialogFooter className="flex-row !justify-between gap-4 mt-6 pt-4 border-t border-gray-200">
+                                          <Button
+                                            variant="default"
+                                            className="bg-blue-600 hover:bg-blue-700 text-white"
+                                            onClick={() => {
+                                              navigator.clipboard.writeText(
+                                                dataset.id
+                                              );
+                                            }}
+                                          >
+                                            <Copy className="w-5 h-5 text-white" />
+                                            {t('copy')}
+                                          </Button>
+                                        </DialogFooter>
+                                      </DialogContent>
+                                    </Dialog>
+                                  </TableCell>
+                                </TableRow>
+                              ))
+                            )}
                           </TableBody>
                         </Table>
                       </AccordionContent>
@@ -982,44 +911,44 @@ export default function SectionPage() {
             </div>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                {/* Population by Gender - ECharts Pie Chart */}
-                <div className="bg-white rounded-lg shadow p-6">
-                  <div
-                    ref={genderChartRef}
-                    style={{ height: '400px', width: '100%' }}
-                  ></div>
-                </div>
+            {/* Population by Gender - ECharts Pie Chart */}
+            <div className="bg-white rounded-lg shadow p-6">
+              <div
+                ref={genderChartRef}
+                style={{ height: '400px', width: '100%' }}
+              ></div>
+            </div>
 
-                {/* Age Distribution - ECharts Bar Chart */}
-                <div className="bg-white rounded-lg shadow p-6">
-                  <div
-                    ref={ageChartRef}
-                    style={{ height: '400px', width: '100%' }}
-                  ></div>
-                </div>
-                {/* Education Levels - ECharts Horizontal Bar Chart */}
+            {/* Age Distribution - ECharts Bar Chart */}
+            <div className="bg-white rounded-lg shadow p-6">
+              <div
+                ref={ageChartRef}
+                style={{ height: '400px', width: '100%' }}
+              ></div>
+            </div>
+            {/* Education Levels - ECharts Horizontal Bar Chart */}
 
-                <div className="bg-white rounded-lg shadow p-6 lg:col-span-2">
-                  <div
-                    ref={educationChartRef}
-                    style={{ height: '400px', width: '100%' }}
-                  ></div>
-                </div>
-                {/* Employment Sectors - ECharts Doughnut Chart */}
-                <div className="bg-white rounded-lg shadow p-6">
-                  <div
-                    ref={employmentChartRef}
-                    style={{ height: '400px', width: '100%' }}
-                  ></div>
-                </div>
-                {/* Population Growth Trend - ECharts Line Chart */}
+            <div className="bg-white rounded-lg shadow p-6 lg:col-span-2">
+              <div
+                ref={educationChartRef}
+                style={{ height: '400px', width: '100%' }}
+              ></div>
+            </div>
+            {/* Employment Sectors - ECharts Doughnut Chart */}
+            <div className="bg-white rounded-lg shadow p-6">
+              <div
+                ref={employmentChartRef}
+                style={{ height: '400px', width: '100%' }}
+              ></div>
+            </div>
+            {/* Population Growth Trend - ECharts Line Chart */}
 
-                <div className="bg-white rounded-lg shadow p-6">
-                  <div
-                    ref={growthChartRef}
-                    style={{ height: '400px', width: '100%' }}
-                  ></div>
-                </div>    
+            <div className="bg-white rounded-lg shadow p-6">
+              <div
+                ref={growthChartRef}
+                style={{ height: '400px', width: '100%' }}
+              ></div>
+            </div>
           </div>
         </div>
       </div>

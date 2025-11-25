@@ -43,7 +43,8 @@
     "relatedLinks": "Related Links",
     "copyright": "Copyright © 2025 Department of Statistics, Developed by the Electronic Publishing Department.",
     "termsConditions": "Terms and Conditions",
-    "privacyPolicy": "Privacy Policy"
+    "privacyPolicy": "Privacy Policy",
+    "developedBy": "Developed by Polaris Technology"
   },
   "errors": {
     "notFoundTitle": "Not Found",

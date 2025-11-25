@@ -7,6 +7,9 @@ import { useTranslation } from 'react-i18next';
 import Card from '@/components/Card';
 import { useContentSubtree } from '@/lib/hooks/useContentTree';
 import { Skeleton } from '@jindc/ui/components/skeleton';
+import { useKPIs } from '@/lib/hooks/useKPIs';
+import { useMemo } from 'react';
+
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -21,6 +24,12 @@ export default function ViewTopicPage() {
   const id = params.id as string;
   const { t, i18n } = useTranslation('mainTopics');
   const language = i18n.language as 'en' | 'ar';
+
+  const { data: topicKpis, isLoading: isLoadingTopicKPIs } = useKPIs(
+    'topic',
+    id
+  );
+
   const apiURL = process.env.NEXT_PUBLIC_BASE_BACKEND_API;
   const { data: topic, isLoading } = useContentSubtree(id);
   const name = language === 'ar' ? topic?.name_ar : topic?.name_en;
@@ -28,45 +37,74 @@ export default function ViewTopicPage() {
     language === 'ar' ? topic?.description_ar : topic?.description_en;
   const background = `${apiURL}${topic?.metadata?.banner}`;
   const sections = topic?.sections;
-  const kpis = [
-    <KpiCard
-      key="kpi-1"
-      selectedIcon={'cloud'}
-      label={'1مجموعة المساحة المزروعه'}
-      value={'100000'}
-    />,
+  const getKpiIcon = (kpiId: string): string => {
+    // Use the KPI ID to deterministically select an icon
+    const DEFAULT_KPI_ICONS = [
+      'chart-line',
+      'trending-up',
+      'bar-chart',
+      'pie-chart',
+      'activity',
+      'target',
+      'gauge',
+      'arrow-up-right',
+      'arrow-down-right',
+      'dollar-sign',
+      'users',
+      'building',
+    ];
+    const hash = kpiId
+      .split('')
+      .reduce((acc, char) => acc + char.charCodeAt(0), 0);
+    const iconIndex = hash % DEFAULT_KPI_ICONS.length;
+    return DEFAULT_KPI_ICONS[iconIndex] || 'chart-line'; // Fallback to first icon
+  };
+  const parseNumericValue = (
+    value: string | null | undefined
+  ): number | null => {
+    if (!value) return null;
+    // Remove all non-numeric characters except decimal point and minus sign
+    const cleaned = value.toString().replace(/[^\d.-]/g, '');
+    const parsed = parseFloat(cleaned);
+    return isNaN(parsed) ? null : parsed;
+  };
+  const kpiCards = useMemo(() => {
+    if (!topicKpis || topicKpis.length === 0) return [];
 
-    <KpiCard
-      key="kpi-2"
-      selectedIcon={'sprout'}
-      label={'المساحة المزروعة بمحاصيل حقلية'}
-      value={'100000'}
-    />,
-    <KpiCard
-      key="kpi-3"
-      selectedIcon={'settings'}
-      label={'المساحة المزروعة بأشجار مثمرة'}
-      value={'100000'}
-    />,
-    <KpiCard
-      key="kpi-4"
-      selectedIcon={'network'}
-      label={'المساحة المزروعة بأشجار مثمرة'}
-      value={'100000'}
-    />,
-    <KpiCard
-      key="kpi-5"
-      selectedIcon={'shopping-cart'}
-      label={'المساحة المزروعة بأشجار مثمرة'}
-      value={'100000'}
-    />,
-    <KpiCard
-      key="kpi-6"
-      selectedIcon={'truck'}
-      label={'2مجموعة  المزروعه'}
-      value={'100000'}
-    />,
-  ];
+    return topicKpis.map((kpi) => {
+      const label = language === 'ar' ? kpi.name_ar : kpi.name_en;
+      const value = (kpi.value || kpi.last_value || 'N/A') as string;
+      const description =
+        language === 'ar' ? kpi.description_ar || '' : kpi.description_en || '';
+      // Use icon from API, fallback to deterministic icon if not provided
+      const icon = kpi.icon || getKpiIcon(kpi.id);
+
+      // Determine trend based on has_arrow and value comparison
+      let trend: 'up' | 'down' | null = null;
+      if (kpi.has_arrow && kpi.value && kpi.last_value) {
+        const currentValue = parseNumericValue(kpi.value);
+        const lastValue = parseNumericValue(kpi.last_value);
+
+        if (currentValue !== null && lastValue !== null) {
+          const difference = currentValue - lastValue;
+          trend = difference > 0 ? 'up' : difference < 0 ? 'down' : null;
+        }
+      }
+
+      return (
+        <KpiCard
+          key={kpi.id}
+          selectedIcon={icon}
+          label={label}
+          value={value}
+          description={description}
+          trend={trend}
+        />
+      );
+    });
+  }, [topicKpis, language]);
+
+ 
   return (
     <div className="min-h-screen w-[90%] py-15 mx-auto">
       <Breadcrumb className="relative top-[-20px]">
@@ -128,14 +166,14 @@ export default function ViewTopicPage() {
             </span>
           </div>
           <div className="flex flex-wrap gap-4 w-full">
-            {isLoading ? (
+            {isLoadingTopicKPIs ? (
               <div className="flex gap-4 w-full overflow-x-auto">
                 {Array.from({ length: 6 }).map((_, index) => (
                   <Skeleton key={index} className="h-32 w-48 flex-shrink-0" />
                 ))}
               </div>
             ) : (
-              <EmblaCards data={kpis} />
+              <EmblaCards data={kpiCards} />
             )}
           </div>
         </div>
@@ -147,29 +185,37 @@ export default function ViewTopicPage() {
             </span>
           </div>
           <div className="grid grid-cols-3 gap-4">
-            {isLoading
-              ? Array.from({ length: 6 }).map((_, index) => (
-                  <Card key={index} className="group">
-                    <div className="p-10 text-center">
-                      <Skeleton className="h-6 w-3/4 mx-auto" />
-                    </div>
-                  </Card>
-                ))
-              : sections?.map((item) => (
-                  <Card
-                    onClick={() => {
-                      router.push(`/topics/${id}/${item.id}`);
-                    }}
-                    className=" group hover:border-neutral-aqua "
-                    key={item.id}
-                  >
-                    <div className="  p-10  text-center    transition-all duration-300 cursor-pointer">
-                      <span className="text-xl  font-medium text-brand-steel-blue group-hover:underline">
-                        {language === 'ar' ? item.name_ar : item.name_en}
-                      </span>
-                    </div>
-                  </Card>
-                ))}
+            {isLoading ? (
+              Array.from({ length: 6 }).map((_, index) => (
+                <Card key={index} className="group">
+                  <div className="p-10 text-center">
+                    <Skeleton className="h-6 w-3/4 mx-auto" />
+                  </div>
+                </Card>
+              ))
+            ) : sections && sections.length > 0 ? (
+              sections.map((item) => (
+                <Card
+                  onClick={() => {
+                    router.push(`/topics/${id}/${item.id}`);
+                  }}
+                  className=" group hover:border-neutral-aqua "
+                  key={item.id}
+                >
+                  <div className="  p-10  text-center    transition-all duration-300 cursor-pointer">
+                    <span className="text-xl  font-medium text-brand-steel-blue group-hover:underline">
+                      {language === 'ar' ? item.name_ar : item.name_en}
+                    </span>
+                  </div>
+                </Card>
+              ))
+            ) : (
+              <div className="col-span-3 flex items-center justify-center py-10">
+                <p className="text-xl font-medium text-brand-steel-blue/60">
+                  {t('noDataAvailable')}
+                </p>
+              </div>
+            )}
           </div>
         </div>
         <div className="flex flex-col gap-8 w-full p-10">

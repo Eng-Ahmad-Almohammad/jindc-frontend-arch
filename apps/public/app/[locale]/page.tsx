@@ -59,7 +59,7 @@ const getKpiIcon = (kpiId: string): string => {
 export default function Home() {
   const { t, i18n } = useTranslation('homepage');
   const language = i18n.language as 'en' | 'ar';
-  const { data: topics } = useTopics();
+  const { data: topics, isLoading: isLoadingTopics } = useTopics();
   const { data: kpis, isLoading: isLoadingKPIs } = useKPIs('main');
 
   // Memoize mainTopics to prevent infinite rerenders
@@ -170,6 +170,41 @@ export default function Home() {
           <Skeleton className="h-10 w-24" />
           {/* Description Skeleton */}
           <Skeleton className="h-4 w-40" />
+        </div>
+      )),
+    []
+  );
+
+  // Create skeleton loaders for Topics
+  const topicSkeletons = useMemo(
+    () =>
+      Array.from({ length: 4 }).map((_, index) => (
+        <div
+          key={`topic-skeleton-${index}`}
+          className="w-full group h-full min-h-[290px]"
+        >
+          <div className="flex flex-col bg-neutral-white/50 h-full justify-between rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.08)] overflow-hidden">
+            {/* Background Image Area */}
+            <div className="relative h-44 overflow-hidden">
+              <Skeleton className="absolute inset-0 w-full h-full" />
+              {/* Icon Skeleton */}
+              <div className="absolute top-4 right-4 z-10">
+                <Skeleton className="h-9 w-9 rounded-full" />
+              </div>
+              {/* Name Skeleton */}
+              <div className="absolute bottom-10 left-4 z-10">
+                <Skeleton className="h-8 w-32" />
+              </div>
+            </div>
+            {/* Content Area */}
+            <div className="flex flex-col items-center text-center px-6 py-8 gap-6">
+              {/* Description Skeleton */}
+              <Skeleton className="h-4 w-full max-w-xs" />
+              <Skeleton className="h-4 w-3/4 max-w-xs" />
+              {/* Button Skeleton */}
+              <Skeleton className="h-10 w-32 rounded-lg" />
+            </div>
+          </div>
         </div>
       )),
     []
@@ -286,7 +321,11 @@ export default function Home() {
             {t('mainSectors')}
           </span>
           <div className="flex gap-2 sm:gap-4">
-            <EmblaCards data={subData} />
+            {isLoadingTopics ? (
+              <EmblaCards data={topicSkeletons} />
+            ) : subData.length > 0 ? (
+              <EmblaCards data={subData} />
+            ) : null}
           </div>
         </div>
         <div className="flex flex-col gap-2 sm:gap-3 pt-6 sm:pt-8 lg:pt-10">
