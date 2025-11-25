@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useEffect,  useState } from 'react';
+import { useEffect, useState } from 'react';
 import * as Highcharts from 'highcharts';
 const HighchartsReact = dynamic(() => import('highcharts-react-official'), {
   ssr: false,
@@ -20,9 +20,33 @@ export default function Donut3DChart({
 }) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [options, setOptions] = useState<any>(null);
+  const [is3DLoaded, setIs3DLoaded] = useState(false);
 
   useEffect(() => {
-    import('highcharts/highcharts-3d');
+    // Load the 3D module and wait for it to be ready
+    const load3DModule = async () => {
+      try {
+        // Import the 3D module and wait for it to load
+        await import('highcharts/highcharts-3d');
+
+        // Small delay to ensure the module is fully registered with Highcharts
+        // This is necessary because the module needs to extend Highcharts internals
+        await new Promise((resolve) => setTimeout(resolve, 0));
+
+        setIs3DLoaded(true);
+      } catch (error) {
+        console.error('Failed to load Highcharts 3D module:', error);
+        // Fallback: still set options even if 3D fails to load
+        setIs3DLoaded(true);
+      }
+    };
+
+    load3DModule();
+  }, []);
+
+  useEffect(() => {
+    // Only set options after 3D module is loaded
+    if (!is3DLoaded) return;
 
     setOptions({
       chart: {
@@ -82,9 +106,9 @@ export default function Donut3DChart({
       ],
       credits: { enabled: false },
     });
-  }, [data]);
+  }, [data, is3DLoaded]);
 
-  if (!options)
+  if (!options || !is3DLoaded)
     return <div className="p-8 text-center text-white">Loading chart...</div>;
 
   return (
