@@ -17,13 +17,12 @@ export default function KpiCard({
   label,
   value,
   trend = null,
-  trendColor = '#22C55E',
   description,
   date = null,
 }: KpiCardProps) {
   const SelectedIcon = selectedIcon
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    ? ((LucideIcons as any)[toComponentName(selectedIcon)] as
+    ? // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      ((LucideIcons as any)[toComponentName(selectedIcon)] as
         | React.ComponentType<{ className?: string }>
         | undefined)
     : null;
@@ -52,7 +51,7 @@ export default function KpiCard({
       {/* Value and Trend Section */}
       <div className="flex items-center justify-center gap-2">
         {trend && (
-          <div className="flex items-center" style={{ color: trendColor }}>
+          <div className="flex items-center text-brand-steel-blue">
             {trend === 'down' ? (
               <TrendingDown width={30} height={30} strokeWidth={2} />
             ) : (
