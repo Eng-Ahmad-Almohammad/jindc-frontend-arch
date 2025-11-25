@@ -3,7 +3,6 @@
 import { useParams } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import { useDatasetData } from '@/lib/hooks/useDatasetData';
-import { Report } from 'flexmonster';
 
 const FlexmonsterPivot = dynamic(() => import('./PivotWrapper'), {
   ssr: false,

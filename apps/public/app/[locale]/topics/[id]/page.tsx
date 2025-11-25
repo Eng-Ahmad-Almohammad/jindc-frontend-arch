@@ -104,45 +104,7 @@ export default function ViewTopicPage() {
     });
   }, [topicKpis, language]);
 
-  const kpiss = [
-    <KpiCard
-      key="kpi-1"
-      selectedIcon={'cloud'}
-      label={'1مجموعة المساحة المزروعه'}
-      value={'100000'}
-    />,
-
-    <KpiCard
-      key="kpi-2"
-      selectedIcon={'sprout'}
-      label={'المساحة المزروعة بمحاصيل حقلية'}
-      value={'100000'}
-    />,
-    <KpiCard
-      key="kpi-3"
-      selectedIcon={'settings'}
-      label={'المساحة المزروعة بأشجار مثمرة'}
-      value={'100000'}
-    />,
-    <KpiCard
-      key="kpi-4"
-      selectedIcon={'network'}
-      label={'المساحة المزروعة بأشجار مثمرة'}
-      value={'100000'}
-    />,
-    <KpiCard
-      key="kpi-5"
-      selectedIcon={'shopping-cart'}
-      label={'المساحة المزروعة بأشجار مثمرة'}
-      value={'100000'}
-    />,
-    <KpiCard
-      key="kpi-6"
-      selectedIcon={'truck'}
-      label={'2مجموعة  المزروعه'}
-      value={'100000'}
-    />,
-  ];
+ 
   return (
     <div className="min-h-screen w-[90%] py-15 mx-auto">
       <Breadcrumb className="relative top-[-20px]">

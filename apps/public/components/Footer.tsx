@@ -2,10 +2,7 @@
 import { useTranslation } from 'react-i18next';
 import {
   Facebook,
-  Youtube,
-  Instagram,
   Twitter,
-  Smartphone,
   Linkedin,
 } from 'lucide-react';
 import Image from 'next/image';
