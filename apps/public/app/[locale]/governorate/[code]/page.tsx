@@ -2,13 +2,11 @@
 
 import { useEffect, useState, useRef, useMemo } from 'react';
 import { useParams } from 'next/navigation';
-import Link from 'next/link';
 import * as echarts from 'echarts';
 import { useTranslation } from 'react-i18next';
-import { MoveRight, ChevronLeft, MapPinned } from 'lucide-react';
+import {  MapPinned } from 'lucide-react';
 import SearchInput from '@/components/SearchInput';
 import Card from '@/components/Card';
-import MainSectors from '@/components/mainSectors';
 import KpiCard from '@/components/KpiCard';
 import EmblaCards from '@jindc/ui/components/slider';
 import { GovernorateMap } from '@jindc/ui/components/governorate-map';
@@ -19,6 +17,14 @@ import type {
   NearestGovernorate,
   Region,
 } from '@/lib/types/governorate';
+import {
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbSeparator,
+  BreadcrumbPage,
+} from '@jindc/ui/components/breadcrumb';
 // Population data (same as in map page)
 const populationData = {
   'JO-AM': {
@@ -116,64 +122,7 @@ export default function GovernorateDetail() {
       trend={'up'}
     />,
   ];
-  const subData = [
-    <MainSectors
-      key="main-sector-1"
-      background="https://backend.royanews.tv/storage/images/tags/66bce13e5bbc31723654462.jpg"
-      icon={'cloud'}
-      name="الطقس"
-      description="بيانات ودراسات حول المناخ والظروف الجوية في المملكة"
-      id={'1'}
-    />,
-    <MainSectors
-      key="main-sector-2"
-      background="https://cdn.alweb.com/thumbs/planting/article/fit710x532/%D9%83%D9%84-%D9%85%D8%A7-%D8%B9%D9%84%D9%8A%D9%83-%D9%85%D8%B9%D8%B1%D9%81%D8%AA%D9%87-%D8%B9%D9%86-%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84-%D9%84%D9%84%D9%85%D8%A8%D8%AA%D8%AF%D8%A6%D9%8A%D9%86.jpg"
-      icon={'sprout'}
-      name="الزراعه"
-      description="بيانات ودراسات حول الزراعة والمحاصيل الغذائية في المملكة"
-      id={'2'}
-    />,
-    <MainSectors
-      key="main-sector-3"
-      background="https://thegulfconsultant.com/wp-content/uploads/2023/11/industry-1827884_1280.jpg"
-      icon={'network'}
-      name="الصناعه"
-      description="بيانات ودراسات حول الصناعة والإنتاج في المملكة"
-      id={'3'}
-    />,
-    <MainSectors
-      key="main-sector-4"
-      background="https://vid.alarabiya.net/images/2024/12/29/475d758a-dd54-4706-bf21-8d17eacd8007/475d758a-dd54-4706-bf21-8d17eacd8007_16x9_1200x676.jpg?width=555&format=jpg"
-      icon={'shopping-cart'}
-      name="الاقتصاد"
-      description="بيانات ودراسات حول الاقتصاد والمالية في المملكة"
-      id={'4'}
-    />,
-    <MainSectors
-      key="main-sector-5"
-      background="sky.jpg"
-      icon={'truck'}
-      name="النقل"
-      description="بيانات ودراسات حول النقل والمواصلات في المملكة"
-      id={'5'}
-    />,
-    <MainSectors
-      key="main-sector-5"
-      background="sky.jpg"
-      icon={'truck'}
-      name="النقل"
-      description="بيانات ودراسات حول النقل والمواصلات في المملكة"
-      id={'5'}
-    />,
-    <MainSectors
-      key="main-sector-5"
-      background="sky.jpg"
-      icon={'truck'}
-      name="النقل"
-      description="بيانات ودراسات حول النقل والمواصلات في المملكة"
-      id={'5'}
-    />,
-  ];
+  
   const generateFakeData = (code: string) => {
     const baseData = populationData[code as keyof typeof populationData];
     if (!baseData) return null;
@@ -682,20 +631,22 @@ export default function GovernorateDetail() {
       <div className="shadow-lg h-[250px] border-b bg-gradient-to-r from-brand-blue to-neutral-aqua rounded-b-xl border-[#DBEAFE]">
         <div className="max-w-7xl h-full  px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col gap-6  pt-7 items-start justify-between">
-            <div className="flex items-center gap-2">
-              <MoveRight className="w-6 h-6 text-neutral-white stroke-2 hover:text-neutral-white/50" />
-              <span className="text-md font-light text-neutral-white hover:text-neutral-white/50">
-                <Link href="/"> {t('homepage')}</Link>
-              </span>
-              <ChevronLeft className="w-4 h-4 text-neutral-white" />
-              <span className="text-md font-light text-neutral-white hover:text-neutral-white/50">
-                <Link href="/">{t('Governorate')}</Link>
-              </span>
-              <ChevronLeft className="w-4 h-4 text-neutral-white" />
-              <span className="text-md font-light text-neutral-white/50">
-                {governorateName}
-              </span>
-            </div>
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink className="text-neutral-white" href="/">
+                    {t('homepage')}
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+
+                <BreadcrumbSeparator className="text-neutral-white" />
+                <BreadcrumbItem>
+                  <BreadcrumbPage className="text-neutral-white/70">
+                    {governorateName}
+                  </BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
             <div className="w-1/2 flex flex-col gap-3">
               <h1 className="text-4xl font-bold text-neutral-white">
                 {t('governorateData')} {governorateName}
@@ -790,14 +741,14 @@ export default function GovernorateDetail() {
               <EmblaCards data={kpis} />
             </div>
           </div>
-          <div className="flex flex-col gap-2 pt-10 ">
+          {/* <div className="flex flex-col gap-2 pt-10 ">
             <span className="text-2xl font-medium text-brand-steel">
               {t('mainSectors')}
             </span>
             <div className="flex gap-4 ">
               <EmblaCards data={subData} />
             </div>
-          </div>
+          </div> */}
         </div>
         {/* Charts Grid */}
 

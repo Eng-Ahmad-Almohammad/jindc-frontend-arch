@@ -25,7 +25,7 @@ export default function MainNavbar(): React.ReactElement {
     },
     staticalData: {
       name: t('staticalData'),
-      path: '/board-data',
+      path: '/topics',
       icon: null,
       children: null,
     },
@@ -48,12 +48,7 @@ export default function MainNavbar(): React.ReactElement {
       icon: null,
       children: null,
     },
-    maps: {
-      name: t('maps'),
-      path: '/maps',
-      icon: null,
-      children: null,
-    },
+   
   };
 
   return (
@@ -94,7 +89,7 @@ export default function MainNavbar(): React.ReactElement {
                           <NavigationMenuContent>
                             <ul className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
                               {item.children.map((child) => (
-                                <NavigationMenuLink key={child.name}>
+                                <NavigationMenuLink  key={child.name}>
                                   {child.name}
                                 </NavigationMenuLink>
                               ))}

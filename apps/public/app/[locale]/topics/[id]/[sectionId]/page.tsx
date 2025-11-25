@@ -5,8 +5,10 @@ import { useParams } from 'next/navigation';
 import * as echarts from 'echarts';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useTranslation } from 'react-i18next';
-import { Eye } from 'lucide-react';
+import { Eye, X, Copy } from 'lucide-react';
 import SearchInput from '@/components/SearchInput';
+import { Checkbox } from '@jindc/ui/components/checkbox';
+import { Label } from '@jindc/ui/components/label';
 import {
   Table,
   TableBody,
@@ -33,6 +35,17 @@ import {
 } from '@jindc/ui/components/breadcrumb';
 import { useSection } from '@/lib/hooks/useSections';
 import { useTopic } from '@/lib/hooks/useTopics';
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DialogClose,
+} from '@jindc/ui/components/dialog';
+import { Button } from '@jindc/ui/components/button';
 // Population data (same as in map page)
 
 // Demo data for charts
@@ -585,9 +598,7 @@ export default function SectionPage() {
               </BreadcrumbList>
             </Breadcrumb>
             <div className="w-1/2 flex flex-col gap-3">
-              <h1 className="text-4xl font-bold text-neutral-white">
-                {passedItem?.name}
-              </h1>
+              <h1 className="text-4xl font-bold text-neutral-white">{name}</h1>
               {/* Search Bar */}
 
               <div className="relative">
@@ -627,7 +638,7 @@ export default function SectionPage() {
               {description}
             </p>
           </div>
-          <div className="flex flex-col gap-8 w-full p-10">
+          {/* <div className="flex flex-col gap-8 w-full p-10">
             <div className="flex items-center gap-2 h-6">
               <div className="p-[0.20em] bg-gradient-to-b from-brand-blue to-neutral-aqua  rounded-2xl h-full" />
               <span className="text-3xl  font-bold text-brand-steel-blue">
@@ -644,7 +655,7 @@ export default function SectionPage() {
                 </p>
               ))}
             </div>
-          </div>
+          </div> */}
           <div className="flex flex-col gap-8 w-full p-10">
             <div className="flex items-center gap-2 h-6">
               <div className="p-[0.20em] bg-gradient-to-b from-brand-blue to-neutral-aqua  rounded-2xl h-full" />
@@ -702,12 +713,118 @@ export default function SectionPage() {
                                 </p>
                               </TableCell>
                               <TableCell className="text-center w-[20%]">
-                                <a
-                                  href="#"
-                                  className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer"
-                                >
-                                  {t('view')}
-                                </a>
+                                <Dialog>
+                                  <DialogTrigger>
+                                    <a
+                                      href="#"
+                                      className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer"
+                                    >
+                                      {t('view')}
+                                    </a>
+                                  </DialogTrigger>
+                                  <DialogContent
+                                    showCloseButton={false}
+                                    className="min-w-4xl min-h-[90vh] overflow-y-auto"
+                                  >
+                                    <DialogHeader className="flex flex-row h-[3rem] justify-between border-b border-neutral-border-grey">
+                                      <DialogTitle className="text-2xl font-bold text-brand-steel-blue">
+                                        {t('createAPI')}
+                                      </DialogTitle>
+                                      <DialogClose className="flex items-start justify-center cursor-pointer">
+                                        <X className="h-6 w-6" />
+                                      </DialogClose>
+                                    </DialogHeader>
+                                    <div className="flex flex-col gap-6 mt-4">
+                                      {/* Specified Table Section */}
+                                      <div className="border-2 border-gray-200 rounded-lg p-4 bg-gray-50">
+                                        <p className="text-sm font-medium text-gray-600 mb-2">
+                                          {t('specifiedTable')}
+                                        </p>
+                                        <p className="text-base text-brand-steel-blue font-medium">
+                                          {i18n.language === 'ar'
+                                            ? dataset.name_ar
+                                            : dataset.name_en}
+                                        </p>
+                                      </div>
+
+                                      {/* Descriptive Data Section */}
+                                      <div className="flex flex-col gap-3">
+                                        <h3 className="text-xl font-bold text-brand-steel-blue">
+                                          {t('metadata')}
+                                        </h3>
+                                        <DialogDescription className="text-base text-gray-700 leading-relaxed">
+                                          <p>
+                                            تلعب التجارة الخارجية دوراً مهماً في
+                                            العلاقات الاقتصادية بين الدول. تسعى
+                                            الحكومة الأردنية إلى تطوير الأساليب
+                                            العلمية وتحقيق التقدم في هذا المجال.
+                                            تقوم دائرة الإحصاءات العامة والجمارك
+                                            بتوفير بيانات التجارة الخارجية
+                                            (الواردات، الصادرات، إعادة التصدير
+                                            حسب النوع والبلد) وجداول إحصائية
+                                            أخرى متعلقة بالعبور والتجارة
+                                            الخارجية الأردنية. يتميز هذا العمل
+                                            بدقته ووضوحه لصانعي القرار
+                                            والباحثين. تُعَدُّ التجارة الخارجية
+                                            اللغة الأكثر وضوحاً التي تعبِّر عن
+                                            العلاقات الاقتصادية بين الدول
+                                            المبنية على أساس المصالح المشتركة،
+                                            ولذلك فإن الحكومات تسعى وبشكل دائم
+                                            إلى استحداث أساليب علمية متطورة ذات
+                                            قدرة على الرقي نحو مستقبلٍ مشرف
+                                            ليبقى شاهداً على مدى اهتمام الإنسان
+                                            بكل ما هو أفضل ليخدم الأسلوب البشرية
+                                            بالأسلوب الأفضل والمتميز.لقد سعت
+                                            الحكومة الأردنية جاهدة لتطوير
+                                            الأساليب المتبعة في المؤسسات
+                                            والدوائر التابعة لها لتحقيق أعلى
+                                            المنجزات، ومنها دائرة الإحصاءات
+                                            العامة ودائرة الجمارك العامة
+                                            المرتبطة ارتباطاً وثيقاً مع قسم
+                                            التجارة الخارجية في دائرة الإحصاءات
+                                            العامة، حيث تمت مجموعة من الإجراءات
+                                            الحكومية التي تخدم هذه العملية وتسهل
+                                            الإجراءات على العاملين والمواطنين
+                                            وتفيد في عملية التخطيط ودراسة الجدوى
+                                            الاقتصادية للمشاريع، وذلك من خلال
+                                            توفير قاعدة من البيانات عن أرقام
+                                            التجارة الخارجية من مستوردات وصادرات
+                                            ومعاد تصدير حسب الصنف وحسب البلد
+                                            وجداول إحصائية أخرى منها ما يتعلق
+                                            بالترانزيت والتجارة الخارجية
+                                            الأردنية لعدة سنوات وغيرها، ضمن
+                                            قواعد ترميز دقيقة وتدقيق معينة وذلك
+                                            لتزويد صانعي القرار والباحثين بقاعدة
+                                            بيانات شاملة على أعلى درجة من الدقة
+                                            والوضوح.
+                                          </p>
+                                        </DialogDescription>
+                                      </div>
+                                    </div>
+
+                                    {/* Action Buttons */}
+                                    <DialogFooter className="flex-row !justify-between gap-4 mt-6 pt-4 border-t border-gray-200">
+                                      <Button
+                                        variant="default"
+                                        className="bg-blue-600 hover:bg-blue-700 text-white"
+                                        onClick={() => {
+                                          // Handle PDF download
+                                          console.log('Download PDF');
+                                        }}
+                                      >
+                                        {t('downloadPdf')}
+                                      </Button>
+                                      <DialogClose asChild>
+                                        <Button
+                                          variant="destructive"
+                                          className="bg-red-600 hover:bg-red-700 text-white"
+                                        >
+                                          {t('end')}
+                                        </Button>
+                                      </DialogClose>
+                                    </DialogFooter>
+                                  </DialogContent>
+                                </Dialog>
                               </TableCell>
                               <TableCell className="text-center w-[20%]">
                                 <a
@@ -721,12 +838,85 @@ export default function SectionPage() {
                                 <Eye className="w-5 h-5 text-brand-steel-blue/80 mx-auto" />
                               </TableCell>
                               <TableCell className="text-center w-[20%]">
-                                <a
-                                  href="#"
-                                  className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer"
-                                >
-                                  {t('new')}
-                                </a>
+                                <Dialog>
+                                  <DialogTrigger>
+                                    <a
+                                      href="#"
+                                      className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer"
+                                    >
+                                      {t('new')}
+                                    </a>
+                                  </DialogTrigger>
+                                  <DialogContent
+                                    showCloseButton={false}
+                                    className="min-w-4xl  overflow-y-auto"
+                                  >
+                                    <DialogHeader className="flex flex-row h-[3rem] justify-between border-b border-neutral-border-grey">
+                                      <DialogTitle className="text-2xl font-bold text-brand-steel-blue">
+                                        {t('displayMetadata')}
+                                      </DialogTitle>
+                                      <DialogClose className="flex items-start justify-center cursor-pointer">
+                                        <X className="h-6 w-6" />
+                                      </DialogClose>
+                                    </DialogHeader>
+                                    <div className="flex flex-col gap-6 mt-4">
+                                      {/* Specified Table Section */}
+                                      <div className="border-2 border-gray-200 rounded-lg p-4 bg-gray-50">
+                                        <p className="text-sm font-medium text-gray-600 mb-2">
+                                          {t('specifiedTable')}
+                                        </p>
+                                        <p className="text-base text-brand-steel-blue font-medium">
+                                          {i18n.language === 'ar'
+                                            ? dataset.name_ar
+                                            : dataset.name_en}
+                                        </p>
+                                      </div>
+
+                                      {/* Descriptive Data Section */}
+                                      <div className="flex flex-col gap-3">
+                                        <h3 className="text-xl font-bold text-brand-steel-blue">
+                                          {t('selectCriteria')}:
+                                        </h3>
+                                        <DialogDescription className="text-base text-gray-700 leading-relaxed">
+                                          <div className="flex items-center gap-2 mb-2">
+                                            <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
+                                            <Label className="text-brand-steel-blue/80 text-lg font-medium">
+                                              {t('Male')}
+                                            </Label>
+                                          </div>
+                                          <div className="flex items-center gap-2 mb-2">
+                                            <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
+                                            <Label className="text-brand-steel-blue/80 text-lg font-medium">
+                                              {t('Female')}
+                                            </Label>
+                                          </div>
+                                          <div className="flex items-center gap-2 mb-2">
+                                            <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
+                                            <Label className="text-brand-steel-blue/80 text-lg font-medium">
+                                              {t('capital')}
+                                            </Label>
+                                          </div>
+                                        </DialogDescription>
+                                      </div>
+                                    </div>
+
+                                    {/* Action Buttons */}
+                                    <DialogFooter className="flex-row !justify-between gap-4 mt-6 pt-4 border-t border-gray-200">
+                                      <Button
+                                        variant="default"
+                                        className="bg-blue-600 hover:bg-blue-700 text-white"
+                                        onClick={() => {
+                                          navigator.clipboard.writeText(
+                                            dataset.id
+                                          );
+                                        }}
+                                      >
+                                        <Copy className="w-5 h-5 text-white" />
+                                        {t('copy')}
+                                      </Button>
+                                    </DialogFooter>
+                                  </DialogContent>
+                                </Dialog>
                               </TableCell>
                             </TableRow>
                           ))}

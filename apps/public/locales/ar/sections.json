@@ -12,5 +12,15 @@
   "viewTable": "عرض الجدول",
   "view": "عرض",
   "viewDetails": "عرض التفاصيل",
-  "new": "انشاء"
+  "new": "انشاء",
+  "displayMetadata": "عرض البيانات الوصفية",
+  "specifiedTable": "الجدول المحدد",
+  "downloadPdf": "تحميل PDF",
+  "end": "انهاء",
+  "createAPI": "انشاء استدعاء API",
+  "selectCriteria": "اختر المعايير",
+  "Male":"ذكر",
+  "Female":"انثى",
+  "capital":"العاصمة",
+  "copy":"انسخ"
 }

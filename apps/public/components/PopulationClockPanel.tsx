@@ -2,14 +2,7 @@ import { useTranslation } from 'react-i18next';
 import Donut3DChart from './Donuts3D';
 import { ChevronDown, ChevronUp, Users } from 'lucide-react';
 import { useState, useEffect, useMemo } from 'react';
-import {
-  addDays,
-  subDays,
-  format,
-  getYear,
-  getDate,
-  getMonth,
-} from 'date-fns';
+import { addDays, subDays, format, getYear, getDate, getMonth } from 'date-fns';
 import { ar, enUS } from 'date-fns/locale';
 interface PopulationClockPanelProps {
   totalPopulation: number;
@@ -55,6 +48,7 @@ export function PopulationClockPanel({
 }: PopulationClockPanelProps) {
   const { t, i18n } = useTranslation('homepage');
   const locale = i18n.language === 'ar' ? ar : enUS;
+  const [isChartReady, setIsChartReady] = useState(false);
 
   // Initialize date state from props
   const [selectedDate, setSelectedDate] = useState(() => {
@@ -262,6 +256,17 @@ export function PopulationClockPanel({
     ];
   }, [selectedDate, isValidDate, i18n, totalPopulationValue]);
 
+  // Track when chart is ready to show the year (only on initial page render)
+  useEffect(() => {
+    // Wait for page and chart to fully render
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        setIsChartReady(true);
+      }, 1000);
+    });
+    // Empty dependency array - only run once on mount
+  }, []);
+
   return (
     <div className="flex-1 lg:flex-[1] border-2 border-neutral-aqua20  rounded-lg shadow-lg bg-neutral-white/50 animate-fade-in p-6">
       {/* Header */}
@@ -298,14 +303,16 @@ export function PopulationClockPanel({
         <div className="min-h-[400px]">
           {/* <TrendChart /> */}
           <Donut3DChart data={chartData} />
-          {/* Center text */}
-          <div className="absolute inset-0 top-9 flex items-center  justify-center ">
-            <div className="text-center">
-              <div className="text-3xl font-bold text-blue-900 font-english">
-                {displayYear}
+          {/* Center text - only show when chart is ready */}
+          {isChartReady && (
+            <div className="absolute inset-0 top-9 flex items-center justify-center pointer-events-none">
+              <div className="text-center animate-fade-in-opacity">
+                <div className="text-3xl font-bold text-blue-900 font-english">
+                  {displayYear}
+                </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
 
