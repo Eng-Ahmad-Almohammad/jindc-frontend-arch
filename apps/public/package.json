@@ -16,7 +16,6 @@
     "@amcharts/amcharts4": "^4.10.40",
     "@amcharts/amcharts5": "^5.14.2",
     "@jindc/ui": "workspace:*",
-    "@radix-ui/react-checkbox": "^1.3.3",
     "echarts": "6.0.0",
     "flexmonster": "latest",
     "highcharts-react-official": "^3.2.3",
