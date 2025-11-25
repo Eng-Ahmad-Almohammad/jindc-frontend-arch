@@ -46,6 +46,7 @@ import {
   DialogClose,
 } from '@jindc/ui/components/dialog';
 import { Button } from '@jindc/ui/components/button';
+import { Skeleton } from '@jindc/ui/components/skeleton';
 // Population data (same as in map page)
 
 // Demo data for charts
@@ -115,7 +116,10 @@ export default function SectionPage() {
   const topicId = params.id as string;
   const sectionId = params.sectionId as string;
   const { i18n, t } = useTranslation('sections');
-  const { data: section } = useSection(topicId || null, sectionId || null);
+  const { data: section, isLoading } = useSection(
+    topicId || null,
+    sectionId || null
+  );
   const { data: topic } = useTopic(topicId);
   const topicName = i18n.language === 'ar' ? topic?.name_ar : topic?.name_en;
   const name = i18n.language === 'ar' ? section?.name_ar : section?.name_en;
@@ -598,17 +602,27 @@ export default function SectionPage() {
               </BreadcrumbList>
             </Breadcrumb>
             <div className="w-1/2 flex flex-col gap-3">
-              <h1 className="text-4xl font-bold text-neutral-white">{name}</h1>
-              {/* Search Bar */}
-
-              <div className="relative">
-                <SearchInput
-                  placeholder={t('searchPlaceholder')}
-                  showIcon={true}
-                  showButton={true}
-                  ButtonText={t('search')}
-                />
-              </div>
+              {isLoading ? (
+                <>
+                  <Skeleton className="h-12 w-3/4 bg-white/20" />
+                  <Skeleton className="h-10 w-full bg-white/20" />
+                </>
+              ) : (
+                <>
+                  <h1 className="text-4xl font-bold text-neutral-white">
+                    {name}
+                  </h1>
+                  {/* Search Bar */}
+                  <div className="relative">
+                    <SearchInput
+                      placeholder={t('searchPlaceholder')}
+                      showIcon={true}
+                      showButton={true}
+                      ButtonText={t('search')}
+                    />
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -624,7 +638,15 @@ export default function SectionPage() {
               </span>
             </div>
             <div className="flex gap-4 ">
-              <EmblaCards data={passedItem?.kpis || []} />
+              {isLoading ? (
+                <div className="flex gap-4 w-full overflow-x-auto">
+                  {Array.from({ length: 6 }).map((_, index) => (
+                    <Skeleton key={index} className="h-32 w-48 flex-shrink-0" />
+                  ))}
+                </div>
+              ) : (
+                <EmblaCards data={passedItem?.kpis || []} />
+              )}
             </div>
           </div>
           <div className="flex flex-col gap-8 w-full p-10">
@@ -634,9 +656,18 @@ export default function SectionPage() {
                 {t('overview')}
               </span>
             </div>
-            <p className="text-brand-steel-blue/80 leading-7 font-arabic">
-              {description}
-            </p>
+            {isLoading ? (
+              <div className="space-y-3">
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-5/6" />
+                <Skeleton className="h-4 w-4/5" />
+              </div>
+            ) : (
+              <p className="text-brand-steel-blue/80 leading-7 font-arabic">
+                {description}
+              </p>
+            )}
           </div>
           {/* <div className="flex flex-col gap-8 w-full p-10">
             <div className="flex items-center gap-2 h-6">
@@ -664,309 +695,331 @@ export default function SectionPage() {
               </span>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Accordion
-                type="multiple"
-                className="w-full"
-                defaultValue={['item-1']}
-              >
-                {section?.children_hierarchy?.map((product) => (
-                  <AccordionItem
-                    key={product.id}
-                    value={
-                      i18n.language === 'ar' ? product.name_ar : product.name_en
-                    }
-                    className="shadow-[0_10px_30px_rgba(0,0,0,0.08)] border-2 border-neutral-aqua20 my-4 px-4 py-2 rounded-4xl"
-                  >
-                    <AccordionTrigger className=" text-brand-steel-blue/80 font-medium text-lg flex justify-between">
-                      <div className="flex items-center gap-2">
-                        <div className="p-[0.10em] bg-gradient-to-b from-brand-blue to-neutral-aqua  rounded-2xl h-full" />
-                        {i18n.language === 'ar'
-                          ? product.name_ar
-                          : product.name_en}{' '}
+              {isLoading ? (
+                <div className="w-full space-y-4">
+                  {Array.from({ length: 3 }).map((_, index) => (
+                    <div
+                      key={index}
+                      className="border-2 border-neutral-aqua20 rounded-4xl p-4"
+                    >
+                      <Skeleton className="h-8 w-3/4 mb-4" />
+                      <div className="space-y-2">
+                        <Skeleton className="h-12 w-full" />
+                        <Skeleton className="h-12 w-full" />
+                        <Skeleton className="h-12 w-full" />
                       </div>
-                    </AccordionTrigger>
-                    <AccordionContent className="flex flex-col gap-4 text-balance">
-                      <Table className="rounded-t-4xl">
-                        <TableHeader className="h-[55px]">
-                          <TableRow className="bg-brand-steel-blue p-4 divide-x divide-gray-200">
-                            {tableHeader.map((header) => (
-                              <TableHead
-                                key={header}
-                                className="text-center w-[20%] text-neutral-white font-medium"
-                              >
-                                {header}
-                              </TableHead>
-                            ))}
-                          </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                          {product?.datasets?.map((dataset) => (
-                            <TableRow
-                              key={dataset.id}
-                              className="bg-neutral-white hover:bg-neutral-aqua20 divide-x divide-gray-200"
-                            >
-                              <TableCell className="text-center break-words w-[20%] text-brand-steel-blue/80">
-                                <p key={dataset.id}>
-                                  {i18n.language === 'ar'
-                                    ? dataset.name_ar
-                                    : dataset.name_en}
-                                </p>
-                              </TableCell>
-                              <TableCell className="text-center w-[20%]">
-                                <Dialog>
-                                  <DialogTrigger>
-                                    <a
-                                      href="#"
-                                      className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer"
-                                    >
-                                      {t('view')}
-                                    </a>
-                                  </DialogTrigger>
-                                  <DialogContent
-                                    showCloseButton={false}
-                                    className="min-w-4xl min-h-[90vh] overflow-y-auto"
-                                  >
-                                    <DialogHeader className="flex flex-row h-[3rem] justify-between border-b border-neutral-border-grey">
-                                      <DialogTitle className="text-2xl font-bold text-brand-steel-blue">
-                                        {t('createAPI')}
-                                      </DialogTitle>
-                                      <DialogClose className="flex items-start justify-center cursor-pointer">
-                                        <X className="h-6 w-6" />
-                                      </DialogClose>
-                                    </DialogHeader>
-                                    <div className="flex flex-col gap-6 mt-4">
-                                      {/* Specified Table Section */}
-                                      <div className="border-2 border-gray-200 rounded-lg p-4 bg-gray-50">
-                                        <p className="text-sm font-medium text-gray-600 mb-2">
-                                          {t('specifiedTable')}
-                                        </p>
-                                        <p className="text-base text-brand-steel-blue font-medium">
-                                          {i18n.language === 'ar'
-                                            ? dataset.name_ar
-                                            : dataset.name_en}
-                                        </p>
-                                      </div>
-
-                                      {/* Descriptive Data Section */}
-                                      <div className="flex flex-col gap-3">
-                                        <h3 className="text-xl font-bold text-brand-steel-blue">
-                                          {t('metadata')}
-                                        </h3>
-                                        <DialogDescription className="text-base text-gray-700 leading-relaxed">
-                                          <p>
-                                            تلعب التجارة الخارجية دوراً مهماً في
-                                            العلاقات الاقتصادية بين الدول. تسعى
-                                            الحكومة الأردنية إلى تطوير الأساليب
-                                            العلمية وتحقيق التقدم في هذا المجال.
-                                            تقوم دائرة الإحصاءات العامة والجمارك
-                                            بتوفير بيانات التجارة الخارجية
-                                            (الواردات، الصادرات، إعادة التصدير
-                                            حسب النوع والبلد) وجداول إحصائية
-                                            أخرى متعلقة بالعبور والتجارة
-                                            الخارجية الأردنية. يتميز هذا العمل
-                                            بدقته ووضوحه لصانعي القرار
-                                            والباحثين. تُعَدُّ التجارة الخارجية
-                                            اللغة الأكثر وضوحاً التي تعبِّر عن
-                                            العلاقات الاقتصادية بين الدول
-                                            المبنية على أساس المصالح المشتركة،
-                                            ولذلك فإن الحكومات تسعى وبشكل دائم
-                                            إلى استحداث أساليب علمية متطورة ذات
-                                            قدرة على الرقي نحو مستقبلٍ مشرف
-                                            ليبقى شاهداً على مدى اهتمام الإنسان
-                                            بكل ما هو أفضل ليخدم الأسلوب البشرية
-                                            بالأسلوب الأفضل والمتميز.لقد سعت
-                                            الحكومة الأردنية جاهدة لتطوير
-                                            الأساليب المتبعة في المؤسسات
-                                            والدوائر التابعة لها لتحقيق أعلى
-                                            المنجزات، ومنها دائرة الإحصاءات
-                                            العامة ودائرة الجمارك العامة
-                                            المرتبطة ارتباطاً وثيقاً مع قسم
-                                            التجارة الخارجية في دائرة الإحصاءات
-                                            العامة، حيث تمت مجموعة من الإجراءات
-                                            الحكومية التي تخدم هذه العملية وتسهل
-                                            الإجراءات على العاملين والمواطنين
-                                            وتفيد في عملية التخطيط ودراسة الجدوى
-                                            الاقتصادية للمشاريع، وذلك من خلال
-                                            توفير قاعدة من البيانات عن أرقام
-                                            التجارة الخارجية من مستوردات وصادرات
-                                            ومعاد تصدير حسب الصنف وحسب البلد
-                                            وجداول إحصائية أخرى منها ما يتعلق
-                                            بالترانزيت والتجارة الخارجية
-                                            الأردنية لعدة سنوات وغيرها، ضمن
-                                            قواعد ترميز دقيقة وتدقيق معينة وذلك
-                                            لتزويد صانعي القرار والباحثين بقاعدة
-                                            بيانات شاملة على أعلى درجة من الدقة
-                                            والوضوح.
-                                          </p>
-                                        </DialogDescription>
-                                      </div>
-                                    </div>
-
-                                    {/* Action Buttons */}
-                                    <DialogFooter className="flex-row !justify-between gap-4 mt-6 pt-4 border-t border-gray-200">
-                                      <Button
-                                        variant="default"
-                                        className="bg-blue-600 hover:bg-blue-700 text-white"
-                                        onClick={() => {
-                                          // Handle PDF download
-                                          console.log('Download PDF');
-                                        }}
-                                      >
-                                        {t('downloadPdf')}
-                                      </Button>
-                                      <DialogClose asChild>
-                                        <Button
-                                          variant="destructive"
-                                          className="bg-red-600 hover:bg-red-700 text-white"
-                                        >
-                                          {t('end')}
-                                        </Button>
-                                      </DialogClose>
-                                    </DialogFooter>
-                                  </DialogContent>
-                                </Dialog>
-                              </TableCell>
-                              <TableCell className="text-center w-[20%]">
-                                <a
-                                  href="#"
-                                  className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer"
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <Accordion
+                  type="multiple"
+                  className="w-full"
+                  defaultValue={['item-1']}
+                >
+                  {section?.children_hierarchy?.map((product) => (
+                    <AccordionItem
+                      key={product.id}
+                      value={
+                        i18n.language === 'ar'
+                          ? product.name_ar
+                          : product.name_en
+                      }
+                      className="shadow-[0_10px_30px_rgba(0,0,0,0.08)] border-2 border-neutral-aqua20 my-4 px-4 py-2 rounded-4xl"
+                    >
+                      <AccordionTrigger className=" text-brand-steel-blue/80 font-medium text-lg flex justify-between">
+                        <div className="flex items-center gap-2">
+                          <div className="p-[0.10em] bg-gradient-to-b from-brand-blue to-neutral-aqua  rounded-2xl h-full" />
+                          {i18n.language === 'ar'
+                            ? product.name_ar
+                            : product.name_en}{' '}
+                        </div>
+                      </AccordionTrigger>
+                      <AccordionContent className="flex flex-col gap-4 text-balance">
+                        <Table className="rounded-t-4xl">
+                          <TableHeader className="h-[55px]">
+                            <TableRow className="bg-brand-steel-blue p-4 divide-x divide-gray-200">
+                              {tableHeader.map((header) => (
+                                <TableHead
+                                  key={header}
+                                  className="text-center w-[20%] text-neutral-white font-medium"
                                 >
-                                  {t('viewDetails')}
-                                </a>
-                              </TableCell>
-                              <TableCell className="text-center w-[20%]">
-                                <Eye className="w-5 h-5 text-brand-steel-blue/80 mx-auto" />
-                              </TableCell>
-                              <TableCell className="text-center w-[20%]">
-                                <Dialog>
-                                  <DialogTrigger>
-                                    <a
-                                      href="#"
-                                      className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer"
-                                    >
-                                      {t('new')}
-                                    </a>
-                                  </DialogTrigger>
-                                  <DialogContent
-                                    showCloseButton={false}
-                                    className="min-w-4xl  overflow-y-auto"
-                                  >
-                                    <DialogHeader className="flex flex-row h-[3rem] justify-between border-b border-neutral-border-grey">
-                                      <DialogTitle className="text-2xl font-bold text-brand-steel-blue">
-                                        {t('displayMetadata')}
-                                      </DialogTitle>
-                                      <DialogClose className="flex items-start justify-center cursor-pointer">
-                                        <X className="h-6 w-6" />
-                                      </DialogClose>
-                                    </DialogHeader>
-                                    <div className="flex flex-col gap-6 mt-4">
-                                      {/* Specified Table Section */}
-                                      <div className="border-2 border-gray-200 rounded-lg p-4 bg-gray-50">
-                                        <p className="text-sm font-medium text-gray-600 mb-2">
-                                          {t('specifiedTable')}
-                                        </p>
-                                        <p className="text-base text-brand-steel-blue font-medium">
-                                          {i18n.language === 'ar'
-                                            ? dataset.name_ar
-                                            : dataset.name_en}
-                                        </p>
-                                      </div>
-
-                                      {/* Descriptive Data Section */}
-                                      <div className="flex flex-col gap-3">
-                                        <h3 className="text-xl font-bold text-brand-steel-blue">
-                                          {t('selectCriteria')}:
-                                        </h3>
-                                        <DialogDescription className="text-base text-gray-700 leading-relaxed">
-                                          <div className="flex items-center gap-2 mb-2">
-                                            <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
-                                            <Label className="text-brand-steel-blue/80 text-lg font-medium">
-                                              {t('Male')}
-                                            </Label>
-                                          </div>
-                                          <div className="flex items-center gap-2 mb-2">
-                                            <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
-                                            <Label className="text-brand-steel-blue/80 text-lg font-medium">
-                                              {t('Female')}
-                                            </Label>
-                                          </div>
-                                          <div className="flex items-center gap-2 mb-2">
-                                            <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
-                                            <Label className="text-brand-steel-blue/80 text-lg font-medium">
-                                              {t('capital')}
-                                            </Label>
-                                          </div>
-                                        </DialogDescription>
-                                      </div>
-                                    </div>
-
-                                    {/* Action Buttons */}
-                                    <DialogFooter className="flex-row !justify-between gap-4 mt-6 pt-4 border-t border-gray-200">
-                                      <Button
-                                        variant="default"
-                                        className="bg-blue-600 hover:bg-blue-700 text-white"
-                                        onClick={() => {
-                                          navigator.clipboard.writeText(
-                                            dataset.id
-                                          );
-                                        }}
-                                      >
-                                        <Copy className="w-5 h-5 text-white" />
-                                        {t('copy')}
-                                      </Button>
-                                    </DialogFooter>
-                                  </DialogContent>
-                                </Dialog>
-                              </TableCell>
+                                  {header}
+                                </TableHead>
+                              ))}
                             </TableRow>
-                          ))}
-                        </TableBody>
-                      </Table>
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
+                          </TableHeader>
+                          <TableBody>
+                            {product?.datasets?.map((dataset) => (
+                              <TableRow
+                                key={dataset.id}
+                                className="bg-neutral-white hover:bg-neutral-aqua20 divide-x divide-gray-200"
+                              >
+                                <TableCell className="text-center break-words w-[20%] text-brand-steel-blue/80">
+                                  <p key={dataset.id}>
+                                    {i18n.language === 'ar'
+                                      ? dataset.name_ar
+                                      : dataset.name_en}
+                                  </p>
+                                </TableCell>
+                                <TableCell className="text-center w-[20%]">
+                                  <Dialog>
+                                    <DialogTrigger>
+                                      <a
+                                        href="#"
+                                        className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer"
+                                      >
+                                        {t('view')}
+                                      </a>
+                                    </DialogTrigger>
+                                    <DialogContent
+                                      showCloseButton={false}
+                                      className="min-w-4xl min-h-[90vh] overflow-y-auto"
+                                    >
+                                      <DialogHeader className="flex flex-row h-[3rem] justify-between border-b border-neutral-border-grey">
+                                        <DialogTitle className="text-2xl font-bold text-brand-steel-blue">
+                                          {t('createAPI')}
+                                        </DialogTitle>
+                                        <DialogClose className="flex items-start justify-center cursor-pointer">
+                                          <X className="h-6 w-6" />
+                                        </DialogClose>
+                                      </DialogHeader>
+                                      <div className="flex flex-col gap-6 mt-4">
+                                        {/* Specified Table Section */}
+                                        <div className="border-2 border-gray-200 rounded-lg p-4 bg-gray-50">
+                                          <p className="text-sm font-medium text-gray-600 mb-2">
+                                            {t('specifiedTable')}
+                                          </p>
+                                          <p className="text-base text-brand-steel-blue font-medium">
+                                            {i18n.language === 'ar'
+                                              ? dataset.name_ar
+                                              : dataset.name_en}
+                                          </p>
+                                        </div>
+
+                                        {/* Descriptive Data Section */}
+                                        <div className="flex flex-col gap-3">
+                                          <h3 className="text-xl font-bold text-brand-steel-blue">
+                                            {t('metadata')}
+                                          </h3>
+                                          <DialogDescription className="text-base text-gray-700 leading-relaxed">
+                                            <p>
+                                              تلعب التجارة الخارجية دوراً مهماً
+                                              في العلاقات الاقتصادية بين الدول.
+                                              تسعى الحكومة الأردنية إلى تطوير
+                                              الأساليب العلمية وتحقيق التقدم في
+                                              هذا المجال. تقوم دائرة الإحصاءات
+                                              العامة والجمارك بتوفير بيانات
+                                              التجارة الخارجية (الواردات،
+                                              الصادرات، إعادة التصدير حسب النوع
+                                              والبلد) وجداول إحصائية أخرى متعلقة
+                                              بالعبور والتجارة الخارجية
+                                              الأردنية. يتميز هذا العمل بدقته
+                                              ووضوحه لصانعي القرار والباحثين.
+                                              تُعَدُّ التجارة الخارجية اللغة
+                                              الأكثر وضوحاً التي تعبِّر عن
+                                              العلاقات الاقتصادية بين الدول
+                                              المبنية على أساس المصالح المشتركة،
+                                              ولذلك فإن الحكومات تسعى وبشكل دائم
+                                              إلى استحداث أساليب علمية متطورة
+                                              ذات قدرة على الرقي نحو مستقبلٍ
+                                              مشرف ليبقى شاهداً على مدى اهتمام
+                                              الإنسان بكل ما هو أفضل ليخدم
+                                              الأسلوب البشرية بالأسلوب الأفضل
+                                              والمتميز.لقد سعت الحكومة الأردنية
+                                              جاهدة لتطوير الأساليب المتبعة في
+                                              المؤسسات والدوائر التابعة لها
+                                              لتحقيق أعلى المنجزات، ومنها دائرة
+                                              الإحصاءات العامة ودائرة الجمارك
+                                              العامة المرتبطة ارتباطاً وثيقاً مع
+                                              قسم التجارة الخارجية في دائرة
+                                              الإحصاءات العامة، حيث تمت مجموعة
+                                              من الإجراءات الحكومية التي تخدم
+                                              هذه العملية وتسهل الإجراءات على
+                                              العاملين والمواطنين وتفيد في عملية
+                                              التخطيط ودراسة الجدوى الاقتصادية
+                                              للمشاريع، وذلك من خلال توفير قاعدة
+                                              من البيانات عن أرقام التجارة
+                                              الخارجية من مستوردات وصادرات ومعاد
+                                              تصدير حسب الصنف وحسب البلد وجداول
+                                              إحصائية أخرى منها ما يتعلق
+                                              بالترانزيت والتجارة الخارجية
+                                              الأردنية لعدة سنوات وغيرها، ضمن
+                                              قواعد ترميز دقيقة وتدقيق معينة
+                                              وذلك لتزويد صانعي القرار والباحثين
+                                              بقاعدة بيانات شاملة على أعلى درجة
+                                              من الدقة والوضوح.
+                                            </p>
+                                          </DialogDescription>
+                                        </div>
+                                      </div>
+
+                                      {/* Action Buttons */}
+                                      <DialogFooter className="flex-row !justify-between gap-4 mt-6 pt-4 border-t border-gray-200">
+                                        <Button
+                                          variant="default"
+                                          className="bg-blue-600 hover:bg-blue-700 text-white"
+                                          onClick={() => {
+                                            // Handle PDF download
+                                            console.log('Download PDF');
+                                          }}
+                                        >
+                                          {t('downloadPdf')}
+                                        </Button>
+                                        <DialogClose asChild>
+                                          <Button
+                                            variant="destructive"
+                                            className="bg-red-600 hover:bg-red-700 text-white"
+                                          >
+                                            {t('end')}
+                                          </Button>
+                                        </DialogClose>
+                                      </DialogFooter>
+                                    </DialogContent>
+                                  </Dialog>
+                                </TableCell>
+                                <TableCell className="text-center w-[20%]">
+                                  <a
+                                    href="#"
+                                    className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer"
+                                  >
+                                    {t('viewDetails')}
+                                  </a>
+                                </TableCell>
+                                <TableCell className="text-center w-[20%]">
+                                  <Eye className="w-5 h-5 text-brand-steel-blue/80 mx-auto" />
+                                </TableCell>
+                                <TableCell className="text-center w-[20%]">
+                                  <Dialog>
+                                    <DialogTrigger>
+                                      <a
+                                        href="#"
+                                        className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer"
+                                      >
+                                        {t('new')}
+                                      </a>
+                                    </DialogTrigger>
+                                    <DialogContent
+                                      showCloseButton={false}
+                                      className="min-w-4xl  overflow-y-auto"
+                                    >
+                                      <DialogHeader className="flex flex-row h-[3rem] justify-between border-b border-neutral-border-grey">
+                                        <DialogTitle className="text-2xl font-bold text-brand-steel-blue">
+                                          {t('displayMetadata')}
+                                        </DialogTitle>
+                                        <DialogClose className="flex items-start justify-center cursor-pointer">
+                                          <X className="h-6 w-6" />
+                                        </DialogClose>
+                                      </DialogHeader>
+                                      <div className="flex flex-col gap-6 mt-4">
+                                        {/* Specified Table Section */}
+                                        <div className="border-2 border-gray-200 rounded-lg p-4 bg-gray-50">
+                                          <p className="text-sm font-medium text-gray-600 mb-2">
+                                            {t('specifiedTable')}
+                                          </p>
+                                          <p className="text-base text-brand-steel-blue font-medium">
+                                            {i18n.language === 'ar'
+                                              ? dataset.name_ar
+                                              : dataset.name_en}
+                                          </p>
+                                        </div>
+
+                                        {/* Descriptive Data Section */}
+                                        <div className="flex flex-col gap-3">
+                                          <h3 className="text-xl font-bold text-brand-steel-blue">
+                                            {t('selectCriteria')}:
+                                          </h3>
+                                          <DialogDescription className="text-base text-gray-700 leading-relaxed">
+                                            <div className="flex items-center gap-2 mb-2">
+                                              <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
+                                              <Label className="text-brand-steel-blue/80 text-lg font-medium">
+                                                {t('Male')}
+                                              </Label>
+                                            </div>
+                                            <div className="flex items-center gap-2 mb-2">
+                                              <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
+                                              <Label className="text-brand-steel-blue/80 text-lg font-medium">
+                                                {t('Female')}
+                                              </Label>
+                                            </div>
+                                            <div className="flex items-center gap-2 mb-2">
+                                              <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
+                                              <Label className="text-brand-steel-blue/80 text-lg font-medium">
+                                                {t('capital')}
+                                              </Label>
+                                            </div>
+                                          </DialogDescription>
+                                        </div>
+                                      </div>
+
+                                      {/* Action Buttons */}
+                                      <DialogFooter className="flex-row !justify-between gap-4 mt-6 pt-4 border-t border-gray-200">
+                                        <Button
+                                          variant="default"
+                                          className="bg-blue-600 hover:bg-blue-700 text-white"
+                                          onClick={() => {
+                                            navigator.clipboard.writeText(
+                                              dataset.id
+                                            );
+                                          }}
+                                        >
+                                          <Copy className="w-5 h-5 text-white" />
+                                          {t('copy')}
+                                        </Button>
+                                      </DialogFooter>
+                                    </DialogContent>
+                                  </Dialog>
+                                </TableCell>
+                              </TableRow>
+                            ))}
+                          </TableBody>
+                        </Table>
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              )}
             </div>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Population by Gender - ECharts Pie Chart */}
-            <div className="bg-white rounded-lg shadow p-6">
-              <div
-                ref={genderChartRef}
-                style={{ height: '400px', width: '100%' }}
-              ></div>
-            </div>
+                {/* Population by Gender - ECharts Pie Chart */}
+                <div className="bg-white rounded-lg shadow p-6">
+                  <div
+                    ref={genderChartRef}
+                    style={{ height: '400px', width: '100%' }}
+                  ></div>
+                </div>
 
-            {/* Age Distribution - ECharts Bar Chart */}
-            <div className="bg-white rounded-lg shadow p-6">
-              <div
-                ref={ageChartRef}
-                style={{ height: '400px', width: '100%' }}
-              ></div>
-            </div>
-            {/* Education Levels - ECharts Horizontal Bar Chart */}
+                {/* Age Distribution - ECharts Bar Chart */}
+                <div className="bg-white rounded-lg shadow p-6">
+                  <div
+                    ref={ageChartRef}
+                    style={{ height: '400px', width: '100%' }}
+                  ></div>
+                </div>
+                {/* Education Levels - ECharts Horizontal Bar Chart */}
 
-            <div className="bg-white rounded-lg shadow p-6 lg:col-span-2">
-              <div
-                ref={educationChartRef}
-                style={{ height: '400px', width: '100%' }}
-              ></div>
-            </div>
-            {/* Employment Sectors - ECharts Doughnut Chart */}
-            <div className="bg-white rounded-lg shadow p-6">
-              <div
-                ref={employmentChartRef}
-                style={{ height: '400px', width: '100%' }}
-              ></div>
-            </div>
-            {/* Population Growth Trend - ECharts Line Chart */}
+                <div className="bg-white rounded-lg shadow p-6 lg:col-span-2">
+                  <div
+                    ref={educationChartRef}
+                    style={{ height: '400px', width: '100%' }}
+                  ></div>
+                </div>
+                {/* Employment Sectors - ECharts Doughnut Chart */}
+                <div className="bg-white rounded-lg shadow p-6">
+                  <div
+                    ref={employmentChartRef}
+                    style={{ height: '400px', width: '100%' }}
+                  ></div>
+                </div>
+                {/* Population Growth Trend - ECharts Line Chart */}
 
-            <div className="bg-white rounded-lg shadow p-6">
-              <div
-                ref={growthChartRef}
-                style={{ height: '400px', width: '100%' }}
-              ></div>
-            </div>
+                <div className="bg-white rounded-lg shadow p-6">
+                  <div
+                    ref={growthChartRef}
+                    style={{ height: '400px', width: '100%' }}
+                  ></div>
+                </div>    
           </div>
         </div>
       </div>

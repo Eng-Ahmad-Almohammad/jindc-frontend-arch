@@ -4,6 +4,7 @@ import { Building2, ChartLine, Settings } from 'lucide-react';
 import { useTopics } from '@/lib/hooks/useTopics';
 import type { Topic } from '@/lib/types/topic';
 import { useTranslation } from 'react-i18next';
+import { Skeleton } from '@jindc/ui/components/skeleton';
 import MainSectors from '@/components/mainSectors';
 import {
   Breadcrumb,
@@ -16,7 +17,7 @@ import {
 export default function MainTopicsPage() {
   const { i18n, t } = useTranslation('mainTopics');
   const language = i18n.language as 'en' | 'ar';
-  const { data: topics } = useTopics();
+  const { data: topics, isLoading } = useTopics();
 
   const mainTopics: Topic[] = (topics || []).map((topic: Topic) => {
     const name = language === 'ar' ? topic.name_ar : topic.name_en;
@@ -118,7 +119,24 @@ export default function MainTopicsPage() {
             </span>
           </div>
           <div className="flex flex-wrap justify-center gap-6 w-full">
-            {mainTopics.length > 0 ? (
+            {isLoading ? (
+              // Skeleton loading state
+              Array.from({ length: 8 }).map((_, index) => (
+                <div
+                  key={index}
+                  className="w-full group sm:w-[calc(50%-0.75rem)] lg:w-[calc(24%-0.75rem)]"
+                >
+                  <div className="flex flex-col bg-neutral-white/50 h-full min-h-[290px] justify-between rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.08)] overflow-hidden">
+                    <Skeleton className="w-full h-44" />
+                    <div className="flex flex-col items-center text-center px-6 py-8 gap-6">
+                      <Skeleton className="h-4 w-full" />
+                      <Skeleton className="h-4 w-5/6" />
+                      <Skeleton className="h-10 w-32 rounded-lg" />
+                    </div>
+                  </div>
+                </div>
+              ))
+            ) : mainTopics.length > 0 ? (
               mainTopics.map((topic) => (
                 <div
                   key={topic.id}
