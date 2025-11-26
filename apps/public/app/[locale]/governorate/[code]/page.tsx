@@ -2,15 +2,17 @@
 
 import { useEffect, useState, useRef, useMemo } from 'react';
 import { useParams } from 'next/navigation';
+import Link from 'next/link';
 import * as echarts from 'echarts';
 import { useTranslation } from 'react-i18next';
-import {  MapPinned } from 'lucide-react';
+import { MapPinned } from 'lucide-react';
 import SearchInput from '@/components/SearchInput';
 import Card from '@/components/Card';
 import KpiCard from '@/components/KpiCard';
 import EmblaCards from '@jindc/ui/components/slider';
 import { GovernorateMap } from '@jindc/ui/components/governorate-map';
 import { useGovernorateDetails } from '@/lib/hooks/useGovernorateDetails';
+import { useKPIs } from '@/lib/hooks/useKPIs';
 import { Skeleton } from '@jindc/ui/components/skeleton';
 import type {
   District,
@@ -53,76 +55,36 @@ const populationData = {
 
 // Fake additional data for charts
 
+// Default icons for KPIs (since API doesn't return icons)
+const DEFAULT_KPI_ICONS = [
+  'chart-line',
+  'trending-up',
+  'bar-chart',
+  'pie-chart',
+  'activity',
+  'target',
+  'gauge',
+  'arrow-up-right',
+  'arrow-down-right',
+  'dollar-sign',
+  'users',
+  'building',
+];
+
+// Helper function to get an icon for a KPI based on its ID
+const getKpiIcon = (kpiId: string): string => {
+  // Use the KPI ID to deterministically select an icon
+  const hash = kpiId
+    .split('')
+    .reduce((acc, char) => acc + char.charCodeAt(0), 0);
+  const iconIndex = hash % DEFAULT_KPI_ICONS.length;
+  return DEFAULT_KPI_ICONS[iconIndex] || 'chart-line'; // Fallback to first icon
+};
+
 export default function GovernorateDetail() {
   const { i18n, t } = useTranslation(['governorate']);
   const language = i18n.language as 'en' | 'ar';
-  const kpis = [
-    // <KpiCard
-    //   key="kpi-1"
-    //   selectedIcon={'chart-line'}
-    //   label={'الصناعة'}
-    //   value={'1234'}
-    //   description={'القيمة السابقة 10.9M السنه 2024'}
-    //   trend={'up'}
-    // />,
-    <KpiCard
-      key="kpi-2"
-      selectedIcon={'settings'}
-      label={'الزراعة'}
-      value={'5215'}
-      description={'القيمة السابقة 10.9M السنه 2024'}
-      trend={'up'}
-    />,
-    <KpiCard
-      key="kpi-4"
-      selectedIcon={'building-2'}
-      label={'التجارة'}
-      value={'3654'}
-      description={'القيمة السابقة 10.9M السنه 2024'}
-      trend={'down'}
-    />,
-    <KpiCard
-      key="kpi-5"
-      selectedIcon={'box'}
-      label={'الاقتصاد'}
-      value={'5285'}
-      description={'القيمة السابقة 10.9M السنه 2024'}
-      trend={'down'}
-    />,
-    <KpiCard
-      key="kpi-6"
-      selectedIcon={'box'}
-      label={'البطالة'}
-      value={'5252'}
-      description={'القيمة السابقة 10.9M السنه 2024'}
-      trend={'up'}
-    />,
-    <KpiCard
-      key="kpi-6"
-      selectedIcon={'box'}
-      label={'البطالة'}
-      value={'5252'}
-      description={'القيمة السابقة 10.9M السنه 2024'}
-      trend={'up'}
-    />,
-    <KpiCard
-      key="kpi-6"
-      selectedIcon={'box'}
-      label={'البطالة'}
-      value={'5252'}
-      description={'القيمة السابقة 10.9M السنه 2024'}
-      trend={'up'}
-    />,
-    <KpiCard
-      key="kpi-6"
-      selectedIcon={'box'}
-      label={'البطالة'}
-      value={'5252'}
-      description={'القيمة السابقة 10.9M السنه 2024'}
-      trend={'up'}
-    />,
-  ];
-  
+
   const generateFakeData = (code: string) => {
     const baseData = populationData[code as keyof typeof populationData];
     if (!baseData) return null;
@@ -208,6 +170,7 @@ export default function GovernorateDetail() {
   };
   const params = useParams();
   const code = params.code as string;
+  const locale = params.locale as string;
 
   // Fetch governorate details from API
   const { data: governorateDetailsList, isLoading: isLoadingDetails } =
@@ -217,6 +180,15 @@ export default function GovernorateDetail() {
 
   const governorateDetails = governorateDetailsList?.[0];
 
+  // Fetch KPIs for this governorate
+  const { data: kpis, isLoading: isLoadingKPIs } = useKPIs(
+    'gov',
+    governorateDetails?.id,
+    {
+      enabled: !!code,
+    }
+  );
+  console.log(kpis);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [data, setData] = useState<any>(null);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -299,6 +271,34 @@ export default function GovernorateDetail() {
       return language === 'ar' ? region.name_ar : region.name_en;
     };
 
+    // Helper function to format neighboring governorates as links
+    const formatNeighboringGovernorates = (
+      governorates: NearestGovernorate[] | undefined
+    ): React.ReactNode => {
+      if (!governorates || governorates.length === 0) return '';
+
+      return (
+        <div className="flex flex-wrap gap-2">
+          {governorates.map((gov, index) => {
+            const name = language === 'ar' ? gov.name_ar : gov.name_en;
+            return (
+              <span key={gov.id || index}>
+                <Link
+                  href={`/${locale}/governorate/${gov.code}`}
+                  className="text-blue-600 hover:text-blue-800 hover:underline transition-colors"
+                >
+                  {name}
+                </Link>
+                {index < governorates.length - 1 && (
+                  <span className="text-gray-500 mx-1">,</span>
+                )}
+              </span>
+            );
+          })}
+        </div>
+      );
+    };
+
     // Map API data to the expected format - matching the structure of populationData2
     const populationArray = [
       {
@@ -309,7 +309,9 @@ export default function GovernorateDetail() {
       },
       {
         name: t('neighboringGovernorates'),
-        value: formatValue(governorateDetails.nearest_governorates),
+        value: formatNeighboringGovernorates(
+          governorateDetails.nearest_governorates
+        ),
       },
       {
         name: t('mainBrigades'),
@@ -321,9 +323,83 @@ export default function GovernorateDetail() {
       },
     ];
 
-    // Filter out empty values
-    return populationArray.filter((item) => item.value !== '');
-  }, [governorateDetails, t, language]);
+    // Filter out empty values (check for both string and ReactNode)
+    return populationArray.filter((item) => {
+      if (typeof item.value === 'string') {
+        return item.value !== '';
+      }
+      return item.value !== null && item.value !== undefined;
+    });
+  }, [governorateDetails, t, language, locale]);
+
+  // Helper function to parse numeric value from string (handles formatted numbers like "11,500,000")
+  const parseNumericValue = (
+    value: string | null | undefined
+  ): number | null => {
+    if (!value) return null;
+    // Remove all non-numeric characters except decimal point and minus sign
+    const cleaned = value.toString().replace(/[^\d.-]/g, '');
+    const parsed = parseFloat(cleaned);
+    return isNaN(parsed) ? null : parsed;
+  };
+
+  // Memoize KPI cards to prevent infinite rerenders
+  const kpiCards = useMemo(() => {
+    if (!kpis || kpis.length === 0) return [];
+
+    return kpis.map((kpi) => {
+      const label = language === 'ar' ? kpi.name_ar : kpi.name_en;
+      const value = (kpi.value || kpi.last_value || 'N/A') as string;
+      const description =
+        language === 'ar' ? kpi.description_ar || '' : kpi.description_en || '';
+      // Use icon from API, fallback to deterministic icon if not provided
+      const icon = kpi.icon || getKpiIcon(kpi.id);
+
+      // Determine trend based on has_arrow and value comparison
+      let trend: 'up' | 'down' | null = null;
+      if (kpi.has_arrow && kpi.value && kpi.last_value) {
+        const currentValue = parseNumericValue(kpi.value);
+        const lastValue = parseNumericValue(kpi.last_value);
+
+        if (currentValue !== null && lastValue !== null) {
+          const difference = currentValue - lastValue;
+          trend = difference > 0 ? 'up' : difference < 0 ? 'down' : null;
+        }
+      }
+
+      return (
+        <KpiCard
+          key={kpi.id}
+          selectedIcon={icon}
+          label={label}
+          value={value}
+          description={description}
+          trend={trend}
+        />
+      );
+    });
+  }, [kpis, language]);
+
+  // Create skeleton loaders for KPIs
+  const kpiSkeletons = useMemo(
+    () =>
+      Array.from({ length: 6 }).map((_, index) => (
+        <div
+          key={`kpi-skeleton-${index}`}
+          className="flex flex-col items-center justify-center h-full gap-2 bg-neutral-white/50 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.08)] p-6 w-full max-w-sm mx-auto"
+        >
+          {/* Icon Skeleton */}
+          <Skeleton className="h-11 w-11 rounded-full" />
+          {/* Label Skeleton */}
+          <Skeleton className="h-5 w-32" />
+          {/* Value Skeleton */}
+          <Skeleton className="h-10 w-24" />
+          {/* Description Skeleton */}
+          <Skeleton className="h-4 w-40" />
+        </div>
+      )),
+    []
+  );
   // Initialize charts when data is available
   useEffect(() => {
     if (!data || !fakeData) return;
@@ -724,9 +800,11 @@ export default function GovernorateDetail() {
                       <span className="text-sm font-bold text-brand-steel-blue text-bold">
                         {item.name}
                       </span>
-                      <span className="text-sm font-light text-brand-steel-blue">
-                        {String(item.value || '')}
-                      </span>
+                      <div className="text-sm font-light text-brand-steel-blue">
+                        {typeof item.value === 'string'
+                          ? item.value
+                          : item.value}
+                      </div>
                     </div>
                   </Card>
                 ))}
@@ -738,7 +816,11 @@ export default function GovernorateDetail() {
               {t('mainKpis')}
             </span>
             <div className="flex gap-4 ">
-              <EmblaCards data={kpis} />
+              {isLoadingKPIs ? (
+                <EmblaCards data={kpiSkeletons} />
+              ) : kpiCards.length > 0 ? (
+                <EmblaCards data={kpiCards} />
+              ) : null}
             </div>
           </div>
           {/* <div className="flex flex-col gap-2 pt-10 ">
