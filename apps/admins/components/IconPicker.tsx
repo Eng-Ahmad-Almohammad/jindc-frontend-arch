@@ -78,9 +78,9 @@ export default function IconPicker({
       {/* Icons Grid */}
       <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2 sm:gap-4 max-h-[calc(85vh-200px)] sm:max-h-[calc(80vh-200px)] md:max-h-[calc(75vh-200px)] lg:max-h-[calc(70vh-200px)] overflow-y-auto p-2 border rounded-md">
         {filteredIcons.map(([key]) => {
-          const Icon = (LucideIcons as unknown as Record<string, React.ElementType>)[
-            toComponentName(key)
-          ];
+          const Icon = (
+            LucideIcons as unknown as Record<string, React.ElementType>
+          )[toComponentName(key)];
           if (!Icon) return null;
 
           const isSelected = selected === key;

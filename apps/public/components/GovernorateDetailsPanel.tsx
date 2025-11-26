@@ -193,6 +193,7 @@ export function GovernorateDetailsPanel({
           <div className="mb-6 text-center">
             <div
               className="flex items-center justify-center border-b-3 border-neutral-aqua pb-7 gap-1 flex-wrap"
+              dir="ltr"
             >
               <NumberCounter
                 to={totalPopulationValue}

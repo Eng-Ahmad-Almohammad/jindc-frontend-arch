@@ -267,6 +267,15 @@ export default function SidebarMenu({
   };
 
   const handleMenuItemClick = (item: SidebarMenuItem) => {
+    // If sidebar is collapsed, directly navigate to the item's path
+    if (collapsed) {
+      if (item.onClick) {
+        item.onClick();
+      }
+      return;
+    }
+
+    // If sidebar is open, handle submenu or navigation
     if (item.hasSubmenu && item.submenuItems) {
       const isOpening = openSubmenu !== item.id;
       setOpenSubmenu(isOpening ? item.id : null);

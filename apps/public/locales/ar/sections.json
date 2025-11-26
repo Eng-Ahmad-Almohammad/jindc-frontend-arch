@@ -19,8 +19,10 @@
   "end": "انهاء",
   "createAPI": "انشاء استدعاء API",
   "selectCriteria": "اختر المعايير",
-  "Male":"ذكر",
-  "Female":"انثى",
-  "capital":"العاصمة",
-  "copy":"انسخ"
+  "Male": "ذكر",
+  "Female": "انثى",
+  "capital": "العاصمة",
+  "copy": "انسخ",
+  "mainTopics": "المواضيع الرئيسية",
+  "callCreatedAPI": "استدعاء API المنشأة"
 }

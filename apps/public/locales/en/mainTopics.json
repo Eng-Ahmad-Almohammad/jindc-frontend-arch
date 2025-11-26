@@ -6,5 +6,10 @@
   "qa": "Quality Standards",
   "calendar": "Calendar",
   "viewData": "View Details",
-  "noDataAvailable": "No data available"
+  "noDataAvailable": "No data available",
+  "topicsCount": "Main Topics",
+  "publishedDatasetsCount": "Published Datasets",
+  "lastTopicYear": "Last Update",
+  "governoratesCount": "Governorates",
+  "chooseTopic": "Choose a topic to explore"
 }

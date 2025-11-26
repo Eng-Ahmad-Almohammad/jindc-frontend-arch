@@ -1,16 +1,16 @@
 'use client';
 
-import { useEffect, useRef, useMemo } from 'react';
+import { useEffect, useRef, useMemo, useState } from 'react';
 import { useParams } from 'next/navigation';
 import * as echarts from 'echarts';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useTranslation } from 'react-i18next';
-import { Eye, X, Copy } from 'lucide-react';
+import { Eye, X, Copy, Plus } from 'lucide-react';
 import SearchInput from '@/components/SearchInput';
 import { Checkbox } from '@jindc/ui/components/checkbox';
 import { Label } from '@jindc/ui/components/label';
 import { useKPIs } from '@/lib/hooks/useKPIs';
-
+import { Input } from '@jindc/ui/components/input';
 import {
   Table,
   TableBody,
@@ -142,6 +142,7 @@ export default function SectionPage() {
   const sectionId = params.sectionId as string;
   const { i18n, t } = useTranslation('sections');
   const language = i18n.language as 'en' | 'ar';
+  const [isSaved, setIsSaved] = useState(false);
   const { data: section, isLoading } = useSection(
     topicId || null,
     sectionId || null
@@ -188,8 +189,8 @@ export default function SectionPage() {
     return sectionKpis.map((kpi) => {
       const label = language === 'ar' ? kpi.name_ar : kpi.name_en;
       const value = (kpi.value || kpi.last_value || 'N/A') as string;
-      const description =
-        language === 'ar' ? kpi.description_ar || '' : kpi.description_en || '';
+      // const description =
+      //   language === 'ar' ? kpi.description_ar || '' : kpi.description_en || '';
       // Use icon from API, fallback to deterministic icon if not provided
       const icon = kpi.icon || getKpiIcon(kpi.id);
 
@@ -211,7 +212,7 @@ export default function SectionPage() {
           selectedIcon={icon}
           label={label}
           value={value}
-          description={description}
+          // description={description}
           trend={trend}
         />
       );
@@ -489,6 +490,12 @@ export default function SectionPage() {
                 </BreadcrumbItem>
                 <BreadcrumbSeparator className="text-neutral-white" />
                 <BreadcrumbItem>
+                  <BreadcrumbLink className="text-neutral-white" href="/">
+                    {t('mainTopics')}
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator className="text-neutral-white" />
+                <BreadcrumbItem>
                   <BreadcrumbLink
                     className="text-neutral-white"
                     href={`/topics/${topicId}`}
@@ -703,7 +710,7 @@ export default function SectionPage() {
                                       >
                                         <DialogHeader className="flex flex-row h-[3rem] justify-between border-b border-neutral-border-grey">
                                           <DialogTitle className="text-2xl font-bold text-brand-steel-blue">
-                                            {t('viewDataset')}
+                                            {t('displayMetadata')}
                                           </DialogTitle>
                                           <DialogClose className="flex items-start justify-center cursor-pointer">
                                             <X className="h-6 w-6" />
@@ -833,7 +840,7 @@ export default function SectionPage() {
                                       >
                                         <DialogHeader className="flex flex-row h-[3rem] justify-between border-b border-neutral-border-grey">
                                           <DialogTitle className="text-2xl font-bold text-brand-steel-blue">
-                                            {t('displayMetadata')}
+                                            {t('createAPI')}
                                           </DialogTitle>
                                           <DialogClose className="flex items-start justify-center cursor-pointer">
                                             <X className="h-6 w-6" />
@@ -857,43 +864,73 @@ export default function SectionPage() {
                                             <h3 className="text-xl font-bold text-brand-steel-blue">
                                               {t('selectCriteria')}:
                                             </h3>
-                                            <DialogDescription className="text-base text-gray-700 leading-relaxed">
-                                              <div className="flex items-center gap-2 mb-2">
-                                                <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
-                                                <Label className="text-brand-steel-blue/80 text-lg font-medium">
-                                                  {t('Male')}
-                                                </Label>
+                                            <DialogDescription className="text-base text-gray-700 flex flex-col gap-8 leading-relaxed">
+                                              <div>
+                                                <div className="flex items-center gap-2 mb-2">
+                                                  <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
+                                                  <Label className="text-brand-steel-blue/80 text-lg font-medium">
+                                                    {t('Male')}
+                                                  </Label>
+                                                </div>
+                                                <div className="flex items-center gap-2 mb-2">
+                                                  <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
+                                                  <Label className="text-brand-steel-blue/80 text-lg font-medium">
+                                                    {t('Female')}
+                                                  </Label>
+                                                </div>
+                                                <div className="flex items-center gap-2 mb-2">
+                                                  <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
+                                                  <Label className="text-brand-steel-blue/80 text-lg font-medium">
+                                                    {t('capital')}
+                                                  </Label>
+                                                </div>
                                               </div>
-                                              <div className="flex items-center gap-2 mb-2">
-                                                <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
-                                                <Label className="text-brand-steel-blue/80 text-lg font-medium">
-                                                  {t('Female')}
-                                                </Label>
-                                              </div>
-                                              <div className="flex items-center gap-2 mb-2">
-                                                <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
-                                                <Label className="text-brand-steel-blue/80 text-lg font-medium">
-                                                  {t('capital')}
-                                                </Label>
-                                              </div>
+                                              {isSaved && (
+                                                <div className="flex relative  flex-col items-start gap-2 mb-2">
+                                                  <Label
+                                                    className={`absolute px-2 top-[-12px] bg-background text-brand-steel-blue/80 text-lg font-medium ${i18n.language === 'ar' ? 'right-4' : 'left-4'}`}
+                                                  >
+                                                    {t('callCreatedAPI')}
+                                                  </Label>
+                                                  <Input
+                                                    type="text"
+                                                    className="w-full h-14 border-2 border-brand-steel-blue/80"
+                                                    value={dataset.id}
+                                                  />
+                                                </div>
+                                              )}
                                             </DialogDescription>
                                           </div>
                                         </div>
 
                                         {/* Action Buttons */}
                                         <DialogFooter className="flex-row !justify-between gap-4 mt-6 pt-4 border-t border-gray-200">
-                                          <Button
-                                            variant="default"
-                                            className="bg-blue-600 hover:bg-blue-700 text-white"
-                                            onClick={() => {
-                                              navigator.clipboard.writeText(
-                                                dataset.id
-                                              );
-                                            }}
-                                          >
-                                            <Copy className="w-5 h-5 text-white" />
-                                            {t('copy')}
-                                          </Button>
+                                          {!isSaved && (
+                                            <Button
+                                              variant="default"
+                                              className="bg-neutral-aqua hover:bg-neutral-aqua/70 text-white"
+                                              onClick={() => {
+                                                setIsSaved(true);
+                                              }}
+                                            >
+                                              <Plus className="w-5 h-5 text-white" />
+                                              {t('new')}
+                                            </Button>
+                                          )}
+                                          {isSaved && (
+                                            <Button
+                                              variant="default"
+                                              className="bg-blue-600 hover:bg-blue-700 text-white"
+                                              onClick={() => {
+                                                navigator.clipboard.writeText(
+                                                  dataset.id
+                                                );
+                                              }}
+                                            >
+                                              <Copy className="w-5 h-5 text-white" />
+                                              {t('copy')}
+                                            </Button>
+                                          )}
                                         </DialogFooter>
                                       </DialogContent>
                                     </Dialog>

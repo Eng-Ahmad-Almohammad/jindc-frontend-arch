@@ -495,7 +495,7 @@ export default function MainTopicsPage() {
       updateFolderMutation.isPending;
 
     if (isMutating) {
-      showLoading({ spinnerClassName: 'text-brand-primary' });
+      showLoading({ spinnerClassName: 'text-brand-steel' });
       return () => {
         hideLoading();
       };
@@ -792,12 +792,12 @@ export default function MainTopicsPage() {
     <>
       <div className="w-full pb-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 bg-neutral-white px-6 py-9 rounded-[16px]">
-          <h1 className="text-[2rem] sm:text-3xl md:text-4xl font-bold text-brand-primary">
+          <h1 className="text-[2rem] sm:text-3xl md:text-4xl font-bold text-brand-steel">
             {t('title')}
           </h1>
           <Button
             onClick={() => setIsDialogOpen(true)}
-            className="bg-brand-primary hover:bg-brand-primary/70 text-neutral-white font-normal rounded-sm cursor-pointer"
+            className="bg-neutral-aqua hover:bg-neutral-aqua/70 text-neutral-white font-normal rounded-sm cursor-pointer"
           >
             <Plus size={20} />
             <span className="text-sm font-medium">{t('addMainTopic')}</span>

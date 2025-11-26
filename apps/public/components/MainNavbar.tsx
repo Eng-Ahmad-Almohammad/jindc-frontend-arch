@@ -36,19 +36,20 @@ export default function MainNavbar(): React.ReactElement {
       children: [
         {
           name: 'طلب بيانات احصائية',
+          path: '/underProcess',
         },
         {
           name: '  تحويل حساب الى باحث',
+          path: '/underProcess',
         },
       ],
     },
     platforms: {
       name: t('platforms'),
-      path: '/platforms',
+      path: '/underProcess',
       icon: null,
       children: null,
     },
-   
   };
 
   return (
@@ -87,9 +88,19 @@ export default function MainNavbar(): React.ReactElement {
                             {item.name}
                           </NavigationMenuTrigger>
                           <NavigationMenuContent>
-                            <ul className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
+                            <ul className="flex justify-between  gap-2 md:w-[400px] lg:w-[500px] ">
                               {item.children.map((child) => (
-                                <NavigationMenuLink  key={child.name}>
+                                <NavigationMenuLink
+                                  className="text-end w-full"
+                                  href={child.path}
+                                  onClick={(
+                                    e: React.MouseEvent<HTMLAnchorElement>
+                                  ) => {
+                                    e.preventDefault();
+                                    router.push(child.path);
+                                  }}
+                                  key={child.name}
+                                >
                                   {child.name}
                                 </NavigationMenuLink>
                               ))}

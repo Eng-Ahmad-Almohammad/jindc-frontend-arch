@@ -80,7 +80,7 @@ export default function MainTopicSectionListItem({
         'flex items-center justify-between px-4 py-2 rounded-full border text-brand-primary gap-3 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-primary/60 focus:ring-offset-2',
         isActive
           ? 'bg-brand-primary text-neutral-white border-brand-primary/50'
-          : 'bg-blue-100 border-blue-100 hover:bg-blue-200 cursor-pointer'
+          : 'bg-neutral-icon-bg10 border-neutral-aqua20 hover:bg-neutral-icon-bg10/80 cursor-pointer'
       )}
     >
       <div

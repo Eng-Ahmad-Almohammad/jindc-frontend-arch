@@ -29,14 +29,14 @@ export default function MainTopicCard({
   const baseClasses =
     'flex items-center justify-between px-4 py-3 rounded-lg border cursor-pointer transition-colors duration-200 h-[80px] flex-shrink-0';
   const activeClasses = isActive
-    ? 'bg-brand-primary border-brand-primary text-neutral-white'
-    : 'hover:bg-neutral-light-grey bg-blue-50 border-blue-50 text-neutral-rich-black';
+    ? 'bg-neutral-aqua border-neutral-aqua text-neutral-white'
+    : 'hover:bg-neutral-light-grey bg-neutral-icon-bg10 border-neutral-aqua20 text-neutral-rich-black';
 
   const countColor = isActive ? 'text-neutral-white' : 'text-brand-primary';
   const deleteIconColor = isActive
     ? 'text-neutral-white'
     : 'text-brand-primary-danger';
-  const editIconColor = isActive ? 'text-neutral-white' : 'text-brand-primary';
+  const editIconColor = isActive ? 'text-neutral-white' : 'text-neutral-aqua';
 
   // Helper function to truncate text to 15 characters
   const truncateText = (text: string, maxLength: number = 15): string => {

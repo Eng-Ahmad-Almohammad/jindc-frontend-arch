@@ -1,21 +1,29 @@
 import { Search } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { cn } from '@jindc/ui/lib/utils';
 
 export default function SearchInput({
   placeholder,
   showIcon,
   showButton = false,
   ButtonText,
+  className,
 }: {
   placeholder: string;
   showIcon?: boolean;
   showButton?: boolean;
   ButtonText?: string;
+  className?: string;
 }) {
   const { i18n } = useTranslation('homepage');
   const language = i18n.language as unknown as 'en' | 'ar';
   return (
-    <div className="relative flex border-2 border-gray-200 rounded-full focus:outline-none focus:border-blue-500 bg-white">
+    <div
+      className={cn(
+        `relative flex border-2 border-gray-200 rounded-full focus:outline-none focus:border-blue-500 bg-white`,
+        className
+      )}
+    >
       {showIcon && (
         <Search
           className={`absolute ${language === 'ar' ? 'right-4' : 'left-4'} top-1/2 transform -translate-y-1/2 w-5 h-5 text-neutral-aqua`}
@@ -30,7 +38,7 @@ export default function SearchInput({
 
       {showButton && (
         <button
-          className={`  bg-neutral-aqua text-white m-1 px-8 py-2 rounded-full text-sm font-light`}
+          className={`  bg-neutral-aqua text-white m-2 px-8 py-2 rounded-full text-md font-light`}
         >
           {ButtonText}
         </button>

@@ -8,10 +8,10 @@ export default function AdminDashboard() {
     <div className="w-full">
       {/* Dashboard Header Card */}
       <div className="bg-white rounded-lg shadow-md p-4 sm:p-6 md:p-8 lg:p-10">
-        <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-blue-950 mb-1 sm:mb-2">
+        <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-brand-steel mb-1 sm:mb-2">
           {t('dashboard.title')}
         </h1>
-        <p className="text-xs sm:text-sm md:text-base text-gray-600">
+        <p className="text-xs sm:text-sm md:text-base text-brand-steel/50">
           {t('dashboard.welcome', { name: 'محمد' })}
         </p>
       </div>

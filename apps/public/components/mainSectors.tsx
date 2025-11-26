@@ -96,7 +96,7 @@ export default function MainSectors({
             }}
             className="inline-flex items-center justify-center  gap-2 rounded-lg bg-neutral-aqua px-6 py-1 text-white font-light shadow-md  focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-neutral-aqua group-hover:bg-neutral-aqua/70"
           >
-            <span className="text-xl">→</span> {t('viewData')}
+            {t('viewData')}
           </button>
         </div>
       </div>

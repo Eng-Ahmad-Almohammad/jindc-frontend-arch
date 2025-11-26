@@ -6,6 +6,7 @@ import type { Topic } from '@/lib/types/topic';
 import { useTranslation } from 'react-i18next';
 import { Skeleton } from '@jindc/ui/components/skeleton';
 import MainSectors from '@/components/mainSectors';
+import { useStatistics } from '@/lib/hooks/useStatistics';
 import {
   Breadcrumb,
   BreadcrumbSeparator,
@@ -18,7 +19,7 @@ export default function MainTopicsPage() {
   const { i18n, t } = useTranslation('mainTopics');
   const language = i18n.language as 'en' | 'ar';
   const { data: topics, isLoading } = useTopics();
-
+  const { data: statistics, isLoading: isLoadingStatistics } = useStatistics();
   const mainTopics: Topic[] = (topics || []).map((topic: Topic) => {
     const name = language === 'ar' ? topic.name_ar : topic.name_en;
     const apiURL = process.env.NEXT_PUBLIC_BASE_BACKEND_API;
@@ -38,30 +39,30 @@ export default function MainTopicsPage() {
   });
   const mainData = [
     {
-      name: 'مواضيع رئيسية',
+      name: t('topicsCount'),
       icon: (
         <Image src="/mainTopic.png" alt="Main Topic" width={36} height={36} />
       ),
-      value: '14',
+      value: statistics?.topics_count || 0,
     },
     {
-      name: 'تقاير الاحصاء',
+      name: t('publishedDatasetsCount'),
       icon: (
         <ChartLine width={36} height={36} color="#22C55E" strokeWidth={1.5} />
       ),
-      value: '2000',
+      value: statistics?.published_datasets_count || 0,
     },
     {
-      name: 'اخر تحديث',
+      name: t('lastTopicYear'),
       icon: <Settings width={36} height={36} color="#F97316" strokeWidth={2} />,
-      value: '2024',
+      value: statistics?.last_topic_year || 0,
     },
     {
-      name: 'محافظة ',
+      name: t('governoratesCount'),
       icon: (
         <Building2 width={36} height={36} color="#F07070" strokeWidth={2} />
       ),
-      value: '12',
+      value: statistics?.governorates_count || 0,
     },
   ];
 
@@ -89,25 +90,37 @@ export default function MainTopicsPage() {
               height={35}
             />
             <span className="text-4xl font-bold text-brand-steel">
-              المواضيع الرئيسية
+              {t('mainTopics')}
             </span>
           </div>
           <div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
-              {mainData.map((item) => (
-                <div
-                  key={item.name}
-                  className="flex flex-col items-center justify-center gap-4 bg-white rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.05)] p-10 text-center transition-transform duration-200 hover:shadow-lg hover:-translate-y-0.5"
-                >
-                  {item.icon}
-                  <div className="text-sm font-medium text-neutral-dark-neutral ">
-                    {item.name}
-                  </div>
-                  <div className="text-3xl font-semibold text-neutral-dark-black ">
-                    {item.value}
-                  </div>
-                </div>
-              ))}
+              {isLoadingStatistics
+                ? // Skeleton loading state
+                  Array.from({ length: 4 }).map((_, index) => (
+                    <div
+                      key={index}
+                      className="flex flex-col items-center justify-center gap-4 bg-white rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.05)] p-10 text-center"
+                    >
+                      <Skeleton className="w-9 h-9 rounded-full" />
+                      <Skeleton className="h-4 w-24" />
+                      <Skeleton className="h-8 w-16" />
+                    </div>
+                  ))
+                : mainData.map((item) => (
+                    <div
+                      key={item.name}
+                      className="flex flex-col items-center justify-center gap-4 bg-white rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.05)] p-10 text-center transition-transform duration-200 hover:shadow-lg hover:-translate-y-0.5"
+                    >
+                      {item.icon}
+                      <div className="text-sm font-medium text-neutral-dark-neutral ">
+                        {item.name}
+                      </div>
+                      <div className="text-3xl font-semibold text-neutral-dark-black ">
+                        {item.value}
+                      </div>
+                    </div>
+                  ))}
             </div>
           </div>
         </div>
@@ -115,7 +128,7 @@ export default function MainTopicsPage() {
           <div className="pt-10">
             <span className="text-3xl font-bold text-brand-steel ">
               {' '}
-              اختر موضوعا لاستكشافه
+              {t('chooseTopic')}
             </span>
           </div>
           <div className="flex flex-wrap justify-center gap-6 w-full">
