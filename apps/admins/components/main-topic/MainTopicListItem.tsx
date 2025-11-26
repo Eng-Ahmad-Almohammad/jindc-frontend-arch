@@ -74,7 +74,7 @@ export default function MainTopicListItem({
       className={cn(
         'flex items-center justify-between px-4 py-3 rounded-lg border text-neutral-rich-black gap-3 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-primary/60 focus:ring-offset-2 min-w-[200px]',
         isActive
-          ? 'bg-blue-100 border-brand-primary/50'
+          ? 'bg-neutral-icon-bg10 border-neutral-aqua20'
           : 'bg-blue-50 border-blue-50 hover:bg-blue-100/80',
         onSelect ? 'cursor-pointer' : ''
       )}

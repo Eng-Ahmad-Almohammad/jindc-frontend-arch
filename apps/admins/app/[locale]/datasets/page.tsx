@@ -506,7 +506,7 @@ export default function DatasetsPage(): React.ReactElement {
               />
             ) : (
               <div className="flex min-h-[420px] flex-col items-center justify-center gap-6 rounded-[24px] border border-neutral-light-silver bg-neutral-white p-10 text-center shadow-md">
-                <div className="flex h-[144px] w-[144px] items-center justify-center rounded-full bg-blue-100 text-brand-primary">
+                <div className="flex h-[144px] w-[144px] items-center justify-center rounded-full bg-neutral-icon-bg10 text-neutral-aqua">
                   <Table size={64} strokeWidth={1.6} />
                 </div>
                 <div className="flex max-w-[420px] flex-col gap-2 text-center text-neutral-dark-neutral">

@@ -460,7 +460,7 @@ export default function MainTopicDetailsPanel({
             </Tooltip>
             <Badge
               variant="secondary"
-              className="bg-purple-100 text-purple-700 border-purple-200 font-light"
+              className="bg-neutral-icon-bg10 text-neutral-aqua border-neutral-aqua20 font-light"
             >
               {t('mainTopic')}
             </Badge>

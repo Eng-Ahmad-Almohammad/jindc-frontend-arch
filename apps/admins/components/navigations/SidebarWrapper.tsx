@@ -15,23 +15,23 @@ export default function SidebarWrapper(): React.ReactElement {
     {
       id: 'home',
       label: t('home'),
-      icon: '/file.svg',
+      icon: '/home.svg',
       onClick: () => router.push('/'),
       showBorder: true,
     },
     {
       id: 'main-topics',
       label: t('sidebar.topics'),
-      icon: '/file.svg',
+      icon: '/list.svg',
       onClick: () => router.push('/main-topics'),
-      showBorder: false,
+      showBorder: true,
     },
     {
       id: 'datasets',
       label: t('sidebar.datasets'),
       icon: '/file.svg',
       onClick: () => router.push('/datasets'),
-      showBorder: false,
+      showBorder: true,
     },
   ];
 
