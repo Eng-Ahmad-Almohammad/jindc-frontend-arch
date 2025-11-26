@@ -61,7 +61,6 @@ export default function Home() {
   const language = i18n.language as 'en' | 'ar';
   const { data: topics, isLoading: isLoadingTopics } = useTopics();
   const { data: kpis, isLoading: isLoadingKPIs } = useKPIs('main');
-
   // Memoize mainTopics to prevent infinite rerenders
   // This ensures the array is only recreated when topics or language actually change
   const mainTopics: Topic[] = useMemo(() => {
@@ -124,8 +123,8 @@ export default function Home() {
     return kpis.map((kpi) => {
       const label = language === 'ar' ? kpi.name_ar : kpi.name_en;
       const value = (kpi.value || kpi.last_value || 'N/A') as string;
-      const description =
-        language === 'ar' ? kpi.description_ar || '' : kpi.description_en || '';
+      // const description =
+      //   language === 'ar' ? kpi.description_ar || '' : kpi.description_en || '';
       // Use icon from API, fallback to deterministic icon if not provided
       const icon = kpi.icon || getKpiIcon(kpi.id);
 
@@ -147,13 +146,12 @@ export default function Home() {
           selectedIcon={icon}
           label={label}
           value={value}
-          description={description}
+          // description={description}
           trend={trend}
         />
       );
     });
   }, [kpis, language]);
-
   // Create skeleton loaders for KPIs
   const kpiSkeletons = useMemo(
     () =>

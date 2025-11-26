@@ -88,9 +88,10 @@ export default function MainNavbar(): React.ReactElement {
                             {item.name}
                           </NavigationMenuTrigger>
                           <NavigationMenuContent>
-                            <ul className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
+                            <ul className="flex justify-between  gap-2 md:w-[400px] lg:w-[500px] ">
                               {item.children.map((child) => (
                                 <NavigationMenuLink
+                                  className="text-end w-full"
                                   href={child.path}
                                   onClick={(
                                     e: React.MouseEvent<HTMLAnchorElement>

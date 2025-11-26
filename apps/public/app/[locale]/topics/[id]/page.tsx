@@ -74,8 +74,8 @@ export default function ViewTopicPage() {
     return topicKpis.map((kpi) => {
       const label = language === 'ar' ? kpi.name_ar : kpi.name_en;
       const value = (kpi.value || kpi.last_value || 'N/A') as string;
-      const description =
-        language === 'ar' ? kpi.description_ar || '' : kpi.description_en || '';
+      // const description =
+      //   language === 'ar' ? kpi.description_ar || '' : kpi.description_en || '';
       // Use icon from API, fallback to deterministic icon if not provided
       const icon = kpi.icon || getKpiIcon(kpi.id);
 
@@ -97,14 +97,13 @@ export default function ViewTopicPage() {
           selectedIcon={icon}
           label={label}
           value={value}
-          description={description}
+          // description={description}
           trend={trend}
         />
       );
     });
   }, [topicKpis, language]);
 
- 
   return (
     <div className="min-h-screen w-[90%] py-15 mx-auto">
       <Breadcrumb className="relative top-[-20px]">

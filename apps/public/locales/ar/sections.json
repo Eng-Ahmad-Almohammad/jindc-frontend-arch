@@ -23,5 +23,6 @@
   "Female": "انثى",
   "capital": "العاصمة",
   "copy": "انسخ",
-  "mainTopics": "المواضيع الرئيسية"
+  "mainTopics": "المواضيع الرئيسية",
+  "callCreatedAPI": "استدعاء API المنشأة"
 }
