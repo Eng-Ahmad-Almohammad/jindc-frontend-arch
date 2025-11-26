@@ -37,11 +37,6 @@ const getTraditionalArabicMonth = (monthIndex: number): string => {
 };
 
 export function PopulationClockPanel({
-  // totalPopulation,
-  // malePopulation,
-  // femalePopulation,
-  // malePercentage,
-  // femalePercentage,
   currentMonth,
   currentYear,
   currentDate,
@@ -132,9 +127,6 @@ export function PopulationClockPanel({
       ? format(selectedDate, 'MMMM', { locale })
       : format(new Date(), 'MMMM', { locale });
   }, [selectedDate, isValidDate, i18n, locale]);
-  const displayDay = isValidDate
-    ? format(selectedDate, 'EEEE', { locale })
-    : format(new Date(), 'EEEE', { locale });
   const displayDate = isValidDate
     ? getDate(selectedDate)
     : new Date().getDate();
@@ -245,6 +237,7 @@ export function PopulationClockPanel({
         z: 0,
         color: 'var(--color-brand-blue)',
         value: maleValue,
+        thickness: 10,
       },
       {
         name: i18n.language === 'ar' ? 'الإناث' : 'Female',
@@ -252,6 +245,7 @@ export function PopulationClockPanel({
         z: 0,
         color: 'var(--color-neutral-aqua)',
         value: femaleValue,
+        thickness: 80,
       },
     ];
   }, [selectedDate, isValidDate, i18n, totalPopulationValue]);
@@ -351,7 +345,7 @@ export function PopulationClockPanel({
             <ChevronUp width={16} height={16} className="text-white" />
           </button>
           <span className="font-semibold font-english text-gray-700 text-base">
-            {displayDay} {displayDate}
+            {displayDate}
           </span>
           <button
             onClick={handleDayDown}

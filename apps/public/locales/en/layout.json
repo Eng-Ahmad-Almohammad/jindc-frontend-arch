@@ -55,5 +55,8 @@
     "serverErrorMessage": "An internal server error occurred. Please try again later.",
     "noPermissionTitle": "Access Denied",
     "noPermissionMessage": "You do not have permission to perform this action."
-  }
+  },
+  "underProcess": "This page is under development currently ",
+  "soon": "It will be launched soon",
+  "backHome": "Back to Home"
 }

@@ -15,13 +15,13 @@ export default function FlexmonsterPage() {
   const { data: datasets } = useDatasetData(datasetsId);
 
   return (
-    <div>
+    <div dir="ltr" className="w-[95%] m-auto ">
       <FlexmonsterPivot
         toolbar={true}
-        
+        licenseKey="Z79S-XB4A65-5G1A0M-344K46"
         report={{
           dataSource: {
-            data: datasets || [],
+            data: datasets,
           },
         }}
         width="100%"

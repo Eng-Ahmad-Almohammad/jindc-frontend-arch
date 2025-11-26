@@ -7,5 +7,10 @@
   "calendar": "الرزنامة",
   "viewData": "عرض التفاصيل",
   "homepage": "الرئيسية",
-  "noDataAvailable": "لا توجد بيانات متاحة"
+  "noDataAvailable": "لا توجد بيانات متاحة",
+  "topicsCount": "مواضيع رئيسية",
+  "publishedDatasetsCount": "تقاير الاحصاء",
+  "lastTopicYear": "اخر تحديث",
+  "governoratesCount": "محافظة ",
+  "chooseTopic": "اختر موضوعا لاستكشافه"
 }

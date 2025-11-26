@@ -22,5 +22,6 @@
   "Male": "Male",
   "Female": "Female",
   "capital": "Capital",
-  "copy": "Copy"
+    "copy": "Copy",
+    "mainTopics": "Main Topics"
 }

@@ -249,9 +249,9 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       {/* Header Section */}
-      <header className="py-4 px-4 sm:py-5 sm:px-6 bg-gradient-to-r from-brand-blue to-neutral-aqua">
+      <header className="py-4 px-4 sm:py-5 sm:px-6 ">
         <div className="max-w-2xl flex flex-col gap-3 mx-auto">
-          <h1 className="text-2xl sm:text-3xl font-medium mx-auto text-white mb-2">
+          <h1 className="text-2xl sm:text-3xl font-medium mx-auto text-brand-primary-royal-blue mb-2">
             {t('welcome')}
           </h1>
           {/* Search Bar */}
@@ -260,6 +260,7 @@ export default function Home() {
             showButton={true}
             showIcon={true}
             ButtonText={t('search')}
+            className="shadow-xl"
           />
         </div>
       </header>

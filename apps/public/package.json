@@ -17,9 +17,9 @@
     "@amcharts/amcharts5": "^5.14.2",
     "@jindc/ui": "workspace:*",
     "echarts": "6.0.0",
-    "flexmonster": "latest",
+    "flexmonster": "2.9.117",
     "highcharts-react-official": "^3.2.3",
-    "react-flexmonster": "latest"
+    "react-flexmonster": "2.9.117"
   },
   "devDependencies": {
     "@jindc/eslint-config": "workspace:*",

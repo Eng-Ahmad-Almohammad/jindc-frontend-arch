@@ -16,6 +16,7 @@ export default function Donut3DChart({
     z: number;
     color: string;
     value: string;
+    thickness: number;
   }>;
 }) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -54,22 +55,19 @@ export default function Donut3DChart({
         backgroundColor: 'transparent',
         options3d: {
           enabled: true,
-          alpha: 50,
+          alpha: 60,
           beta: 0,
           depth: 55,
           viewDistance: 25,
         },
       },
-      title: {
-        text: '',
-      },
-      subtitle: {
-        text: '',
-      },
+
+      title: { text: '' },
+      subtitle: { text: '' },
       plotOptions: {
         pie: {
           innerSize: 140,
-          depth: 57,
+          depth: 55,
 
           dataLabels: {
             enabled: true,
@@ -80,12 +78,12 @@ export default function Donut3DChart({
               color: '#1e40af',
             },
             format: `
-              <div style="text-align:center;">
-                <span>{point.name}</span>
-                <div style="border-top:1px solid #ccc; margin:2px 0;"></div>
-                <span style="font-size:12px">{point.y}</span>
-              </div>
-            `,
+          <div style="text-align:center;">
+            <span>{point.name}</span>
+            <div style="border-top:1px solid #ccc; margin:2px 0;"></div>
+            <span style="font-size:12px">{point.y}</span>
+          </div>
+        `,
             distance: 30,
           },
         },
@@ -94,14 +92,16 @@ export default function Donut3DChart({
         {
           type: 'pie',
           name: 'Medals',
+          size: '65%',
+          center: ['50%', '50%'],
+
           data: data.map((item) => ({
             name: item.name,
             y: item.y,
             color: item.color,
             value: item.value,
+
           })),
-          size: '65%', // حجم الدائرة داخل الرسم
-          center: ['50%', '50%'],
         },
       ],
       credits: { enabled: false },

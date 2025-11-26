@@ -489,6 +489,12 @@ export default function SectionPage() {
                 </BreadcrumbItem>
                 <BreadcrumbSeparator className="text-neutral-white" />
                 <BreadcrumbItem>
+                  <BreadcrumbLink className="text-neutral-white" href="/">
+                    {t('mainTopics')}
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator className="text-neutral-white" />
+                <BreadcrumbItem>
                   <BreadcrumbLink
                     className="text-neutral-white"
                     href={`/topics/${topicId}`}
@@ -703,7 +709,7 @@ export default function SectionPage() {
                                       >
                                         <DialogHeader className="flex flex-row h-[3rem] justify-between border-b border-neutral-border-grey">
                                           <DialogTitle className="text-2xl font-bold text-brand-steel-blue">
-                                            {t('viewDataset')}
+                                            {t('displayMetadata')}
                                           </DialogTitle>
                                           <DialogClose className="flex items-start justify-center cursor-pointer">
                                             <X className="h-6 w-6" />
