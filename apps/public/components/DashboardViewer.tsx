@@ -2,14 +2,15 @@
 
 import { useEffect, useState } from 'react';
 import { embedDashboard } from '@superset-ui/embedded-sdk';
-import { useGuestToken } from '../lib/hooks/use-dashboards';
-import { PublishedDashboard } from '../lib/types/dashboard';
+import { useSupersetEmbedToken } from '../lib/hooks/use-dashboards';
+import { SupersetDashboard } from '../lib/types/dashboard';
 import { Card, CardContent } from '@jindc/ui/components/card';
 import { Button } from '@jindc/ui/components/button';
 import { ArrowLeft, RefreshCw, AlertCircle } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface DashboardViewerProps {
-  dashboard: PublishedDashboard;
+  dashboard: SupersetDashboard;
   onBack: () => void;
 }
 
@@ -18,6 +19,8 @@ export default function DashboardViewer({
   onBack,
 }: DashboardViewerProps) {
   console.log('DashboardViewer dashboard:', dashboard);
+  const { i18n } = useTranslation('common');
+  const language = i18n.language as 'en' | 'ar';
   const [isEmbedding, setIsEmbedding] = useState(false);
   const [embedError, setEmbedError] = useState<string | null>(null);
 
@@ -26,7 +29,7 @@ export default function DashboardViewer({
     isLoading: tokenLoading,
     error: tokenError,
     refetch: refetchToken,
-  } = useGuestToken(dashboard.superset_id);
+  } = useSupersetEmbedToken(dashboard.id);
 
   const embedSupersetDashboard = async () => {
     if (!tokenData) return;
@@ -35,8 +38,11 @@ export default function DashboardViewer({
       setIsEmbedding(true);
       setEmbedError(null);
 
+      // Use dashboard_id from token response as embed_uuid
+      const embedUuid = tokenData.dashboard_id;
+
       await embedDashboard({
-        id: dashboard.embed_uuid,
+        id: embedUuid,
         supersetDomain: process.env.NEXT_PUBLIC_BASE_SUPERSET_API || '',
         mountPoint: document.getElementById('superset-dashboard-container')!,
         fetchGuestToken: async () => {
@@ -44,7 +50,7 @@ export default function DashboardViewer({
         },
         dashboardUiConfig: {
           hideTitle: true,
-          filters: { expanded: true },
+          filters: { expanded: false },
         },
         iframeSandboxExtras: [
           'allow-top-navigation',
@@ -156,7 +162,7 @@ export default function DashboardViewer({
           </Button>
           <div>
             <h1 className="text-xl font-semibold text-gray-900">
-              {dashboard.title}
+              {language === 'ar' ? dashboard.name_ar : dashboard.name_en}
             </h1>
             <p className="text-sm text-gray-600">Published Dashboard</p>
           </div>

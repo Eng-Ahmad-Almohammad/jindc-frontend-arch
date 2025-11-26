@@ -1,7 +1,7 @@
 'use client';
 
-import { usePublishedDashboards } from '../lib/hooks/use-dashboards';
-import { PublishedDashboard } from '../lib/types/dashboard';
+import { useSupersetDashboards } from '../lib/hooks/use-dashboards';
+import { SupersetDashboard } from '../lib/types/dashboard';
 import { DataTable } from './DataTable';
 import { Button } from '@jindc/ui/components/button';
 import { Eye, Calendar } from 'lucide-react';
@@ -9,19 +9,20 @@ import { useTranslation } from 'react-i18next';
 import { CellContext, ColumnDef } from '@tanstack/react-table';
 
 interface DashboardListProps {
-  onDashboardClick: (dashboard: PublishedDashboard) => void;
+  onDashboardClick: (dashboard: SupersetDashboard) => void;
 }
 
 export default function DashboardList({
   onDashboardClick,
 }: DashboardListProps) {
-  const { t } = useTranslation('common');
+  const { t, i18n } = useTranslation('common');
+  const language = i18n.language as 'en' | 'ar';
   const {
     data: dashboards,
     isLoading,
     error,
     refetch,
-  } = usePublishedDashboards();
+  } = useSupersetDashboards();
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString('en-US', {
@@ -31,27 +32,28 @@ export default function DashboardList({
     });
   };
 
-  const columns: ColumnDef<PublishedDashboard>[] = [
+  const columns: ColumnDef<SupersetDashboard>[] = [
     {
-      accessorKey: 'title',
+      accessorKey: 'name',
       header: t('Title'),
-      cell: (ctx: CellContext<PublishedDashboard, unknown>) => (
-        <div className="font-medium text-lg">{ctx.row.original.title}</div>
-      ),
+      cell: (ctx: CellContext<SupersetDashboard, unknown>) => {
+        const name = language === 'ar' ? ctx.row.original.name_ar : ctx.row.original.name_en;
+        return <div className="font-medium text-lg">{name}</div>;
+      },
     },
     {
-      accessorKey: 'uuid',
+      accessorKey: 'id',
       header: t('Dashboard ID'),
-      cell: (ctx: CellContext<PublishedDashboard, unknown>) => (
+      cell: (ctx: CellContext<SupersetDashboard, unknown>) => (
         <div className="font-mono text-sm text-gray-600">
-          {ctx.row.original.uuid}
+          {ctx.row.original.id}
         </div>
       ),
     },
     {
       accessorKey: 'created_at',
       header: t('Created'),
-      cell: (ctx: CellContext<PublishedDashboard, unknown>) => {
+      cell: (ctx: CellContext<SupersetDashboard, unknown>) => {
         const createdAt = ctx.row.original.created_at;
         return (
           <div className="flex items-center gap-2 text-sm text-gray-600">
@@ -62,19 +64,19 @@ export default function DashboardList({
       },
     },
     {
-      accessorKey: 'is_active',
+      accessorKey: 'is_published',
       header: t('Status'),
-      cell: (ctx: CellContext<PublishedDashboard, unknown>) => {
-        const isActive = ctx.row.original.is_active;
+      cell: (ctx: CellContext<SupersetDashboard, unknown>) => {
+        const isPublished = ctx.row.original.is_published;
         return (
           <span
             className={`px-2 py-1 rounded-full text-xs font-medium ${
-              isActive
+              isPublished
                 ? 'bg-green-100 text-green-800'
                 : 'bg-gray-100 text-gray-800'
             }`}
           >
-            {isActive ? t('Active') : t('Inactive')}
+            {isPublished ? t('Published') : t('Unpublished')}
           </span>
         );
       },
@@ -82,7 +84,7 @@ export default function DashboardList({
     {
       accessorKey: 'action',
       header: t('Action'),
-      cell: (ctx: CellContext<PublishedDashboard, unknown>) => (
+      cell: (ctx: CellContext<SupersetDashboard, unknown>) => (
         <Button
           onClick={() => onDashboardClick(ctx.row.original)}
           className="bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-2"

@@ -3,8 +3,10 @@
 import { useQuery } from '@tanstack/react-query';
 import {
   getPublishedDashboards,
+  getSupersetDashboards,
   getPublishedDashboard,
   generateGuestToken,
+  generateSupersetEmbedToken,
   DashboardApiError,
 } from '../actions/dashboard-actions';
 
@@ -54,11 +56,43 @@ export function usePublishedDashboard(
   });
 }
 
+export function useSupersetDashboards() {
+  return useQuery({
+    queryKey: [...dashboardKeys.all, 'superset-list'],
+    queryFn: getSupersetDashboards,
+    staleTime: 5 * 60 * 1000, // 5 minutes
+    retry: (failureCount, error) => {
+      if (error instanceof DashboardApiError && error.status === 404) {
+        return false;
+      }
+      return failureCount < 3;
+    },
+  });
+}
+
 export function useGuestToken(supersetId: string, enabled: boolean = true) {
   return useQuery({
     queryKey: dashboardKeys.guestToken(supersetId),
     queryFn: () => generateGuestToken(supersetId),
     enabled: enabled && !!supersetId,
+    staleTime: 4 * 60 * 1000, // 4 minutes (tokens expire in 5 minutes)
+    retry: (failureCount, error) => {
+      if (error instanceof DashboardApiError && error.status === 404) {
+        return false;
+      }
+      return failureCount < 3;
+    },
+  });
+}
+
+export function useSupersetEmbedToken(
+  dashboardId: string,
+  enabled: boolean = true
+) {
+  return useQuery({
+    queryKey: [...dashboardKeys.guestTokens(), 'superset', dashboardId],
+    queryFn: () => generateSupersetEmbedToken(dashboardId),
+    enabled: enabled && !!dashboardId,
     staleTime: 4 * 60 * 1000, // 4 minutes (tokens expire in 5 minutes)
     retry: (failureCount, error) => {
       if (error instanceof DashboardApiError && error.status === 404) {

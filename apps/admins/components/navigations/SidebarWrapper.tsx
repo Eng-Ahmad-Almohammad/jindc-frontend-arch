@@ -33,6 +33,13 @@ export default function SidebarWrapper(): React.ReactElement {
       onClick: () => router.push('/datasets'),
       showBorder: true,
     },
+    {
+      id: 'dashboards',
+      label: t('sidebar.dashboards'),
+      icon: '/file.svg',
+      onClick: () => router.push('/dashboards'),
+      showBorder: false,
+    },
   ];
 
   return (

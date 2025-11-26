@@ -17,6 +17,26 @@ export interface SupersetGuestToken {
   dashboard_id: string; // Dashboard UUID (e.g., "2604c0b1-17c2-43b5-945a-016d02769c6e")
 }
 
+export interface SupersetDashboard {
+  id: string; // Dashboard ID (e.g., "01KAWYJQKWV6RGR1FMN2HT7W26")
+  name_en: string; // English name
+  name_ar: string; // Arabic name
+  description_en: string; // English description
+  description_ar: string; // Arabic description
+  superset_dashboard_id: string; // Superset dashboard ID (e.g., "11")
+  is_published: boolean; // Whether dashboard is published
+  entity_type: string; // Entity type (e.g., "main", "topic")
+  entity_id: string; // Entity ID
+  entity_info: {
+    id: string;
+    type: string;
+    name_en?: string;
+    name_ar?: string;
+  };
+  created_at: string; // ISO datetime
+  updated_at: string; // ISO datetime
+}
+
 export interface ApiError {
   field_name?: string[];
   detail?: string;

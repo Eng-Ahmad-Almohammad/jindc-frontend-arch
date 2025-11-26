@@ -1,0 +1,134 @@
+{
+  "title": "Dashboards",
+  "emptyState": {
+    "title": "No Dashboards Found",
+    "subtitle": "There are no dashboards available.",
+    "subtitleUnpublished": "There are no unpublished dashboards available.",
+    "subtitlePublished": "There are no published dashboards available.",
+    "cta": "Add Dashboard"
+  },
+  "tabs": {
+    "unpublished": "Unpublished dashboards",
+    "published": "Published dashboards"
+  },
+  "overview": {
+    "headingUnpublished": "Unpublished Dashboards",
+    "headingPublished": "Published Dashboards",
+    "description": "Review draft dashboards and publish them for the public portal."
+  },
+  "filters": {
+    "global": {
+      "title": "Search Dashboards",
+      "description": "Search for dashboards by name or description",
+      "placeholder": "Search dashboards..."
+    }
+  },
+  "list": {
+    "heading": "Dashboards",
+    "totalLabel": "Total: {{count}}",
+    "entityType": "Type",
+    "displayPlace": "Display Place",
+    "placeTypes": {
+      "mainPage": "Main Page",
+      "governorate": "Governorate",
+      "topic": "Topic",
+      "section": "Section",
+      "folder": "Folder"
+    },
+    "actions": {
+      "publish": "Publish",
+      "unpublish": "Cancel publish",
+      "more": "More actions",
+      "edit": "Edit",
+      "delete": "Delete"
+    }
+  },
+  "confirmPublishTitle": "Publish Dashboard",
+  "confirmPublishMessage": "Are you sure you want to publish this dashboard? It will become visible to the public.",
+  "confirmUnpublishTitle": "Unpublish Dashboard",
+  "confirmUnpublishMessage": "Are you sure you want to unpublish this dashboard? It will no longer be visible to the public.",
+  "updateSuccessTitle": "Dashboard Updated",
+  "updateSuccessMessage": "The dashboard has been updated successfully.",
+  "cancel": "Cancel",
+  "dialog": {
+    "title": "Add Dashboard",
+    "steps": {
+      "selectDashboard": "Select Dashboard",
+      "selectPlace": "Select Place",
+      "dashboardInfo": "Dashboard Info"
+    },
+    "placeStep": {
+      "mainPage": "Main Page",
+      "governorate": "Provinces",
+      "topics": "Main Topics",
+      "selectMainPage": "Select Main Page",
+      "selectGovernorate": "Select a Governorate",
+      "selectTopic": "Select a Topic",
+      "selectSection": "Select a Section",
+      "selectFolder": "Select a Folder",
+      "loading": "Loading...",
+      "error": "Error loading data",
+      "searchPlaceholder": "Search...",
+      "clearSearch": "Clear"
+    },
+    "infoStep": {
+      "nameEn": "Name (English)",
+      "nameAr": "Name (Arabic)",
+      "descEn": "Description (English)",
+      "descAr": "Description (Arabic)",
+      "nameEnPlaceholder": "Enter name in English",
+      "nameArPlaceholder": "Enter name in Arabic",
+      "descEnPlaceholder": "Enter description in English",
+      "descArPlaceholder": "Enter description in Arabic"
+    },
+    "searchPlaceholder": "Search dashboards…",
+    "clearSearch": "Clear",
+    "noResults": "No dashboards match your search.",
+    "actions": {
+      "cancel": "Cancel",
+      "next": "Next",
+      "previous": "Previous",
+      "confirm": "Confirm"
+    }
+  },
+  "editDialog": {
+    "title": "Edit Dashboard",
+    "nameEn": "Name (English)",
+    "nameAr": "Name (Arabic)",
+    "descEn": "Description (English)",
+    "descAr": "Description (Arabic)",
+    "nameEnPlaceholder": "Enter name in English",
+    "nameArPlaceholder": "Enter name in Arabic",
+    "descEnPlaceholder": "Enter description in English",
+    "descArPlaceholder": "Enter description in Arabic",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "deleteDialog": {
+    "title": "Delete Dashboard",
+    "message": "Are you sure you want to delete this dashboard? This action will permanently delete the dashboard and related data. This action cannot be undone.",
+    "confirm": "Delete",
+    "cancel": "Cancel",
+    "deleting": "Deleting..."
+  },
+  "createSuccessTitle": "Dashboard Created",
+  "createSuccessMessage": "The dashboard has been created successfully.",
+  "createErrorTitle": "Failed to Create Dashboard",
+  "createErrorMessage": "An error occurred while creating the dashboard.",
+  "errors": {
+    "notFoundTitle": "Not Found",
+    "notFoundMessage": "Dashboard not found.",
+    "noPermissionTitle": "Access Denied",
+    "noPermissionMessage": "You do not have permission to update dashboards.",
+    "rateLimitTitle": "Rate Limit Exceeded",
+    "rateLimitMessage": "Too many requests. Please try again later.",
+    "serverErrorTitle": "Server Error",
+    "serverErrorMessage": "An internal server error occurred. Please try again later.",
+    "supersetDashboardIdExists": "Dashboard with this Superset Dashboard ID already exists.",
+    "validationTitle": "Validation Error",
+    "validationMessage": "Please check the form and try again.",
+    "unexpectedErrorTitle": "An Error Occurred",
+    "unexpectedErrorMessage": "An unexpected error occurred. Please try again."
+  }
+}
+

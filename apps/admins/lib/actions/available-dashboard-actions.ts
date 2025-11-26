@@ -1,6 +1,6 @@
 import { AvailableDashboard, ApiError } from '../types/available-dashboard';
 
-const API_BASE_URL = `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/dashboards`;
+const API_BASE_URL = `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/superset`;
 
 export class AvailableDashboardApiError extends Error {
   constructor(
@@ -34,7 +34,7 @@ async function handleApiResponse<T>(response: Response): Promise<T> {
 
 export async function getAvailableDashboards(): Promise<AvailableDashboard[]> {
   try {
-    const response = await fetch(`${API_BASE_URL}/available/`, {
+    const response = await fetch(`${API_BASE_URL}/dashboards/available/`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
