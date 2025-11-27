@@ -58,13 +58,12 @@ export default function EditDashboardDialog({
   onConfirm,
   errors,
 }: EditDashboardDialogProps): React.ReactElement {
-  const { t, i18n } = useTranslation('dashboards');
-  const isArabic = i18n.language === 'ar';
+  const { t } = useTranslation('dashboards');
 
-  const [nameEn, setNameEn] = useState('');
-  const [nameAr, setNameAr] = useState('');
-  const [descEn, setDescEn] = useState('');
-  const [descAr, setDescAr] = useState('');
+  const [nameEn, setNameEn] = useState<string>('');
+  const [nameAr, setNameAr] = useState<string>('');
+  const [descEn, setDescEn] = useState<string>('');
+  const [descAr, setDescAr] = useState<string>('');
 
   // Reset form when dialog opens/closes or dashboard changes
   useEffect(() => {
@@ -184,10 +183,7 @@ export default function EditDashboardDialog({
 
             {/* Description English */}
             <Field data-invalid={!!errors?.description_en}>
-              <FieldLabel
-                htmlFor="edit-desc-en"
-                className="text-brand-primary"
-              >
+              <FieldLabel htmlFor="edit-desc-en" className="text-brand-primary">
                 {t('editDialog.descEn', {
                   defaultValue: 'Description (English)',
                 })}
@@ -216,10 +212,7 @@ export default function EditDashboardDialog({
 
             {/* Description Arabic */}
             <Field data-invalid={!!errors?.description_ar}>
-              <FieldLabel
-                htmlFor="edit-desc-ar"
-                className="text-brand-primary"
-              >
+              <FieldLabel htmlFor="edit-desc-ar" className="text-brand-primary">
                 {t('editDialog.descAr', {
                   defaultValue: 'Description (Arabic)',
                 })}
@@ -277,4 +270,3 @@ export default function EditDashboardDialog({
     </Dialog>
   );
 }
-

@@ -74,6 +74,47 @@ export async function getSupersetDashboards(): Promise<SupersetDashboard[]> {
   }
 }
 
+export async function getDashboardsByPlace(
+  place: string,
+  entityId?: string
+): Promise<SupersetDashboard[]> {
+  try {
+    // Build query parameters
+    const params = new URLSearchParams({
+      place,
+      is_published: 'true',
+    });
+
+    // Add entity_id if provided
+    if (entityId) {
+      params.append('id', entityId);
+    }
+
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/superset/dashboards/?${params.toString()}`,
+      {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        cache: 'no-store', // Ensure fresh data
+      }
+    );
+
+    return await handleApiResponse<SupersetDashboard[]>(response);
+  } catch (error) {
+    console.error(
+      `Failed to fetch dashboards for place ${place}${entityId ? ` with entity_id ${entityId}` : ''}:`,
+      error
+    );
+    throw error;
+  }
+}
+
+export async function getMainPageDashboards(): Promise<SupersetDashboard[]> {
+  return getDashboardsByPlace('main');
+}
+
 export async function getPublishedDashboard(
   dashboardId: string
 ): Promise<PublishedDashboard> {

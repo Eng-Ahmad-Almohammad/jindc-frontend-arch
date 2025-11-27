@@ -4,6 +4,8 @@ import { useQuery } from '@tanstack/react-query';
 import {
   getPublishedDashboards,
   getSupersetDashboards,
+  getMainPageDashboards,
+  getDashboardsByPlace,
   getPublishedDashboard,
   generateGuestToken,
   generateSupersetEmbedToken,
@@ -94,6 +96,38 @@ export function useSupersetEmbedToken(
     queryFn: () => generateSupersetEmbedToken(dashboardId),
     enabled: enabled && !!dashboardId,
     staleTime: 4 * 60 * 1000, // 4 minutes (tokens expire in 5 minutes)
+    retry: (failureCount, error) => {
+      if (error instanceof DashboardApiError && error.status === 404) {
+        return false;
+      }
+      return failureCount < 3;
+    },
+  });
+}
+
+export function useDashboardsByPlace(
+  place: string,
+  entityId?: string
+) {
+  return useQuery({
+    queryKey: [...dashboardKeys.all, 'by-place', place, entityId || ''],
+    queryFn: () => getDashboardsByPlace(place, entityId),
+    enabled: !!place,
+    staleTime: 5 * 60 * 1000, // 5 minutes
+    retry: (failureCount, error) => {
+      if (error instanceof DashboardApiError && error.status === 404) {
+        return false;
+      }
+      return failureCount < 3;
+    },
+  });
+}
+
+export function useMainPageDashboards() {
+  return useQuery({
+    queryKey: [...dashboardKeys.all, 'main-page'],
+    queryFn: getMainPageDashboards,
+    staleTime: 5 * 60 * 1000, // 5 minutes
     retry: (failureCount, error) => {
       if (error instanceof DashboardApiError && error.status === 404) {
         return false;

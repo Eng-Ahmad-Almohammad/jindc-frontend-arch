@@ -1,13 +1,13 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import { ChevronDown, ChevronRight, Search } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@jindc/ui/lib/utils';
 import { Spinner } from '@jindc/ui/components/spinner';
 import { Input } from '@jindc/ui/components/input';
 import { Button } from '@jindc/ui/components/button';
-import type { SelectedPlace, PlaceType } from '@/lib/types/place-selection';
+import type { SelectedPlace } from '@/lib/types/place-selection';
 import { useGovernorates } from '@/lib/hooks/governorate/useGovernorates';
 import { useTopics } from '@/lib/hooks/topics/useTopics';
 import { useTopicSections } from '@/lib/hooks/topics/useTopicSections';
@@ -47,12 +47,14 @@ export default function PlaceSelectionStep({
   const locale = i18n.language;
   const isArabic = locale === 'ar';
 
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState<string>('');
   const debouncedSearch = useDebounce(searchTerm, 300);
 
   // Expanded states - everything starts collapsed
   const [expandedTopics, setExpandedTopics] = useState<Set<string>>(new Set());
-  const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set());
+  const [expandedSections, setExpandedSections] = useState<Set<string>>(
+    new Set()
+  );
   const [expandedGovernorates, setExpandedGovernorates] = useState(false);
 
   // Fetch data
@@ -89,7 +91,11 @@ export default function PlaceSelectionStep({
   };
 
   // Handle Governorate selection
-  const handleGovernorateSelect = (govId: string, nameEn: string, nameAr: string) => {
+  const handleGovernorateSelect = (
+    govId: string,
+    nameEn: string,
+    nameAr: string
+  ) => {
     const newPlace: SelectedPlace = {
       type: 'gov',
       entity_id: govId,
@@ -114,7 +120,11 @@ export default function PlaceSelectionStep({
   };
 
   // Handle Folder selection
-  const handleFolderSelect = (folder: Folder, section: Section, topic: Topic) => {
+  const handleFolderSelect = (
+    folder: Folder,
+    section: Section,
+    topic: Topic
+  ) => {
     const newPlace: SelectedPlace = {
       type: 'folder',
       entity_id: folder.id,
@@ -154,8 +164,6 @@ export default function PlaceSelectionStep({
   };
 
   const isMainSelected = selectedPlace?.type === 'main';
-  const isGovSelected = selectedPlace?.type === 'gov';
-  const isTopicRelatedSelected = ['section', 'folder'].includes(selectedPlace?.type || '');
 
   return (
     <div className="flex flex-col gap-4">
@@ -190,14 +198,17 @@ export default function PlaceSelectionStep({
       </div>
 
       {/* List Container */}
-      <div 
+      <div
         className="rounded-[16px] border border-neutral-light-silver bg-neutral-white max-h-[500px] overflow-y-auto"
         dir={isArabic ? 'rtl' : 'ltr'}
       >
         <div className="p-3 space-y-2">
           {/* Main Page Item */}
           <ListItem
-            label={translations.mainPage || (isArabic ? 'الصفحة الرئيسية' : 'Main Page')}
+            label={
+              translations.mainPage ||
+              (isArabic ? 'الصفحة الرئيسية' : 'Main Page')
+            }
             isSelected={isMainSelected}
             onClick={handleMainPageSelect}
             hasChildren={false}
@@ -207,7 +218,9 @@ export default function PlaceSelectionStep({
 
           {/* Governorates Section */}
           <CollapsibleSection
-            label={translations.governorate || (isArabic ? 'المحافظات' : 'Provinces')}
+            label={
+              translations.governorate || (isArabic ? 'المحافظات' : 'Provinces')
+            }
             count={filteredGovernorates.length}
             isExpanded={expandedGovernorates}
             onToggle={() => setExpandedGovernorates(!expandedGovernorates)}
@@ -249,7 +262,10 @@ export default function PlaceSelectionStep({
 
           {/* Topics Section */}
           <CollapsibleSection
-            label={translations.topics || (isArabic ? 'المواضيع الرئيسية' : 'Main Topics')}
+            label={
+              translations.topics ||
+              (isArabic ? 'المواضيع الرئيسية' : 'Main Topics')
+            }
             count={filteredTopics.length}
             isExpanded={expandedTopics.size > 0}
             onToggle={() => {
@@ -274,9 +290,6 @@ export default function PlaceSelectionStep({
             ) : (
               filteredTopics.map((topic) => {
                 const topicName = isArabic ? topic.name_ar : topic.name_en;
-                const isTopicSelectedItem =
-                  selectedPlace?.type === 'topic' &&
-                  selectedPlace.entity_id === topic.id;
                 const isTopicExpanded = expandedTopics.has(topic.id);
 
                 return (
@@ -289,7 +302,9 @@ export default function PlaceSelectionStep({
                     expandedSections={expandedSections}
                     onToggle={(e) => toggleTopic(topic.id, e)}
                     onSectionToggle={toggleSection}
-                    onSectionSelect={(section) => handleSectionSelect(section, topic)}
+                    onSectionSelect={(section) =>
+                      handleSectionSelect(section, topic)
+                    }
                     onFolderSelect={(folder, section) =>
                       handleFolderSelect(folder, section, topic)
                     }
@@ -330,22 +345,23 @@ function ListItem({
   isArabic = false,
 }: ListItemProps) {
   const ChevronIcon = isExpanded ? ChevronDown : ChevronRight;
-  
-  const chevronButton = hasChildren && onToggle ? (
-    <button
-      onClick={(e) => {
-        e.stopPropagation();
-        onToggle();
-      }}
-      className={cn(
-        'p-1.5 hover:bg-blue-200 rounded transition-colors flex-shrink-0',
-        isSelected && 'hover:bg-blue-200'
-      )}
-    >
-      <ChevronIcon className="h-5 w-5" />
-    </button>
-  ) : null;
-  
+
+  const chevronButton =
+    hasChildren && onToggle ? (
+      <button
+        onClick={(e) => {
+          e.stopPropagation();
+          onToggle();
+        }}
+        className={cn(
+          'p-1.5 hover:bg-blue-200 rounded transition-colors flex-shrink-0',
+          isSelected && 'hover:bg-blue-200'
+        )}
+      >
+        <ChevronIcon className="h-5 w-5" />
+      </button>
+    ) : null;
+
   return (
     <div
       className={cn(
@@ -364,15 +380,19 @@ function ListItem({
         className={cn(
           'flex-1 py-2.5 px-3 rounded-lg transition-colors font-medium text-base',
           isArabic ? 'text-right' : 'text-left',
-          isSelected ? 'text-brand-primary font-semibold' : 'text-neutral-rich-black'
+          isSelected
+            ? 'text-brand-primary font-semibold'
+            : 'text-neutral-rich-black'
         )}
       >
         <span className="inline-block">{label}</span>
         {count !== undefined && count > 0 && (
-          <span className={cn(
-            'text-sm opacity-75 font-normal',
-            isArabic ? 'mr-2' : 'ml-2'
-          )}>
+          <span
+            className={cn(
+              'text-sm opacity-75 font-normal',
+              isArabic ? 'mr-2' : 'ml-2'
+            )}
+          >
             ({count})
           </span>
         )}
@@ -401,7 +421,7 @@ function CollapsibleSection({
   isArabic = false,
 }: CollapsibleSectionProps) {
   const ChevronIcon = isExpanded ? ChevronDown : ChevronRight;
-  
+
   return (
     <div dir={isArabic ? 'rtl' : 'ltr'}>
       <button
@@ -414,7 +434,9 @@ function CollapsibleSection({
         <span className="text-neutral-rich-black">{label}</span>
         <div className="flex items-center gap-2">
           {count > 0 && (
-            <span className="text-sm text-neutral-dark-neutral font-normal">{count}</span>
+            <span className="text-sm text-neutral-dark-neutral font-normal">
+              {count}
+            </span>
           )}
           <ChevronIcon className="h-5 w-5 text-neutral-dark-neutral flex-shrink-0" />
         </div>
@@ -493,10 +515,12 @@ function TopicListItem({
         >
           <span className="inline-block">{topicName}</span>
           {topic.children_count !== undefined && topic.children_count > 0 && (
-            <span className={cn(
-              'text-sm opacity-75 font-normal',
-              isArabic ? 'mr-2' : 'ml-2'
-            )}>
+            <span
+              className={cn(
+                'text-sm opacity-75 font-normal',
+                isArabic ? 'mr-2' : 'ml-2'
+              )}
+            >
               ({topic.children_count})
             </span>
           )}

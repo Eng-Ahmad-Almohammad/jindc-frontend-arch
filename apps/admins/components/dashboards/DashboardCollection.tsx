@@ -11,7 +11,6 @@ import { Badge } from '@jindc/ui/components/badge';
 import {
   Tooltip,
   TooltipContent,
-  TooltipProvider,
   TooltipTrigger,
 } from '@jindc/ui/components/tooltip';
 import {
@@ -124,13 +123,12 @@ export default function DashboardCollection({
       <div className="mb-6 flex items-center justify-between gap-4">
         <div className="flex items-center gap-2 text-sm font-medium text-brand-primary">
           <Sparkles className="h-4 w-4 text-brand-primary" />
-          <span>
-            {t('list.heading', { defaultValue: 'Dashboards' })}
-          </span>
+          <span>{t('list.heading', { defaultValue: 'Dashboards' })}</span>
         </div>
         <span className="text-sm text-neutral-dark-neutral">
           {t('list.totalLabel', {
-            count: typeof totalCount === 'number' ? totalCount : dashboards.length,
+            count:
+              typeof totalCount === 'number' ? totalCount : dashboards.length,
             defaultValue: `Total: ${
               typeof totalCount === 'number' ? totalCount : dashboards.length
             }`,
@@ -152,7 +150,9 @@ export default function DashboardCollection({
               className="flex flex-col gap-0 rounded-[24px] border border-neutral-light-silver bg-neutral-white p-6 shadow-[0_24px_48px_rgba(32,64,144,0.12)]"
             >
               <CardHeader
-                className={cn('flex flex-row justify-between gap-4 border-0 p-0')}
+                className={cn(
+                  'flex flex-row justify-between gap-4 border-0 p-0'
+                )}
               >
                 <div className={cn('flex flex-col gap-3')}>
                   <div className={cn('space-y-1 flex items-center gap-3')}>
@@ -254,7 +254,8 @@ export default function DashboardCollection({
                     {t('list.displayPlace', {
                       defaultValue: 'Display Place',
                     })}
-                    : {(() => {
+                    :{' '}
+                    {(() => {
                       // Format entity type for display and translate
                       let placeTypeKey: string;
                       if (dashboard.entityType === 'main') {
@@ -404,4 +405,3 @@ export default function DashboardCollection({
     </section>
   );
 }
-

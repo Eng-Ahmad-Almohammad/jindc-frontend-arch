@@ -21,9 +21,10 @@ export interface SupersetDashboard {
   id: string; // Dashboard ID (e.g., "01KAWYJQKWV6RGR1FMN2HT7W26")
   name_en: string; // English name
   name_ar: string; // Arabic name
-  description_en: string; // English description
-  description_ar: string; // Arabic description
+  description_en: string | null; // English description
+  description_ar: string | null; // Arabic description
   superset_dashboard_id: string; // Superset dashboard ID (e.g., "11")
+  embed_uuid: string; // Superset embedded dashboard UUID (e.g., "b40d0ec3-67d8-4560-a3ad-bb56259429cf")
   is_published: boolean; // Whether dashboard is published
   entity_type: string; // Entity type (e.g., "main", "topic")
   entity_id: string; // Entity ID

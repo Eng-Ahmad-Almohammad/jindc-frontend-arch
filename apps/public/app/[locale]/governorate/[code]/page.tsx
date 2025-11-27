@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useRef, useMemo } from 'react';
+import { useMemo } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import * as echarts from 'echarts';
@@ -14,6 +14,7 @@ import { GovernorateMap } from '@jindc/ui/components/governorate-map';
 import { useGovernorateDetails } from '@/lib/hooks/useGovernorateDetails';
 import { useKPIs } from '@/lib/hooks/useKPIs';
 import { Skeleton } from '@jindc/ui/components/skeleton';
+import DashboardsSection from '@/components/DashboardsSection';
 import type {
   District,
   NearestGovernorate,
@@ -27,33 +28,6 @@ import {
   BreadcrumbSeparator,
   BreadcrumbPage,
 } from '@jindc/ui/components/breadcrumb';
-// Population data (same as in map page)
-const populationData = {
-  'JO-AM': {
-    Male: 2643500,
-    Female: 2276600,
-    Total: 4920100,
-    TotalPct: 41.93,
-  },
-  'JO-BA': { Male: 324400, Female: 279300, Total: 603700, TotalPct: 5.14 },
-  'JO-AZ': { Male: 886600, Female: 789100, Total: 1675700, TotalPct: 14.28 },
-  'JO-MD': { Male: 122900, Female: 109400, Total: 232300, TotalPct: 1.98 },
-  'JO-IR': {
-    Male: 1123700,
-    Female: 1049500,
-    Total: 2173200,
-    TotalPct: 18.52,
-  },
-  'JO-MA': { Male: 151400, Female: 139600, Total: 291000, TotalPct: 2.48 },
-  'JO-JA': { Male: 151400, Female: 139600, Total: 291000, TotalPct: 2.48 },
-  'JO-AJ': { Male: 111400, Female: 104800, Total: 216200, TotalPct: 1.84 },
-  'JO-KA': { Male: 203200, Female: 185500, Total: 388700, TotalPct: 3.31 },
-  'JO-AT': { Male: 61900, Female: 56300, Total: 118200, TotalPct: 1.01 },
-  'JO-MN': { Male: 133500, Female: 111700, Total: 245200, TotalPct: 2.09 },
-  'JO-AQ': { Male: 133500, Female: 111700, Total: 245200, TotalPct: 2.09 },
-};
-
-// Fake additional data for charts
 
 // Default icons for KPIs (since API doesn't return icons)
 const DEFAULT_KPI_ICONS = [
@@ -832,49 +806,18 @@ export default function GovernorateDetail() {
             </div>
           </div> */}
         </div>
-        {/* Charts Grid */}
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Population by Gender - ECharts Pie Chart */}
-          <div className="bg-white rounded-lg shadow p-6">
-            <div
-              ref={genderChartRef}
-              style={{ height: '400px', width: '100%' }}
-            ></div>
+        {/* Dashboards Section */}
+        {governorateDetails?.id && (
+          <div className="flex flex-col gap-2 sm:gap-3 pt-6 sm:pt-8 lg:pt-10">
+            <span className="text-xl sm:text-2xl font-medium text-brand-steel">
+              {t('NationalStatistics')} - {governorateName}
+            </span>
+            <div>
+              <DashboardsSection place="gov" entityId={governorateDetails.id} />
+            </div>
           </div>
-
-          {/* Age Distribution - ECharts Bar Chart */}
-          <div className="bg-white rounded-lg shadow p-6">
-            <div
-              ref={ageChartRef}
-              style={{ height: '400px', width: '100%' }}
-            ></div>
-          </div>
-
-          {/* Employment Sectors - ECharts Doughnut Chart */}
-          <div className="bg-white rounded-lg shadow p-6">
-            <div
-              ref={employmentChartRef}
-              style={{ height: '400px', width: '100%' }}
-            ></div>
-          </div>
-
-          {/* Education Levels - ECharts Horizontal Bar Chart */}
-          <div className="bg-white rounded-lg shadow p-6">
-            <div
-              ref={educationChartRef}
-              style={{ height: '400px', width: '100%' }}
-            ></div>
-          </div>
-
-          {/* Population Growth Trend - ECharts Line Chart */}
-          <div className="bg-white rounded-lg shadow p-6 lg:col-span-2">
-            <div
-              ref={growthChartRef}
-              style={{ height: '400px', width: '100%' }}
-            ></div>
-          </div>
-        </div>
+        )}
       </div>
     </div>
   );

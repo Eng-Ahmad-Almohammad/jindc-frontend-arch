@@ -22,7 +22,8 @@
   "Male": "Male",
   "Female": "Female",
   "capital": "Capital",
-    "copy": "Copy",
-    "mainTopics": "Main Topics",
-    "callCreatedAPI": "Call Created API"
+  "mainTopics": "Main Topics",
+  "callCreatedAPI": "Call Created API",
+  "copy": "Copy",
+  "dashboards": "Dashboards"
 }

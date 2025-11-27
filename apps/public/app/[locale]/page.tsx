@@ -13,7 +13,7 @@ import '@/styles/animations.css';
 import SearchInput from '@/components/SearchInput';
 import EmblaCards from '@jindc/ui/components/slider';
 import KpiCard from '@/components/KpiCard';
-import ChartsSection from '@/components/chartsSection';
+import MainPageDashboards from '@/components/MainPageDashboards';
 import { useTopics } from '@/lib/hooks/useTopics';
 import { useKPIs } from '@/lib/hooks/useKPIs';
 import { Skeleton } from '@jindc/ui/components/skeleton';
@@ -332,7 +332,7 @@ export default function Home() {
             {t('NationalStatistics')} - {t('kingdom')}
           </span>
           <div>
-            <ChartsSection />
+            <MainPageDashboards />
           </div>
         </div>
       </div>
