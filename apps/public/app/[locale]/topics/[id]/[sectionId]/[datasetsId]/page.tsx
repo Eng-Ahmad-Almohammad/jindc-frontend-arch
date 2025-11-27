@@ -3,6 +3,7 @@
 import { useParams } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import { useDatasetData } from '@/lib/hooks/useDatasetData';
+import { Skeleton } from '@jindc/ui/components/skeleton';
 
 const FlexmonsterPivot = dynamic(() => import('./PivotWrapper'), {
   ssr: false,
@@ -12,20 +13,42 @@ const FlexmonsterPivot = dynamic(() => import('./PivotWrapper'), {
 export default function FlexmonsterPage() {
   const params = useParams();
   const datasetsId = params.datasetsId as string;
-  const { data: datasets } = useDatasetData(datasetsId);
+  const { data: datasets, isLoading } = useDatasetData(datasetsId);
 
+  if (isLoading) {
+    return (
+      <div dir="ltr" className="w-[96%] m-auto h-[800px]">
+        <Skeleton className="w-full h-full rounded-md" />
+      </div>
+    );
+  }
+
+  function customizeToolbar(toolbar: { getTabs: () => Array<{ id: string }> }) {
+    // Get all tabs
+    const tabs = toolbar.getTabs();
+    // Filter out unwanted tabs
+    const filteredTabs = tabs.filter(
+      (tab) => tab.id !== 'fm-tab-connect' && tab.id !== 'fm-tab-open'
+    );
+    // Override getTabs to return filtered tabs
+    toolbar.getTabs = function () {
+      return filteredTabs;
+    };
+  }
   return (
-    <div dir="ltr" className="w-[95%] m-auto ">
+    <div dir="ltr" className="w-[96%] m-auto">
       <FlexmonsterPivot
         toolbar={true}
         licenseKey="Z79S-XB4A65-5G1A0M-344K46"
         report={{
           dataSource: {
+            type: 'json',
             data: datasets,
           },
         }}
         width="100%"
-        height={600}
+        height="800"
+        beforetoolbarcreated={customizeToolbar}
       />
     </div>
   );
