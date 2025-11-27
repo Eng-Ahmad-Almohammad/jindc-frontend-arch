@@ -1,9 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useParams } from 'next/navigation';
-import * as echarts from 'echarts';
-import 'maplibre-gl/dist/maplibre-gl.css';
 import { useTranslation } from 'react-i18next';
 import { Eye, X, Copy, Plus } from 'lucide-react';
 import SearchInput from '@/components/SearchInput';
@@ -11,6 +9,8 @@ import { Checkbox } from '@jindc/ui/components/checkbox';
 import { Label } from '@jindc/ui/components/label';
 import { useKPIs } from '@/lib/hooks/useKPIs';
 import { Input } from '@jindc/ui/components/input';
+import DashboardsSection from '@/components/DashboardsSection';
+
 import {
   Table,
   TableBody,
@@ -49,7 +49,7 @@ import {
 } from '@jindc/ui/components/dialog';
 import { Button } from '@jindc/ui/components/button';
 import { Skeleton } from '@jindc/ui/components/skeleton';
-// Population data (same as in map page)
+// KPI Icons
 const DEFAULT_KPI_ICONS = [
   'chart-line',
   'trending-up',
@@ -74,67 +74,6 @@ const getKpiIcon = (kpiId: string): string => {
   const iconIndex = hash % DEFAULT_KPI_ICONS.length;
   return DEFAULT_KPI_ICONS[iconIndex] || 'chart-line'; // Fallback to first icon
 };
-// Demo data for charts
-const generateDemoData = () => {
-  // Sample population data
-  const data = {
-    Male: 2643500,
-    Female: 2276600,
-    Total: 4920100,
-  };
-
-  // Age distribution data
-  const ageDistribution = [
-    { age: '0-14', male: 450000, female: 420000 },
-    { age: '15-24', male: 380000, female: 360000 },
-    { age: '25-34', male: 420000, female: 400000 },
-    { age: '35-44', male: 380000, female: 350000 },
-    { age: '45-54', male: 320000, female: 300000 },
-    { age: '55-64', male: 250000, female: 240000 },
-    { age: '65+', male: 180000, female: 200000 },
-  ];
-
-  // Employment sectors
-  const employmentSectors = [
-    { sector: 'Agriculture', percentage: 12.5 },
-    { sector: 'Manufacturing', percentage: 18.3 },
-    { sector: 'Services', percentage: 35.2 },
-    { sector: 'Construction', percentage: 15.8 },
-    { sector: 'Education', percentage: 10.5 },
-    { sector: 'Healthcare', percentage: 7.7 },
-  ];
-
-  // Education levels
-  const educationLevels = [
-    { level: 'Primary', percentage: 25.3 },
-    { level: 'Secondary', percentage: 32.1 },
-    { level: 'Bachelor', percentage: 28.5 },
-    { level: 'Master', percentage: 10.2 },
-    { level: 'PhD', percentage: 3.9 },
-  ];
-
-  // Population growth trend (last 10 years)
-  const growthTrend = [
-    { year: '2015', population: 4200000 },
-    { year: '2016', population: 4320000 },
-    { year: '2017', population: 4440000 },
-    { year: '2018', population: 4560000 },
-    { year: '2019', population: 4680000 },
-    { year: '2020', population: 4750000 },
-    { year: '2021', population: 4800000 },
-    { year: '2022', population: 4850000 },
-    { year: '2023', population: 4900000 },
-    { year: '2024', population: 4920100 },
-  ];
-
-  return {
-    data,
-    ageDistribution,
-    employmentSectors,
-    educationLevels,
-    growthTrend,
-  };
-};
 
 export default function SectionPage() {
   const params = useParams();
@@ -157,16 +96,6 @@ export default function SectionPage() {
   const name = i18n.language === 'ar' ? section?.name_ar : section?.name_en;
   const description =
     i18n.language === 'ar' ? section?.description_ar : section?.description_en;
-  console.log('section', section);
-  // Chart refs
-  const genderChartRef = useRef<HTMLDivElement>(null);
-  const ageChartRef = useRef<HTMLDivElement>(null);
-  const employmentChartRef = useRef<HTMLDivElement>(null);
-  const educationChartRef = useRef<HTMLDivElement>(null);
-  const growthChartRef = useRef<HTMLDivElement>(null);
-
-  // Demo data (memoized to prevent unnecessary re-renders)
-  const fakeData = useMemo(() => generateDemoData(), []);
   const tableHeader = [
     t('tableName'),
     t('metadata'),
@@ -218,262 +147,6 @@ export default function SectionPage() {
       );
     });
   }, [sectionKpis, language]);
-
-  // Initialize charts
-  useEffect(() => {
-    if (
-      !genderChartRef.current ||
-      !ageChartRef.current ||
-      !employmentChartRef.current ||
-      !educationChartRef.current ||
-      !growthChartRef.current
-    ) {
-      return;
-    }
-
-    // Gender Pie Chart
-    const genderChart = echarts.init(genderChartRef.current);
-    genderChart.setOption({
-      title: {
-        text: 'Population by Gender',
-        left: 'center',
-        textStyle: {
-          fontSize: 16,
-          fontWeight: 'bold',
-        },
-      },
-      tooltip: {
-        trigger: 'item',
-        formatter: '{a} <br/>{b}: {c} ({d}%)',
-      },
-      legend: {
-        orient: 'vertical',
-        left: 'left',
-      },
-      series: [
-        {
-          name: 'Gender',
-          type: 'pie',
-          radius: '50%',
-          data: [
-            { value: fakeData.data.Male, name: 'Male' },
-            { value: fakeData.data.Female, name: 'Female' },
-          ],
-          emphasis: {
-            itemStyle: {
-              shadowBlur: 10,
-              shadowOffsetX: 0,
-              shadowColor: 'rgba(0, 0, 0, 0.5)',
-            },
-          },
-        },
-      ],
-    });
-
-    // Age Distribution Bar Chart
-    const ageChart = echarts.init(ageChartRef.current);
-    ageChart.setOption({
-      title: {
-        text: 'Age Distribution',
-        left: 'center',
-        textStyle: {
-          fontSize: 16,
-          fontWeight: 'bold',
-        },
-      },
-      tooltip: {
-        trigger: 'axis',
-        axisPointer: {
-          type: 'shadow',
-        },
-      },
-      legend: {
-        data: ['Male', 'Female'],
-        top: 30,
-      },
-      grid: {
-        left: '3%',
-        right: '4%',
-        bottom: '3%',
-        containLabel: true,
-      },
-      xAxis: {
-        type: 'category',
-        data: fakeData.ageDistribution.map((item) => item.age),
-      },
-      yAxis: {
-        type: 'value',
-      },
-      series: [
-        {
-          name: 'Male',
-          type: 'bar',
-          data: fakeData.ageDistribution.map((item) => item.male),
-        },
-        {
-          name: 'Female',
-          type: 'bar',
-          data: fakeData.ageDistribution.map((item) => item.female),
-        },
-      ],
-    });
-
-    // Employment Sectors Doughnut Chart
-    const employmentChart = echarts.init(employmentChartRef.current);
-    employmentChart.setOption({
-      title: {
-        text: 'Employment Sectors',
-        left: 'center',
-        textStyle: {
-          fontSize: 16,
-          fontWeight: 'bold',
-        },
-      },
-      tooltip: {
-        trigger: 'item',
-        formatter: '{a} <br/>{b}: {c}% ({d}%)',
-      },
-      legend: {
-        orient: 'vertical',
-        left: 'left',
-      },
-      series: [
-        {
-          name: 'Employment',
-          type: 'pie',
-          radius: ['40%', '70%'],
-          avoidLabelOverlap: false,
-          itemStyle: {
-            borderRadius: 10,
-            borderColor: '#fff',
-            borderWidth: 2,
-          },
-          label: {
-            show: false,
-            position: 'center',
-          },
-          emphasis: {
-            label: {
-              show: true,
-              fontSize: 20,
-              fontWeight: 'bold',
-            },
-          },
-          labelLine: {
-            show: false,
-          },
-          data: fakeData.employmentSectors.map((item) => ({
-            value: item.percentage,
-            name: item.sector,
-          })),
-        },
-      ],
-    });
-
-    // Education Levels Horizontal Bar Chart
-    const educationChart = echarts.init(educationChartRef.current);
-    educationChart.setOption({
-      title: {
-        text: 'Education Levels',
-        left: 'center',
-        textStyle: {
-          fontSize: 16,
-          fontWeight: 'bold',
-        },
-      },
-      tooltip: {
-        trigger: 'axis',
-        axisPointer: {
-          type: 'shadow',
-        },
-      },
-      grid: {
-        left: '3%',
-        right: '4%',
-        bottom: '3%',
-        containLabel: true,
-      },
-      xAxis: {
-        type: 'value',
-      },
-      yAxis: {
-        type: 'category',
-        data: fakeData.educationLevels.map((item) => item.level),
-      },
-      series: [
-        {
-          type: 'bar',
-          data: fakeData.educationLevels.map((item) => item.percentage),
-          label: {
-            show: true,
-            position: 'right',
-            formatter: '{c}%',
-          },
-        },
-      ],
-    });
-
-    // Population Growth Trend Line Chart
-    const growthChart = echarts.init(growthChartRef.current);
-    growthChart.setOption({
-      title: {
-        text: 'Population Growth Trend',
-        left: 'center',
-        textStyle: {
-          fontSize: 16,
-          fontWeight: 'bold',
-        },
-      },
-      tooltip: {
-        trigger: 'axis',
-      },
-      grid: {
-        left: '3%',
-        right: '4%',
-        bottom: '3%',
-        containLabel: true,
-      },
-      xAxis: {
-        type: 'category',
-        boundaryGap: false,
-        data: fakeData.growthTrend.map((item) => item.year),
-      },
-      yAxis: {
-        type: 'value',
-      },
-      series: [
-        {
-          name: 'Population',
-          type: 'line',
-          smooth: true,
-          data: fakeData.growthTrend.map((item) => item.population),
-          areaStyle: {},
-        },
-      ],
-    });
-
-    // Handle window resize
-    const handleResize = () => {
-      genderChart.resize();
-      ageChart.resize();
-      employmentChart.resize();
-      educationChart.resize();
-      growthChart.resize();
-    };
-
-    window.addEventListener('resize', handleResize);
-
-    // Cleanup function
-    return () => {
-      window.removeEventListener('resize', handleResize);
-      genderChart.dispose();
-      ageChart.dispose();
-      employmentChart.dispose();
-      educationChart.dispose();
-      growthChart.dispose();
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   return (
     <div>
@@ -947,45 +620,19 @@ export default function SectionPage() {
               )}
             </div>
           </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Population by Gender - ECharts Pie Chart */}
-            <div className="bg-white rounded-lg shadow p-6">
-              <div
-                ref={genderChartRef}
-                style={{ height: '400px', width: '100%' }}
-              ></div>
+          {/* Dashboards Section */}
+          <div className="flex flex-col gap-8 w-full p-10">
+            <div className="flex items-center gap-2 h-6">
+              <div className="p-[0.20em] bg-gradient-to-b from-brand-blue to-neutral-aqua rounded-2xl h-full" />
+              <span className="text-3xl font-bold text-brand-steel-blue">
+                {t('dashboards')}
+              </span>
             </div>
-
-            {/* Age Distribution - ECharts Bar Chart */}
-            <div className="bg-white rounded-lg shadow p-6">
-              <div
-                ref={ageChartRef}
-                style={{ height: '400px', width: '100%' }}
-              ></div>
-            </div>
-            {/* Education Levels - ECharts Horizontal Bar Chart */}
-
-            <div className="bg-white rounded-lg shadow p-6 lg:col-span-2">
-              <div
-                ref={educationChartRef}
-                style={{ height: '400px', width: '100%' }}
-              ></div>
-            </div>
-            {/* Employment Sectors - ECharts Doughnut Chart */}
-            <div className="bg-white rounded-lg shadow p-6">
-              <div
-                ref={employmentChartRef}
-                style={{ height: '400px', width: '100%' }}
-              ></div>
-            </div>
-            {/* Population Growth Trend - ECharts Line Chart */}
-
-            <div className="bg-white rounded-lg shadow p-6">
-              <div
-                ref={growthChartRef}
-                style={{ height: '400px', width: '100%' }}
-              ></div>
-            </div>
+            <DashboardsSection
+              place="section"
+              entityId={sectionId}
+              height="600px"
+            />
           </div>
         </div>
       </div>

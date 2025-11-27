@@ -1,9 +1,8 @@
 'use client';
 
-import { useEffect, useState, useRef, useMemo } from 'react';
+import { useMemo } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
-import * as echarts from 'echarts';
 import { useTranslation } from 'react-i18next';
 import { MapPinned } from 'lucide-react';
 import SearchInput from '@/components/SearchInput';
@@ -14,6 +13,7 @@ import { GovernorateMap } from '@jindc/ui/components/governorate-map';
 import { useGovernorateDetails } from '@/lib/hooks/useGovernorateDetails';
 import { useKPIs } from '@/lib/hooks/useKPIs';
 import { Skeleton } from '@jindc/ui/components/skeleton';
+import DashboardsSection from '@/components/DashboardsSection';
 import type {
   District,
   NearestGovernorate,
@@ -27,33 +27,6 @@ import {
   BreadcrumbSeparator,
   BreadcrumbPage,
 } from '@jindc/ui/components/breadcrumb';
-// Population data (same as in map page)
-const populationData = {
-  'JO-AM': {
-    Male: 2643500,
-    Female: 2276600,
-    Total: 4920100,
-    TotalPct: 41.93,
-  },
-  'JO-BA': { Male: 324400, Female: 279300, Total: 603700, TotalPct: 5.14 },
-  'JO-AZ': { Male: 886600, Female: 789100, Total: 1675700, TotalPct: 14.28 },
-  'JO-MD': { Male: 122900, Female: 109400, Total: 232300, TotalPct: 1.98 },
-  'JO-IR': {
-    Male: 1123700,
-    Female: 1049500,
-    Total: 2173200,
-    TotalPct: 18.52,
-  },
-  'JO-MA': { Male: 151400, Female: 139600, Total: 291000, TotalPct: 2.48 },
-  'JO-JA': { Male: 151400, Female: 139600, Total: 291000, TotalPct: 2.48 },
-  'JO-AJ': { Male: 111400, Female: 104800, Total: 216200, TotalPct: 1.84 },
-  'JO-KA': { Male: 203200, Female: 185500, Total: 388700, TotalPct: 3.31 },
-  'JO-AT': { Male: 61900, Female: 56300, Total: 118200, TotalPct: 1.01 },
-  'JO-MN': { Male: 133500, Female: 111700, Total: 245200, TotalPct: 2.09 },
-  'JO-AQ': { Male: 133500, Female: 111700, Total: 245200, TotalPct: 2.09 },
-};
-
-// Fake additional data for charts
 
 // Default icons for KPIs (since API doesn't return icons)
 const DEFAULT_KPI_ICONS = [
@@ -84,74 +57,6 @@ const getKpiIcon = (kpiId: string): string => {
 export default function GovernorateDetail() {
   const { i18n, t } = useTranslation(['governorate']);
   const language = i18n.language as 'en' | 'ar';
-
-  const generateFakeData = (code: string) => {
-    const baseData = populationData[code as keyof typeof populationData];
-    if (!baseData) return null;
-
-    return {
-      // Age distribution (fake data)
-      ageDistribution: [
-        {
-          age: '0-14',
-          male: Math.floor(baseData.Male * 0.25),
-          female: Math.floor(baseData.Female * 0.24),
-        },
-        {
-          age: '15-29',
-          male: Math.floor(baseData.Male * 0.3),
-          female: Math.floor(baseData.Female * 0.32),
-        },
-        {
-          age: '30-44',
-          male: Math.floor(baseData.Male * 0.25),
-          female: Math.floor(baseData.Female * 0.26),
-        },
-        {
-          age: '45-59',
-          male: Math.floor(baseData.Male * 0.15),
-          female: Math.floor(baseData.Female * 0.14),
-        },
-        {
-          age: '60+',
-          male: Math.floor(baseData.Male * 0.05),
-          female: Math.floor(baseData.Female * 0.04),
-        },
-      ],
-      // Economic indicators (fake data)
-      economicData: {
-        unemploymentRate: Math.random() * 15 + 10, // 10-25%
-        averageIncome: Math.floor(Math.random() * 20000 + 15000), // 15k-35k JOD
-        employmentSectors: [
-          { sector: 'Agriculture', percentage: Math.random() * 20 + 5 },
-          { sector: 'Industry', percentage: Math.random() * 25 + 10 },
-          { sector: 'Services', percentage: Math.random() * 40 + 30 },
-          { sector: 'Government', percentage: Math.random() * 20 + 15 },
-          { sector: 'Other', percentage: Math.random() * 10 + 5 },
-        ],
-      },
-      // Education levels (fake data)
-      educationLevels: [
-        { level: 'No Education', percentage: Math.random() * 10 + 5 },
-        { level: 'Primary', percentage: Math.random() * 15 + 10 },
-        { level: 'Secondary', percentage: Math.random() * 25 + 20 },
-        { level: 'University', percentage: Math.random() * 20 + 15 },
-        { level: 'Postgraduate', percentage: Math.random() * 8 + 2 },
-      ],
-      // Population growth (fake historical data)
-      populationGrowth: [
-        { year: 2015, population: Math.floor(baseData.Total * 0.85) },
-        { year: 2016, population: Math.floor(baseData.Total * 0.87) },
-        { year: 2017, population: Math.floor(baseData.Total * 0.89) },
-        { year: 2018, population: Math.floor(baseData.Total * 0.91) },
-        { year: 2019, population: Math.floor(baseData.Total * 0.93) },
-        { year: 2020, population: Math.floor(baseData.Total * 0.95) },
-        { year: 2021, population: Math.floor(baseData.Total * 0.97) },
-        { year: 2022, population: Math.floor(baseData.Total * 0.99) },
-        { year: 2023, population: baseData.Total },
-      ],
-    };
-  };
 
   // Governorate names mapping
   const governorateNames = {
@@ -188,27 +93,7 @@ export default function GovernorateDetail() {
       enabled: !!code,
     }
   );
-  console.log(kpis);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const [data, setData] = useState<any>(null);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const [fakeData, setFakeData] = useState<any>(null);
 
-  // Chart refs
-  const genderChartRef = useRef<HTMLDivElement>(null);
-  const ageChartRef = useRef<HTMLDivElement>(null);
-  const employmentChartRef = useRef<HTMLDivElement>(null);
-  const educationChartRef = useRef<HTMLDivElement>(null);
-  const growthChartRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const population = populationData[code as keyof typeof populationData];
-    const additionalData = generateFakeData(code);
-    if (population) {
-      setData(population);
-      setFakeData(additionalData);
-    }
-  }, [code]);
   // Generate dataPopulation from API data - includes all fields from populationData2
   const dataPopulation = useMemo(() => {
     if (!governorateDetails) {
@@ -400,277 +285,8 @@ export default function GovernorateDetail() {
       )),
     []
   );
-  // Initialize charts when data is available
-  useEffect(() => {
-    if (!data || !fakeData) return;
 
-    // Gender Distribution Pie Chart
-    if (genderChartRef.current) {
-      const genderChart = echarts.init(genderChartRef.current);
-      const genderOption = {
-        title: {
-          text: 'Population by Gender',
-          left: 'center',
-          textStyle: { fontSize: 16, fontWeight: 'bold' },
-        },
-        tooltip: {
-          trigger: 'item',
-          formatter: '{a} <br/>{b}: {c} ({d}%)',
-        },
-        legend: {
-          orient: 'vertical',
-          left: 'left',
-          top: 'middle',
-        },
-        series: [
-          {
-            name: 'Population',
-            type: 'pie',
-            radius: ['40%', '70%'],
-            center: ['60%', '50%'],
-            avoidLabelOverlap: false,
-            itemStyle: {
-              borderRadius: 10,
-              borderColor: '#fff',
-              borderWidth: 2,
-            },
-            label: {
-              show: false,
-              position: 'center',
-            },
-            emphasis: {
-              label: {
-                show: true,
-                fontSize: '20',
-                fontWeight: 'bold',
-              },
-            },
-            labelLine: {
-              show: false,
-            },
-            data: [
-              {
-                value: data.Male,
-                name: 'Male',
-                itemStyle: { color: '#3498db' },
-              },
-              {
-                value: data.Female,
-                name: 'Female',
-                itemStyle: { color: '#e74c3c' },
-              },
-            ],
-          },
-        ],
-      };
-      genderChart.setOption(genderOption);
-    }
-
-    // Age Distribution Bar Chart
-    if (ageChartRef.current) {
-      const ageChart = echarts.init(ageChartRef.current);
-      const ageOption = {
-        title: {
-          text: 'Age Distribution',
-          left: 'center',
-          textStyle: { fontSize: 16, fontWeight: 'bold' },
-        },
-        tooltip: {
-          trigger: 'axis',
-          axisPointer: { type: 'shadow' },
-        },
-        legend: {
-          data: ['Male', 'Female'],
-          top: 'bottom',
-        },
-        xAxis: {
-          type: 'category',
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          data: fakeData.ageDistribution.map((item: any) => item.age),
-        },
-        yAxis: {
-          type: 'value',
-          name: 'Population',
-        },
-        series: [
-          {
-            name: 'Male',
-            type: 'bar',
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            data: fakeData.ageDistribution.map((item: any) => item.male),
-            itemStyle: { color: '#3498db' },
-          },
-          {
-            name: 'Female',
-            type: 'bar',
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            data: fakeData.ageDistribution.map((item: any) => item.female),
-            itemStyle: { color: '#e74c3c' },
-          },
-        ],
-      };
-      ageChart.setOption(ageOption);
-    }
-
-    // Employment Sectors Doughnut Chart
-    if (employmentChartRef.current) {
-      const employmentChart = echarts.init(employmentChartRef.current);
-      const employmentOption = {
-        title: {
-          text: 'Employment Sectors',
-          left: 'center',
-          textStyle: { fontSize: 16, fontWeight: 'bold' },
-        },
-        tooltip: {
-          trigger: 'item',
-          formatter: '{b}: {c}%',
-        },
-        legend: {
-          orient: 'vertical',
-          left: 'left',
-          top: 'middle',
-        },
-        series: [
-          {
-            name: 'Employment',
-            type: 'pie',
-            radius: ['30%', '70%'],
-            center: ['60%', '50%'],
-            data: fakeData.economicData.employmentSectors.map(
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              (sector: any) => ({
-                value: sector.percentage,
-                name: sector.sector,
-              })
-            ),
-            emphasis: {
-              itemStyle: {
-                shadowBlur: 10,
-                shadowOffsetX: 0,
-                shadowColor: 'rgba(0, 0, 0, 0.5)',
-              },
-            },
-          },
-        ],
-      };
-      employmentChart.setOption(employmentOption);
-    }
-
-    // Education Levels Horizontal Bar Chart
-    if (educationChartRef.current) {
-      const educationChart = echarts.init(educationChartRef.current);
-      const educationOption = {
-        title: {
-          text: 'Education Levels',
-          left: 'center',
-          textStyle: { fontSize: 16, fontWeight: 'bold' },
-        },
-        tooltip: {
-          trigger: 'axis',
-          axisPointer: { type: 'shadow' },
-        },
-        xAxis: {
-          type: 'value',
-          name: 'Percentage (%)',
-        },
-        yAxis: {
-          type: 'category',
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          data: fakeData.educationLevels.map((level: any) => level.level),
-        },
-        series: [
-          {
-            type: 'bar',
-            data: fakeData.educationLevels.map(
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              (level: any) => level.percentage
-            ),
-            itemStyle: {
-              color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
-                { offset: 0, color: '#ffecd2' },
-                { offset: 1, color: '#fcb69f' },
-              ]),
-            },
-          },
-        ],
-      };
-      educationChart.setOption(educationOption);
-    }
-
-    // Population Growth Line Chart
-    if (growthChartRef.current) {
-      const growthChart = echarts.init(growthChartRef.current);
-      const growthOption = {
-        title: {
-          text: 'Population Growth Trend (2015-2023)',
-          left: 'center',
-          textStyle: { fontSize: 16, fontWeight: 'bold' },
-        },
-        tooltip: {
-          trigger: 'axis',
-          formatter: 'Year: {b}<br/>Population: {c}',
-        },
-        xAxis: {
-          type: 'category',
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          data: fakeData.populationGrowth.map((year: any) => year.year),
-        },
-        yAxis: {
-          type: 'value',
-          name: 'Population',
-        },
-        series: [
-          {
-            name: 'Population',
-            type: 'line',
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            data: fakeData.populationGrowth.map((year: any) => year.population),
-            smooth: true,
-            lineStyle: {
-              color: '#667eea',
-              width: 3,
-            },
-            areaStyle: {
-              color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                { offset: 0, color: 'rgba(102, 126, 234, 0.3)' },
-                { offset: 1, color: 'rgba(102, 126, 234, 0.1)' },
-              ]),
-            },
-            itemStyle: {
-              color: '#667eea',
-            },
-          },
-        ],
-      };
-      growthChart.setOption(growthOption);
-    }
-
-    // Cleanup function
-    return () => {
-      [
-        genderChartRef,
-        ageChartRef,
-        employmentChartRef,
-        educationChartRef,
-        growthChartRef,
-      ].forEach((ref) => {
-        if (ref.current) {
-          echarts.dispose(ref.current);
-        }
-      });
-    };
-  }, [data, fakeData]);
-
-  if (!data || !fakeData) {
-    return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading governorate data...</p>
-        </div>
-      </div>
-    );
-  }
+  
   const governorateName =
     governorateNames[code as keyof typeof governorateNames] || 'Unknown';
 
@@ -832,49 +448,18 @@ export default function GovernorateDetail() {
             </div>
           </div> */}
         </div>
-        {/* Charts Grid */}
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Population by Gender - ECharts Pie Chart */}
-          <div className="bg-white rounded-lg shadow p-6">
-            <div
-              ref={genderChartRef}
-              style={{ height: '400px', width: '100%' }}
-            ></div>
+        {/* Dashboards Section */}
+        {governorateDetails?.id && (
+          <div className="flex flex-col gap-2 sm:gap-3 pt-6 sm:pt-8 lg:pt-10">
+            <span className="text-xl sm:text-2xl font-medium text-brand-steel">
+              {t('NationalStatistics')} - {governorateName}
+            </span>
+            <div>
+              <DashboardsSection place="gov" entityId={governorateDetails.id} />
+            </div>
           </div>
-
-          {/* Age Distribution - ECharts Bar Chart */}
-          <div className="bg-white rounded-lg shadow p-6">
-            <div
-              ref={ageChartRef}
-              style={{ height: '400px', width: '100%' }}
-            ></div>
-          </div>
-
-          {/* Employment Sectors - ECharts Doughnut Chart */}
-          <div className="bg-white rounded-lg shadow p-6">
-            <div
-              ref={employmentChartRef}
-              style={{ height: '400px', width: '100%' }}
-            ></div>
-          </div>
-
-          {/* Education Levels - ECharts Horizontal Bar Chart */}
-          <div className="bg-white rounded-lg shadow p-6">
-            <div
-              ref={educationChartRef}
-              style={{ height: '400px', width: '100%' }}
-            ></div>
-          </div>
-
-          {/* Population Growth Trend - ECharts Line Chart */}
-          <div className="bg-white rounded-lg shadow p-6 lg:col-span-2">
-            <div
-              ref={growthChartRef}
-              style={{ height: '400px', width: '100%' }}
-            ></div>
-          </div>
-        </div>
+        )}
       </div>
     </div>
   );

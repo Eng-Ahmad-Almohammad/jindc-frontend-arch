@@ -1,0 +1,132 @@
+{
+  "title": "لوحات التحكم",
+  "emptyState": {
+    "title": "لا توجد لوحات تحكم",
+    "subtitle": "لا توجد لوحات تحكم متاحة.",
+    "subtitleUnpublished": "لا توجد لوحات تحكم غير منشورة متاحة.",
+    "subtitlePublished": "لا توجد لوحات تحكم منشورة متاحة.",
+    "cta": "إضافة لوحة تحكم"
+  },
+  "tabs": {
+    "unpublished": "لوحات التحكم غير المنشورة",
+    "published": "لوحات التحكم المنشورة"
+  },
+  "overview": {
+    "headingUnpublished": "لوحات التحكم غير المنشورة",
+    "headingPublished": "لوحات التحكم المنشورة",
+    "description": "راجع لوحات التحكم قيد الإعداد ثم انشرها على البوابة العامة."
+  },
+  "filters": {
+    "global": {
+      "title": "ابحث عن لوحات التحكم",
+      "description": "ابحث عن لوحات التحكم بالاسم أو الوصف",
+      "placeholder": "ابحث عن لوحات التحكم..."
+    }
+  },
+  "list": {
+    "heading": "لوحات التحكم",
+    "totalLabel": "المجموع: {{count}}",
+    "entityType": "النوع",
+    "displayPlace": "مكان العرض",
+    "placeTypes": {
+      "mainPage": "الصفحة الرئيسية",
+      "governorate": "المحافظة",
+      "section": "القسم",
+      "folder": "التصنيف"
+    },
+    "actions": {
+      "publish": "نشر",
+      "unpublish": "إلغاء النشر",
+      "more": "إجراءات إضافية",
+      "edit": "تعديل",
+      "delete": "حذف"
+    }
+  },
+  "confirmPublishTitle": "نشر لوحة التحكم",
+  "confirmPublishMessage": "هل أنت متأكد من رغبتك في نشر هذه لوحة التحكم؟ سيصبح متاحًا للعامة.",
+  "confirmUnpublishTitle": "إلغاء نشر لوحة التحكم",
+  "confirmUnpublishMessage": "هل أنت متأكد من رغبتك في إلغاء نشر هذه لوحة التحكم؟ لن يكون مرئيًا للعامة.",
+  "updateSuccessTitle": "تم تحديث لوحة التحكم",
+  "updateSuccessMessage": "تم تحديث لوحة التحكم بنجاح.",
+  "cancel": "إلغاء",
+  "dialog": {
+    "title": "إضافة لوحة تحكم",
+    "steps": {
+      "selectDashboard": "اختيار لوحة التحكم",
+      "selectPlace": "اختيار المكان",
+      "dashboardInfo": "معلومات لوحة التحكم"
+    },
+    "placeStep": {
+      "mainPage": "الصفحة الرئيسية",
+      "governorate": "المحافظات",
+      "topics": "المواضيع الرئيسية",
+      "selectMainPage": "اختيار الصفحة الرئيسية",
+      "selectGovernorate": "اختيار محافظة",
+      "selectTopic": "اختيار موضوع",
+      "selectSection": "اختيار قسم",
+      "selectFolder": "اختيار مجلد",
+      "loading": "جاري التحميل...",
+      "error": "حدث خطأ في تحميل البيانات",
+      "searchPlaceholder": "ابحث...",
+      "clearSearch": "مسح"
+    },
+    "infoStep": {
+      "nameEn": "الاسم بالإنجليزية",
+      "nameAr": "الاسم بالعربية",
+      "descEn": "الوصف بالإنجليزية",
+      "descAr": "الوصف بالعربية",
+      "nameEnPlaceholder": "أدخل الاسم بالإنجليزية",
+      "nameArPlaceholder": "أدخل الاسم بالعربية",
+      "descEnPlaceholder": "أدخل الوصف بالإنجليزية",
+      "descArPlaceholder": "أدخل الوصف بالعربية"
+    },
+    "searchPlaceholder": "ابحث عن لوحات التحكم…",
+    "clearSearch": "مسح",
+    "noResults": "لا توجد لوحات تحكم مطابقة لبحثك.",
+    "actions": {
+      "cancel": "إلغاء",
+      "next": "التالي",
+      "previous": "السابق",
+      "confirm": "تأكيد"
+    }
+  },
+  "editDialog": {
+    "title": "تعديل لوحة التحكم",
+    "nameEn": "الاسم بالإنجليزية",
+    "nameAr": "الاسم بالعربية",
+    "descEn": "الوصف بالإنجليزية",
+    "descAr": "الوصف بالعربية",
+    "nameEnPlaceholder": "أدخل الاسم بالإنجليزية",
+    "nameArPlaceholder": "أدخل الاسم بالعربية",
+    "descEnPlaceholder": "أدخل الوصف بالإنجليزية",
+    "descArPlaceholder": "أدخل الوصف بالعربية",
+    "save": "حفظ",
+    "cancel": "إلغاء"
+  },
+  "deleteDialog": {
+    "title": "حذف لوحة التحكم",
+    "message": "هل أنت متأكد من رغبتك في حذف هذه لوحة التحكم؟ سيتم حذف لوحة التحكم والبيانات ذات الصلة بشكل دائم. لا يمكن التراجع عن هذا الإجراء.",
+    "confirm": "حذف",
+    "cancel": "إلغاء",
+    "deleting": "جاري الحذف..."
+  },
+  "createSuccessTitle": "تم إنشاء لوحة التحكم",
+  "createSuccessMessage": "تم إنشاء لوحة التحكم بنجاح.",
+  "createErrorTitle": "فشل إنشاء لوحة التحكم",
+  "createErrorMessage": "حدث خطأ أثناء إنشاء لوحة التحكم.",
+  "errors": {
+    "notFoundTitle": "غير موجود",
+    "notFoundMessage": "لم يتم العثور على لوحة التحكم.",
+    "noPermissionTitle": "وصول مرفوض",
+    "noPermissionMessage": "ليست لديك صلاحية لتحديث لوحات التحكم.",
+    "rateLimitTitle": "تم تجاوز الحد",
+    "rateLimitMessage": "طلبات كثيرة. الرجاء المحاولة لاحقاً.",
+    "serverErrorTitle": "خطأ في الخادم",
+    "serverErrorMessage": "حدث خطأ داخلي في الخادم. الرجاء المحاولة لاحقاً.",
+    "supersetDashboardIdExists": "لوحة التحكم بهذا المعرف موجودة بالفعل.",
+    "validationTitle": "خطأ في التحقق",
+    "validationMessage": "الرجاء التحقق من النموذج والمحاولة مرة أخرى.",
+    "unexpectedErrorTitle": "حدث خطأ",
+    "unexpectedErrorMessage": "حدث خطأ غير متوقع. الرجاء المحاولة مرة أخرى."
+  }
+}
