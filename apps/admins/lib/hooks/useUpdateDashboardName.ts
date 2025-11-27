@@ -44,29 +44,24 @@ export function useUpdateDashboardName(
       } else {
         // Handle validation errors from API
         if (response.error) {
-          handleResponseLike({
-            response: {
-              status: response.status,
-              data: response.error,
-            },
-            defaultTitle: 'Failed to Update Dashboard',
-            defaultMessage: 'Please check the form and try again.',
-          });
+          showToast(
+            'error',
+            'Failed to Update Dashboard',
+            'Please check the form and try again.'
+          );
         }
 
         // Call custom error handler
-        options?.onError?.(response.error || new Error('Failed to update dashboard'));
+        options?.onError?.(
+          response.error || new Error('Failed to update dashboard')
+        );
       }
     },
     onError: (error) => {
-      handleException(error, {
-        defaultTitle: 'Failed to Update Dashboard',
-        defaultMessage: 'An unexpected error occurred. Please try again.',
-      });
+      handleException(error);
 
       // Call custom error handler
       options?.onError?.(error);
     },
   });
 }
-

@@ -567,8 +567,8 @@ function TopicListItem({
                     onClick={() => onSectionSelect(section)}
                     hasChildren={hasFolders}
                     isExpanded={isSectionExpanded}
-                    onToggle={(e) => {
-                      onSectionToggle(section.id, e);
+                    onToggle={() => {
+                      onSectionToggle(section.id);
                     }}
                     indentLevel={2}
                     count={section.children_count}

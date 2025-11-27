@@ -38,29 +38,20 @@ export function useDeleteDashboard(options?: UseDeleteDashboardOptions) {
       } else {
         // Handle error responses
         if (response.error) {
-          handleResponseLike({
-            response: {
-              status: response.status,
-              data: response.error,
-            },
-            defaultTitle: 'Failed to Delete Dashboard',
-            defaultMessage: 'Please try again.',
-          });
+          showToast('error', 'Failed to Delete Dashboard', 'Please try again.');
         }
 
         // Call custom error handler
-        options?.onError?.(response.error || new Error('Failed to delete dashboard'));
+        options?.onError?.(
+          response.error || new Error('Failed to delete dashboard')
+        );
       }
     },
     onError: (error) => {
-      handleException(error, {
-        defaultTitle: 'Failed to Delete Dashboard',
-        defaultMessage: 'An unexpected error occurred. Please try again.',
-      });
+      handleException(error);
 
       // Call custom error handler
       options?.onError?.(error);
     },
   });
 }
-

@@ -127,17 +127,14 @@ export default function DashboardCollection({
         </div>
         <span className="text-sm text-neutral-dark-neutral">
           {t('list.totalLabel', {
-            count:
-              typeof totalCount === 'number' ? totalCount : dashboards.length,
-            defaultValue: `Total: ${
-              typeof totalCount === 'number' ? totalCount : dashboards.length
-            }`,
+            count: dashboards.length,
+            defaultValue: `Total: ${dashboards.length}`,
           })}
         </span>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2 xl:grid-cols-3">
-        {dashboards.map((dashboard) => {
+        {dashboards.map((dashboard: DashboardCardData) => {
           const title = locale === 'ar' ? dashboard.nameAr : dashboard.nameEn;
           const description =
             locale === 'ar' ? dashboard.descriptionAr : dashboard.descriptionEn;
