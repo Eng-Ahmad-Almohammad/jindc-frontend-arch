@@ -45,7 +45,7 @@ export default function MainSectors({
 
   return (
     <div className="w-full group h-full min-h-[290px] ">
-      <div className="flex flex-col bg-neutral-white/50 h-full justify-between rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.08)] overflow-hidden transition-transform duration-200  ">
+      <div className="flex flex-col dark:bg-gradient-dark dark:border-border-primary dark:border-2 dark:shadow-drop-shadow bg-neutral-white/50 h-full justify-between rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.08)] overflow-hidden transition-transform duration-200  ">
         <div className="relative h-44 overflow-hidden ">
           <div
             className="absolute inset-0 bg-cover bg-center  transition-transform duration-500 ease-out group-hover:scale-150"
@@ -86,7 +86,7 @@ export default function MainSectors({
           </div>
         </div>
         <div className="flex flex-col items-center text-center px-6 py-8 gap-6">
-          <p className="text-brand-steel/80 word-break leading-7 line-clamp-2">
+          <p className="text-brand-steel/80 dark:text-neutral-white word-break leading-7 line-clamp-2">
             {description}
           </p>
           <button

@@ -66,12 +66,14 @@ export function NumberCounter({
           return (
             <div
               key={index}
-              className="bg-neutral-aqua rounded-xl px-2 py-2 shadow-md flex items-center justify-center min-w-[50px] h-[70px]"
+              className="bg-neutral-aqua dark:bg-gradient-dark dark:border-2 dark:shadow-drop-shadow dark:border-border-primary rounded-xl px-2 py-2 shadow-md flex items-center justify-center min-w-[50px] h-[70px]"
               style={{
                 boxShadow: '0 0 20px 0 rgba(0, 191, 255, 0.4)',
               }}
             >
-              <span className="text-white text-4xl font-bold">{char}</span>
+              <span className="text-white text-4xl dark:text-neutral-aqua font-bold">
+                {char}
+              </span>
             </div>
           );
         })}

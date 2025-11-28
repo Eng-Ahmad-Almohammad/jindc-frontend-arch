@@ -121,19 +121,19 @@ export default function ViewTopicPage() {
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
-      <div className="flex flex-col gap-4 w-full rounded-t-xl bg-white">
+      <div className="flex flex-col gap-4 w-full rounded-t-xl bg-white dark:bg-gradient-dark dark:border-border-primary dark:border-2 dark:shadow-drop-shadow rounded-2xl">
         {isLoading ? (
           <Skeleton className="w-full h-[349px] rounded-2xl" />
         ) : (
           <div
-            className="flex flex-col gap-4 bg-white items-start justify-ceter w-full  pt-15 px-15 md:min-h-[349px] rounded-2xl  mx-auto"
+            className="flex flex-col gap-4 bg-white dark:bg-none dark:bg-background items-start justify-ceter w-full  pt-15 px-15 md:min-h-[349px] rounded-2xl  mx-auto"
             style={{
               backgroundImage: `url(${background})`,
               backgroundSize: 'cover',
               backgroundPosition: 'center',
             }}
           >
-            <span className="text-7xl font-medium text-white drop-shadow-sm w-[90%] bg-gray-500/50 p-7 rounded-2xl">
+            <span className="text-7xl font-medium text-white drop-shadow-sm w-[90%] bg-gray-500/50 dark:bg-gray-800/70 p-7 rounded-2xl">
               {name}
             </span>
           </div>
@@ -141,7 +141,7 @@ export default function ViewTopicPage() {
         <div className="flex flex-col gap-8 w-full p-10">
           <div className="flex items-center gap-2 h-6">
             <div className="p-[0.20em] bg-gradient-to-b from-brand-blue to-neutral-aqua  rounded-2xl h-full" />
-            <span className="text-3xl  font-bold text-brand-steel-blue">
+            <span className="text-3xl  font-bold text-brand-steel-blue dark:text-neutral-white">
               {t('overview')}
             </span>
           </div>
@@ -152,7 +152,7 @@ export default function ViewTopicPage() {
               <Skeleton className="h-4 w-5/6" />
             </div>
           ) : (
-            <p className="text-brand-steel-blue/80 leading-7 font-arabic">
+            <p className="text-brand-steel-blue/80 dark:text-neutral-white leading-7 font-arabic">
               {description}
             </p>
           )}
@@ -160,7 +160,7 @@ export default function ViewTopicPage() {
         <div className="flex flex-col gap-8 w-full p-10">
           <div className="flex items-center gap-2 h-6">
             <div className="p-[0.20em]  bg-gradient-to-b from-brand-blue to-neutral-aqua rounded-2xl h-full" />{' '}
-            <span className="text-3xl  font-bold text-brand-steel-blue">
+            <span className="text-3xl  font-bold text-brand-steel-blue dark:text-neutral-white">
               {t('kpis')}
             </span>
           </div>
@@ -179,7 +179,7 @@ export default function ViewTopicPage() {
         <div className="flex flex-col gap-8 w-full p-10">
           <div className="flex items-center gap-2 h-6">
             <div className="p-[0.20em] bg-gradient-to-b from-brand-blue to-neutral-aqua  rounded-2xl h-full" />{' '}
-            <span className="text-3xl  font-bold text-brand-steel-blue">
+            <span className="text-3xl  font-bold text-brand-steel-blue dark:text-neutral-white">
               {t('subTopics')}
             </span>
           </div>
@@ -198,11 +198,11 @@ export default function ViewTopicPage() {
                   onClick={() => {
                     router.push(`/topics/${id}/${item.id}`);
                   }}
-                  className=" group hover:border-neutral-aqua "
+                  className=" group hover:border-neutral-aqua dark:bg-gradient-dark dark:border-border-primary dark:border-2 dark:shadow-drop-shadow dark"
                   key={item.id}
                 >
                   <div className="  p-10  text-center    transition-all duration-300 cursor-pointer">
-                    <span className="text-xl  font-medium text-brand-steel-blue group-hover:underline">
+                    <span className="text-xl  font-medium text-brand-steel-blue dark:text-neutral-white  group-hover:underline">
                       {language === 'ar' ? item.name_ar : item.name_en}
                     </span>
                   </div>
@@ -210,7 +210,7 @@ export default function ViewTopicPage() {
               ))
             ) : (
               <div className="col-span-3 flex items-center justify-center py-10">
-                <p className="text-xl font-medium text-brand-steel-blue/60">
+                <p className="text-xl font-medium text-brand-steel-blue/60 dark:text-neutral-white">
                   {t('noDataAvailable')}
                 </p>
               </div>
@@ -220,7 +220,7 @@ export default function ViewTopicPage() {
         <div className="flex flex-col gap-8 w-full p-10">
           <div className="flex items-center gap-2 h-6 ">
             <div className="p-[0.20em] bg-gradient-to-b from-brand-blue to-neutral-aqua  rounded-2xl h-full" />{' '}
-            <span className="text-3xl  font-bold text-brand-steel-blue">
+            <span className="text-3xl  font-bold text-brand-steel-blue dark:text-neutral-white">
               {t('qa')}
             </span>
           </div>
@@ -231,7 +231,7 @@ export default function ViewTopicPage() {
             ) : (
               topic?.metadata?.quality_standards_file && (
                 <a
-                  className="flex items-center gap-2 text-lg font-medium text-black underline cursor-pointer hover:text-brand-blue transition-colors"
+                  className="flex items-center gap-2 text-lg font-medium text-black dark:text-neutral-white underline cursor-pointer hover:text-brand-blue dark:hover:text-neutral-aqua transition-colors"
                   href={`${apiURL}${topic.metadata.quality_standards_file}`}
                   download
                   target="_blank"

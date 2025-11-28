@@ -9,7 +9,7 @@ import { GovernorateDetailsPanel } from '@/components/GovernorateDetailsPanel';
 import { formatArabicDate } from '@/lib/utils/date-utils';
 import { usePopulationClock } from '@/lib/hooks/usePopulationClock';
 import '@/styles/animations.css';
-
+import { useTheme } from 'next-themes';
 import SearchInput from '@/components/SearchInput';
 import EmblaCards from '@jindc/ui/components/slider';
 import KpiCard from '@/components/KpiCard';
@@ -59,6 +59,7 @@ const getKpiIcon = (kpiId: string): string => {
 export default function Home() {
   const { t, i18n } = useTranslation('homepage');
   const language = i18n.language as 'en' | 'ar';
+  const { theme } = useTheme();
   const { data: topics, isLoading: isLoadingTopics } = useTopics();
   const { data: kpis, isLoading: isLoadingKPIs } = useKPIs('main');
   // Memoize mainTopics to prevent infinite rerenders
@@ -247,9 +248,9 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       {/* Header Section */}
-      <header className="py-4 px-4 sm:py-5 sm:px-6 ">
+      <header className="py-4 px-4 sm:py-5 sm:px-6 dark:border-b dark:border-border-primary30">
         <div className="max-w-2xl flex flex-col gap-3 mx-auto">
-          <h1 className="text-2xl sm:text-3xl font-medium mx-auto text-brand-primary-royal-blue mb-2">
+          <h1 className="text-2xl sm:text-3xl font-medium mx-auto text-brand-primary-royal-blue dark:text-neutral-white mb-2">
             {t('welcome')}
           </h1>
           {/* Search Bar */}
@@ -266,7 +267,7 @@ export default function Home() {
         {/* Main Content - Map and Side Panel */}
         <div className="flex flex-col lg:flex-row gap-4 sm:gap-6 mx-auto">
           {/* Side Panel - 1/3 width */}
-          <div className="flex flex-col gap-3 w-full lg:w-auto mx-auto lg:mx-0">
+          <div className="flex flex-col gap-3 w-full dark:bg-gradient-dark lg:w-auto mx-auto lg:mx-0">
             {!selectedGovernorate ? (
               <PopulationClockPanel
                 totalPopulation={totalPopulation}
@@ -290,7 +291,7 @@ export default function Home() {
           </div>
           {/* Map Section - 2/3 width */}
           <section
-            className="flex-1 lg:flex-[2] min-h-[300px] sm:min-h-[400px] lg:min-h-[500px] relative rounded-lg border border-gray-200 overflow-hidden w-full"
+            className="flex-1 lg:flex-[2] min-h-[300px] sm:min-h-[400px] lg:min-h-[500px] relative rounded-lg border border-gray-200 overflow-hidden w-full dark:border-border-primary dark:shadow-drop-shadow dark:bg-gradient-dark"
             style={{
               background: 'linear-gradient(270deg, #F8FAFC 0%, #F1F5F9 100%)',
             }}
@@ -300,11 +301,12 @@ export default function Home() {
               width="100%"
               language={language}
               onGovernorateClick={handleGovernorateClick}
+              isDark={theme === 'dark'}
             />
           </section>
         </div>
         <div className="flex flex-col gap-2 sm:gap-3 pt-6 sm:pt-8 lg:pt-10">
-          <span className="text-xl sm:text-2xl font-medium text-brand-steel">
+          <span className="text-xl sm:text-2xl font-medium text-brand-steel dark:text-neutral-white">
             {t('mainKpis')}
           </span>
           <div>
@@ -316,7 +318,7 @@ export default function Home() {
           </div>
         </div>
         <div className="flex flex-col gap-2 sm:gap-3 pt-6 sm:pt-8 lg:pt-10">
-          <span className="text-xl sm:text-2xl font-medium text-brand-steel">
+          <span className="text-xl sm:text-2xl font-medium text-brand-steel dark:text-neutral-white">
             {t('mainSectors')}
           </span>
           <div className="flex gap-2 sm:gap-4">
@@ -328,7 +330,7 @@ export default function Home() {
           </div>
         </div>
         <div className="flex flex-col gap-2 sm:gap-3 pt-6 sm:pt-8 lg:pt-10">
-          <span className="text-xl sm:text-2xl font-medium text-brand-steel">
+          <span className="text-xl sm:text-2xl font-medium text-brand-steel dark:text-neutral-white">
             {t('NationalStatistics')} - {t('kingdom')}
           </span>
           <div>

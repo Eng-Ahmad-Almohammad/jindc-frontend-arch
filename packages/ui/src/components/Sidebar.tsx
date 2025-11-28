@@ -17,15 +17,7 @@ export interface SidebarMenuItem {
   /**
    * Icon path (URL or path to icon image)
    */
-  icon: string;
-  /**
-   * Icon width (default: 20)
-   */
-  iconWidth?: number;
-  /**
-   * Icon height (default: 20)
-   */
-  iconHeight?: number;
+  icon: React.ReactNode;
   /**
    * Optional click handler for the menu item
    */
@@ -312,7 +304,7 @@ export default function SidebarMenu({
       >
         <Sidebar
           collapsed={collapsed}
-          className={`bg-white  shadow-md overflow-hidden !w-[60px] ${
+          className={`bg-white dark:bg-gradient-dark dark:shadow-drop-shadow dark:border-x-2 dark:!border-border-primary shadow-md overflow-hidden !w-[60px] ${
             collapsed ? 'hidden md:block' : ''
           }`}
           width="360px"
@@ -328,7 +320,7 @@ export default function SidebarMenu({
                   width={35}
                   height={35}
                   alt="Icon"
-                  className="bg-brand-primary-royal-blue p-[3px] rounded-lg"
+                  className="bg-brand-primary-royal-blue dark:bg-neutral-aqua p-[3px] rounded-lg"
                 />
               }
               className="flex flex-col bg-neutral-aqua20 p-1  items-center justify-center py-4 mb-8"
@@ -355,24 +347,21 @@ export default function SidebarMenu({
                   }
                 >
                   <MenuItem
-                    icon={renderIcon(
-                      item.icon,
-                      item.iconWidth,
-                      item.iconHeight,
-                      item.label
-                    )}
-                    className="px-1 rounded-full hover:rounded-full"
+                    icon={item.icon}
+                    className="group px-1 rounded-full hover:rounded-full"
                     onClick={() => handleMenuItemClick(item)}
                   >
                     {item.hasSubmenu ? (
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 dark:group-hover:text-border-primary">
                         {item.label}
                         {currentLocale === 'en'
                           ? submenuIconLTR
                           : submenuIconRTL}
                       </div>
                     ) : (
-                      item.label
+                      <div className="dark:group-hover:text-border-primary">
+                        {item.label}
+                      </div>
                     )}
                   </MenuItem>
 
@@ -382,7 +371,7 @@ export default function SidebarMenu({
                     openSubmenu === item.id &&
                     item.submenuItems && (
                       <div
-                        className={`mt-2 flex flex-col gap-1 ${
+                        className={`mt-2 flex flex-col gap-1  ${
                           currentLocale === 'ar' ? 'mr-4' : 'ml-4'
                         }`}
                       >
@@ -424,7 +413,7 @@ export default function SidebarMenu({
                                             subItem.iconHeight,
                                             subItem.name
                                           )}
-                                          className="px-1 rounded-full font-light h-[3rem] submenu-items hover:rounded-full text-sm"
+                                          className="group px-1 rounded-full dark:group-hover:text-border-primary font-light h-[3rem] submenu-items hover:rounded-full text-sm"
                                           onClick={() =>
                                             handleSubmenuItemClick(
                                               subItem,
@@ -432,7 +421,7 @@ export default function SidebarMenu({
                                             )
                                           }
                                         >
-                                          <div className="flex items-center gap-2">
+                                          <div className="flex items-center gap-2 dark:group-hover:text-border-primary">
                                             {subItem.name}
                                             {hasSections &&
                                               (currentLocale === 'en'
@@ -490,7 +479,7 @@ export default function SidebarMenu({
                                                         (section) => (
                                                           <MenuItem
                                                             key={section.id}
-                                                            className="px-1 rounded-full submenu-items !h-[40px] font-light hover:rounded-full text-sm"
+                                                            className=" px-1 rounded-full submenu-items !h-[40px] font-light hover:rounded-full text-sm dark:hover:text-border-primary"
                                                             onClick={() => {
                                                               if (
                                                                 section.onClick
@@ -509,7 +498,7 @@ export default function SidebarMenu({
                                                       {hasMore &&
                                                         !isExpanded && (
                                                           <MenuItem
-                                                            className="px-1 rounded-full  !h-[40px] font-light hover:rounded-full text-sm"
+                                                            className=" px-1 rounded-full  !h-[40px] font-light hover:rounded-full text-sm dark:hover:text-border-primary"
                                                             onClick={() => {
                                                               // Use section.onShowMore if available (navigates to topic page),
                                                               // otherwise fall back to subItem.onClick
@@ -545,7 +534,7 @@ export default function SidebarMenu({
                                   {hasMoreSubmenuItems &&
                                     !isSubmenuExpanded && (
                                       <MenuItem
-                                        className="px-1 rounded-full hover:rounded-full text-sm "
+                                        className=" px-1 rounded-full hover:rounded-full text-sm dark:hover:text-border-primary"
                                         onClick={() => {
                                           // setExpandedSubmenus((prev) => {
                                           //   const newSet = new Set(prev);
@@ -575,7 +564,7 @@ export default function SidebarMenu({
         {/* Toggle Button */}
         <button
           className={`group ${currentLocale === 'ar' ? 'rounded-l-2xl' : 'rounded-r-2xl'} bg-gradient-to-r from-brand-blue to-neutral-aqua
- text-neutral-white w-4 mt-[15rem] h-16 md:h-24 hover:w-5 top-9 hover:shadow-[2px_0px_32px_-2px_black] transition-all duration-300 ease-in-out`}
+ text-neutral-white w-4 mt-[15rem] h-16 md:h-24 hover:w-5 top-9 hover:shadow-[2px_0px_32px_-2px_black] transition-all duration-300 ease-in-out dark:bg-none dark:bg-neutral-aqua`}
           onClick={() => setCollapsed(!collapsed)}
         >
           {collapsed

@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import * as Highcharts from 'highcharts';
+import { useTheme } from 'next-themes';
 const HighchartsReact = dynamic(() => import('highcharts-react-official'), {
   ssr: false,
 });
@@ -22,7 +23,7 @@ export default function Donut3DChart({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [options, setOptions] = useState<any>(null);
   const [is3DLoaded, setIs3DLoaded] = useState(false);
-
+  const { theme } = useTheme();
   useEffect(() => {
     // Load the 3D module and wait for it to be ready
     const load3DModule = async () => {
@@ -75,7 +76,7 @@ export default function Donut3DChart({
             style: {
               fontFamily: 'Gotham',
               fontSize: '16px',
-              color: '#1e40af',
+              color: theme === 'dark' ? '#ffffff' : '#1e40af',
             },
             format: `
           <div style="text-align:center;">
@@ -100,7 +101,6 @@ export default function Donut3DChart({
             y: item.y,
             color: item.color,
             value: item.value,
-
           })),
         },
       ],

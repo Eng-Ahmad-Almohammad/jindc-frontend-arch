@@ -6,6 +6,9 @@
 .css-wx7wi4 {
   margin: 0 !important;
 }
+.dark .css-wx7wi4 {
+  border-color: var(--brand-dark-navy) !important;
+}
 .ps-menu-button {
   padding-left: 5px !important;
   padding-right: 5px !important;
@@ -14,4 +17,10 @@
   height: 40px !important;
 }
 div .highcharts-data-labels > :first-child {
+}
+.ps-sidebar-container {
+  background-color: transparent !important;
+}
+.dark .ps-sidebar-container {
+  background-color: var(--color-background) !important;
 }

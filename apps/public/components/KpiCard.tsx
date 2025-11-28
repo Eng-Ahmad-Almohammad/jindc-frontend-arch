@@ -34,7 +34,7 @@ export default function KpiCard({
   }
 
   return (
-    <div className="flex flex-col items-center justify-center h-full gap-2 bg-neutral-white/50 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.08)] p-6 w-full max-w-sm mx-auto transition-transform duration-200 hover:shadow-[0_4px_12px_rgba(0,0,0,0.12)] hover:scale-[1.03]">
+    <div className="flex flex-col items-center dark:bg-gradient-dark dark:border-border-primary dark:border-2 dark:shadow-drop-shadow justify-center h-full gap-2 bg-neutral-white/50 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.08)] p-6 w-full max-w-sm mx-auto transition-transform duration-200 hover:shadow-[0_4px_12px_rgba(0,0,0,0.12)] hover:scale-[1.03]">
       {/* Icon Section */}
       <div className="flex items-center p-2 border-2 border-neutral-aqua bg-neutral-icon-bg10 rounded-full justify-center">
         {SelectedIcon && (
@@ -44,14 +44,20 @@ export default function KpiCard({
 
       {/* Label Section */}
       <div className="text-center">
-        <p className="text-md font-medium text-brand-steel-blue">{label}</p>
+        <p className="text-md font-medium dark:text-neutral-white text-brand-steel-blue">
+          {label}
+        </p>
       </div>
-      {date && <span className="text-lg text-brand-steel-blue">{date}</span>}
+      {date && (
+        <span className="text-lg dark:text-neutral-white text-brand-steel-blue">
+          {date}
+        </span>
+      )}
 
       {/* Value and Trend Section */}
       <div className="flex items-center justify-center gap-2">
         {trend && (
-          <div className="flex items-center text-brand-steel-blue">
+          <div className="flex items-center dark:text-neutral-white text-brand-steel-blue">
             {trend === 'down' ? (
               <TrendingDown width={30} height={30} strokeWidth={2} />
             ) : (
@@ -59,7 +65,7 @@ export default function KpiCard({
             )}
           </div>
         )}
-        <span className="text-3xl  font-medium tracking-widest   text-brand-steel-blue ">
+        <span className="text-3xl  font-medium tracking-widest   dark:text-neutral-white text-brand-steel-blue ">
           {value}
         </span>
       </div>

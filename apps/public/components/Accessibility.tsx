@@ -2,8 +2,8 @@
 import { useTranslation } from 'react-i18next';
 import { useRouter, usePathname } from 'next/navigation';
 import AccessibilityBase from '@jindc/ui/components/Accessibility';
-import { useDarkreaderHook } from '@/lib/hooks/useDarkreader';
 import i18nConfig from '@/i18nConfig';
+import { useTheme } from 'next-themes';
 
 /**
  * Accessibility wrapper component for the public app
@@ -11,11 +11,14 @@ import i18nConfig from '@/i18nConfig';
  * with the public app's i18n, routing, and dark mode implementations
  */
 export default function Accessibility(): React.ReactElement {
+  const { resolvedTheme, setTheme } = useTheme();
+  const isDark = resolvedTheme === 'dark';
+  const toggleDark = () => setTheme(isDark ? 'light' : 'dark');
+
   const router = useRouter();
   const { t, i18n } = useTranslation('layout');
   const currentLocale = i18n.language;
   const currentPathname = usePathname();
-  const { isDark, toggleDark } = useDarkreaderHook();
 
   const handleLanguageChange = (newLocale: string, currentPathname: string) => {
     // set cookie for next-i18n-router
