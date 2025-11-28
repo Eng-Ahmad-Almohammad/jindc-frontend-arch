@@ -151,7 +151,7 @@ export default function SectionPage() {
   return (
     <div>
       {/* Header */}
-      <div className="shadow-lg h-[250px] sm:px-6 border-b bg-gradient-to-r from-brand-blue to-neutral-aqua rounded-b-xl border-[#DBEAFE]">
+      <div className="shadow-lg h-[250px] sm:px-6 border-b bg-gradient-to-r from-brand-blue to-neutral-aqua dark:bg-none dark:bg-background dark:border-border-primary dark:border-b-2 dark:shadow-drop-shadow rounded-b-xl border-[#DBEAFE]">
         <div className="max-w-7xl h-full  px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col gap-6  pt-7 items-start justify-between">
             <Breadcrumb className="relative top-[-20px]">
@@ -163,7 +163,7 @@ export default function SectionPage() {
                 </BreadcrumbItem>
                 <BreadcrumbSeparator className="text-neutral-white" />
                 <BreadcrumbItem>
-                  <BreadcrumbLink className="text-neutral-white" href="/">
+                  <BreadcrumbLink className="text-neutral-white" href="/topics">
                     {t('mainTopics')}
                   </BreadcrumbLink>
                 </BreadcrumbItem>
@@ -216,7 +216,7 @@ export default function SectionPage() {
           <div className="flex flex-col gap-2 pt-10">
             <div className="flex items-center gap-2 h-6">
               <div className="p-[0.20em] bg-gradient-to-b from-brand-blue to-neutral-aqua  rounded-2xl h-full" />
-              <span className="text-3xl  font-bold text-brand-steel-blue">
+              <span className="text-3xl  font-bold text-brand-steel-blue dark:text-neutral-white">
                 {t('mainKpis')}
               </span>
             </div>
@@ -235,7 +235,7 @@ export default function SectionPage() {
           <div className="flex flex-col gap-8 w-full p-10">
             <div className="flex items-center gap-2 h-6">
               <div className="p-[0.20em] bg-gradient-to-b from-brand-blue to-neutral-aqua  rounded-2xl h-full" />
-              <span className="text-3xl  font-bold text-brand-steel-blue">
+              <span className="text-3xl  font-bold text-brand-steel-blue dark:text-neutral-white">
                 {t('overview')}
               </span>
             </div>
@@ -247,7 +247,7 @@ export default function SectionPage() {
                 <Skeleton className="h-4 w-4/5" />
               </div>
             ) : (
-              <p className="text-brand-steel-blue/80 leading-7 font-arabic">
+              <p className="text-brand-steel-blue/80 dark:text-neutral-white leading-7 font-arabic">
                 {description}
               </p>
             )}
@@ -273,7 +273,7 @@ export default function SectionPage() {
           <div className="flex flex-col gap-8 w-full p-10">
             <div className="flex items-center gap-2 h-6">
               <div className="p-[0.20em] bg-gradient-to-b from-brand-blue to-neutral-aqua  rounded-2xl h-full" />
-              <span className="text-3xl  font-bold text-brand-steel-blue">
+              <span className="text-3xl  font-bold text-brand-steel-blue dark:text-neutral-white">
                 {t('statisticalProducts')}
               </span>
             </div>
@@ -296,7 +296,7 @@ export default function SectionPage() {
                 </div>
               ) : !section?.children_hierarchy ||
                 section.children_hierarchy.length === 0 ? (
-                <div className="w-full p-8 text-center text-gray-500">
+                <div className="w-full p-8 text-center text-gray-500 dark:text-neutral-white">
                   <p className="text-lg">
                     {i18n.language === 'ar'
                       ? 'لا توجد بيانات متاحة'
@@ -317,9 +317,9 @@ export default function SectionPage() {
                           ? product.name_ar
                           : product.name_en
                       }
-                      className="shadow-[0_10px_30px_rgba(0,0,0,0.08)] border-2 border-neutral-aqua20 my-4 px-4 py-2 rounded-4xl"
+                      className="shadow-[0_10px_30px_rgba(0,0,0,0.08)] dark:bg-gradient-dark dark:border-border-primary dark:border-2 dark:shadow-drop-shadow border-2 border-neutral-aqua20 my-4 px-4 py-2 rounded-4xl"
                     >
-                      <AccordionTrigger className=" text-brand-steel-blue/80 font-medium text-lg flex justify-between">
+                      <AccordionTrigger className=" text-brand-steel-blue/80 dark:text-neutral-white font-medium text-lg flex justify-between">
                         <div className="flex items-center gap-2">
                           <div className="p-[0.10em] bg-gradient-to-b from-brand-blue to-neutral-aqua  rounded-2xl h-full" />
                           {i18n.language === 'ar'
@@ -347,7 +347,7 @@ export default function SectionPage() {
                               <TableRow>
                                 <TableCell
                                   colSpan={tableHeader.length}
-                                  className="text-center py-8 text-gray-500"
+                                  className="text-center py-8 text-gray-500 dark:text-neutral-white"
                                 >
                                   {i18n.language === 'ar'
                                     ? 'لا توجد بيانات متاحة'
@@ -358,9 +358,9 @@ export default function SectionPage() {
                               product?.datasets?.map((dataset) => (
                                 <TableRow
                                   key={dataset.id}
-                                  className="bg-neutral-white hover:bg-neutral-aqua20 divide-x divide-gray-200"
+                                  className="bg-neutral-white dark:bg-background hover:bg-neutral-aqua20 dark:hover:bg-border-primary30 divide-x divide-gray-200 dark:divide-border-primary30"
                                 >
-                                  <TableCell className="text-center break-words w-[20%] text-brand-steel-blue/80">
+                                  <TableCell className="text-center break-words w-[20%] text-brand-steel-blue/80 dark:text-neutral-white">
                                     <p key={dataset.id}>
                                       {i18n.language === 'ar'
                                         ? dataset.name_ar
@@ -372,30 +372,30 @@ export default function SectionPage() {
                                       <DialogTrigger>
                                         <a
                                           href="#"
-                                          className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer"
+                                          className="text-brand-steel-blue/80 dark:text-neutral-white hover:text-brand-blue dark:hover:text-neutral-aqua underline cursor-pointer"
                                         >
                                           {t('view')}
                                         </a>
                                       </DialogTrigger>
                                       <DialogContent
                                         showCloseButton={false}
-                                        className="min-w-4xl min-h-[90vh] overflow-y-auto"
+                                        className="min-w-4xl min-h-[90vh] overflow-y-auto dark:bg-background"
                                       >
-                                        <DialogHeader className="flex flex-row h-[3rem] justify-between border-b border-neutral-border-grey">
-                                          <DialogTitle className="text-2xl font-bold text-brand-steel-blue">
+                                        <DialogHeader className="flex flex-row h-[3rem] justify-between border-b border-neutral-border-grey dark:border-border-primary30">
+                                          <DialogTitle className="text-2xl font-bold text-brand-steel-blue dark:text-neutral-white">
                                             {t('displayMetadata')}
                                           </DialogTitle>
                                           <DialogClose className="flex items-start justify-center cursor-pointer">
-                                            <X className="h-6 w-6" />
+                                            <X className="h-6 w-6 dark:text-neutral-white" />
                                           </DialogClose>
                                         </DialogHeader>
                                         <div className="flex flex-col gap-6 mt-4">
                                           {/* Specified Table Section */}
-                                          <div className="border-2 border-gray-200 rounded-lg p-4 bg-gray-50">
-                                            <p className="text-sm font-medium text-gray-600 mb-2">
+                                          <div className="border-2 border-gray-200 dark:border-border-primary30 rounded-lg p-4 bg-gray-50 dark:bg-card">
+                                            <p className="text-sm font-medium text-gray-600 dark:text-neutral-white mb-2">
                                               {t('specifiedTable')}
                                             </p>
-                                            <p className="text-base text-brand-steel-blue font-medium">
+                                            <p className="text-base text-brand-steel-blue dark:text-neutral-white font-medium">
                                               {i18n.language === 'ar'
                                                 ? dataset.name_ar
                                                 : dataset.name_en}
@@ -404,10 +404,10 @@ export default function SectionPage() {
 
                                           {/* Descriptive Data Section */}
                                           <div className="flex flex-col gap-3">
-                                            <h3 className="text-xl font-bold text-brand-steel-blue">
+                                            <h3 className="text-xl font-bold text-brand-steel-blue dark:text-neutral-white">
                                               {t('metadata')}
                                             </h3>
-                                            <DialogDescription className="text-base text-gray-700 leading-relaxed">
+                                            <DialogDescription className="text-base text-gray-700 dark:text-neutral-white leading-relaxed">
                                               <p>
                                                 تلعب التجارة الخارجية دوراً
                                                 مهماً في العلاقات الاقتصادية بين
@@ -463,7 +463,7 @@ export default function SectionPage() {
                                         </div>
 
                                         {/* Action Buttons */}
-                                        <DialogFooter className="flex-row !justify-between gap-4 mt-6 pt-4 border-t border-gray-200">
+                                        <DialogFooter className="flex-row !justify-between gap-4 mt-6 pt-4 border-t border-gray-200 dark:border-border-primary30">
                                           <Button
                                             variant="default"
                                             className="bg-blue-600 hover:bg-blue-700 text-white"
@@ -489,43 +489,43 @@ export default function SectionPage() {
                                   <TableCell className="text-center w-[20%]">
                                     <a
                                       href={`/topics/${topicId}/${sectionId}/${dataset.id}`}
-                                      className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer"
+                                      className="text-brand-steel-blue/80 dark:text-neutral-white hover:text-brand-blue dark:hover:text-neutral-aqua underline cursor-pointer"
                                     >
                                       {t('viewDetails')}
                                     </a>
                                   </TableCell>
                                   <TableCell className="text-center w-[20%]">
-                                    <Eye className="w-5 h-5 text-brand-steel-blue/80 mx-auto" />
+                                    <Eye className="w-5 h-5 text-brand-steel-blue/80 dark:text-neutral-white mx-auto" />
                                   </TableCell>
                                   <TableCell className="text-center w-[20%]">
                                     <Dialog>
                                       <DialogTrigger>
                                         <a
                                           href="#"
-                                          className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer"
+                                          className="text-brand-steel-blue/80 dark:text-neutral-white hover:text-brand-blue dark:hover:text-neutral-aqua underline cursor-pointer"
                                         >
                                           {t('new')}
                                         </a>
                                       </DialogTrigger>
                                       <DialogContent
                                         showCloseButton={false}
-                                        className="min-w-4xl  overflow-y-auto"
+                                        className="min-w-4xl  overflow-y-auto dark:bg-background"
                                       >
-                                        <DialogHeader className="flex flex-row h-[3rem] justify-between border-b border-neutral-border-grey">
-                                          <DialogTitle className="text-2xl font-bold text-brand-steel-blue">
+                                        <DialogHeader className="flex flex-row h-[3rem] justify-between border-b border-neutral-border-grey dark:border-border-primary30">
+                                          <DialogTitle className="text-2xl font-bold text-brand-steel-blue dark:text-neutral-white">
                                             {t('createAPI')}
                                           </DialogTitle>
                                           <DialogClose className="flex items-start justify-center cursor-pointer">
-                                            <X className="h-6 w-6" />
+                                            <X className="h-6 w-6 dark:text-neutral-white" />
                                           </DialogClose>
                                         </DialogHeader>
                                         <div className="flex flex-col gap-6 mt-4">
                                           {/* Specified Table Section */}
-                                          <div className="border-2 border-gray-200 rounded-lg p-4 bg-gray-50">
-                                            <p className="text-sm font-medium text-gray-600 mb-2">
+                                          <div className="border-2 border-gray-200 dark:border-border-primary30 rounded-lg p-4 bg-gray-50 dark:bg-card">
+                                            <p className="text-sm font-medium text-gray-600 dark:text-neutral-white mb-2">
                                               {t('specifiedTable')}
                                             </p>
-                                            <p className="text-base text-brand-steel-blue font-medium">
+                                            <p className="text-base text-brand-steel-blue dark:text-neutral-white font-medium">
                                               {i18n.language === 'ar'
                                                 ? dataset.name_ar
                                                 : dataset.name_en}
@@ -534,26 +534,26 @@ export default function SectionPage() {
 
                                           {/* Descriptive Data Section */}
                                           <div className="flex flex-col gap-3">
-                                            <h3 className="text-xl font-bold text-brand-steel-blue">
+                                            <h3 className="text-xl font-bold text-brand-steel-blue dark:text-neutral-white">
                                               {t('selectCriteria')}:
                                             </h3>
-                                            <DialogDescription className="text-base text-gray-700 flex flex-col gap-8 leading-relaxed">
+                                            <DialogDescription className="text-base text-gray-700 dark:text-neutral-white flex flex-col gap-8 leading-relaxed">
                                               <div>
                                                 <div className="flex items-center gap-2 mb-2">
                                                   <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
-                                                  <Label className="text-brand-steel-blue/80 text-lg font-medium">
+                                                  <Label className="text-brand-steel-blue/80 dark:text-neutral-white text-lg font-medium">
                                                     {t('Male')}
                                                   </Label>
                                                 </div>
                                                 <div className="flex items-center gap-2 mb-2">
                                                   <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
-                                                  <Label className="text-brand-steel-blue/80 text-lg font-medium">
+                                                  <Label className="text-brand-steel-blue/80 dark:text-neutral-white text-lg font-medium">
                                                     {t('Female')}
                                                   </Label>
                                                 </div>
                                                 <div className="flex items-center gap-2 mb-2">
                                                   <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
-                                                  <Label className="text-brand-steel-blue/80 text-lg font-medium">
+                                                  <Label className="text-brand-steel-blue/80 dark:text-neutral-white text-lg font-medium">
                                                     {t('capital')}
                                                   </Label>
                                                 </div>
@@ -561,7 +561,7 @@ export default function SectionPage() {
                                               {isSaved && (
                                                 <div className="flex relative  flex-col items-start gap-2 mb-2">
                                                   <Label
-                                                    className={`absolute px-2 top-[-12px] bg-background text-brand-steel-blue/80 text-lg font-medium ${i18n.language === 'ar' ? 'right-4' : 'left-4'}`}
+                                                    className={`absolute px-2 top-[-12px] bg-background dark:bg-background text-brand-steel-blue/80 dark:text-neutral-white text-lg font-medium ${i18n.language === 'ar' ? 'right-4' : 'left-4'}`}
                                                   >
                                                     {t('callCreatedAPI')}
                                                   </Label>
@@ -577,7 +577,7 @@ export default function SectionPage() {
                                         </div>
 
                                         {/* Action Buttons */}
-                                        <DialogFooter className="flex-row !justify-between gap-4 mt-6 pt-4 border-t border-gray-200">
+                                        <DialogFooter className="flex-row !justify-between gap-4 mt-6 pt-4 border-t border-gray-200 dark:border-border-primary30">
                                           {!isSaved && (
                                             <Button
                                               variant="default"

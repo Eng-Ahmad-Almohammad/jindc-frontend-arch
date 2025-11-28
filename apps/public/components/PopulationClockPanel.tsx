@@ -4,6 +4,7 @@ import { ChevronDown, ChevronUp, Users } from 'lucide-react';
 import { useState, useEffect, useMemo } from 'react';
 import { addDays, subDays, format, getYear, getDate, getMonth } from 'date-fns';
 import { ar, enUS } from 'date-fns/locale';
+import { useTheme } from 'next-themes';
 interface PopulationClockPanelProps {
   totalPopulation: number;
   malePopulation: number;
@@ -44,7 +45,7 @@ export function PopulationClockPanel({
   const { t, i18n } = useTranslation('homepage');
   const locale = i18n.language === 'ar' ? ar : enUS;
   const [isChartReady, setIsChartReady] = useState(false);
-
+  const { theme } = useTheme();
   // Initialize date state from props
   const [selectedDate, setSelectedDate] = useState(() => {
     // Default to today's date
@@ -235,7 +236,7 @@ export function PopulationClockPanel({
         name: i18n.language === 'ar' ? 'الذكور' : 'Male',
         y: malePopulation,
         z: 0,
-        color: 'var(--color-brand-blue)',
+        color: `${theme === 'dark' ? 'var(--color-neutral-white-aqua)' : 'var(--color-brand-blue)'}`,
         value: maleValue,
         thickness: 10,
       },
@@ -243,7 +244,7 @@ export function PopulationClockPanel({
         name: i18n.language === 'ar' ? 'الإناث' : 'Female',
         y: femalePopulation,
         z: 0,
-        color: 'var(--color-neutral-aqua)',
+        color: `${theme === 'dark' ? 'var(--color-neutral-dos-bg)' : 'var(--color-neutral-aqua)'}`,
         value: femaleValue,
         thickness: 80,
       },
@@ -262,7 +263,7 @@ export function PopulationClockPanel({
   }, []);
 
   return (
-    <div className="flex-1 lg:flex-[1] border-2 border-neutral-aqua20  rounded-lg shadow-lg bg-neutral-white/50 animate-fade-in p-6">
+    <div className="flex-1 lg:flex-[1] border-2 border-neutral-aqua20  rounded-lg shadow-lg bg-neutral-white/50 animate-fade-in p-6 dark:!bg-gradient-dark dark:border-border-primary dark:shadow-drop-shadow">
       {/* Header */}
       <div className="flex items-center p-6 gap-3  mb-6">
         <Users
@@ -270,7 +271,7 @@ export function PopulationClockPanel({
           height={60}
           className=" p-3 border-1 border-neutral-aqua bg-neutral-icon-bg10 rounded-xl text-neutral-aqua"
         />
-        <h2 className="text-lg px-2   text-brand-steel-blue">
+        <h2 className="text-lg px-2 dark:text-neutral-white  text-brand-steel-blue">
           {t('PopulationClock')}
         </h2>
       </div>
@@ -289,7 +290,7 @@ export function PopulationClockPanel({
           />
         </div>
       </div>
-      <div className="text-lg font-light text-brand-steel-blue mx-6">
+      <div className="text-lg font-light text-brand-steel-blue dark:text-neutral-white  mx-6">
         {t('populationGrowth')}
       </div>
       {/*  Chart */}
@@ -301,7 +302,7 @@ export function PopulationClockPanel({
           {isChartReady && (
             <div className="absolute inset-0 top-9 flex items-center justify-center pointer-events-none">
               <div className="text-center animate-fade-in-opacity">
-                <div className="text-3xl font-bold text-blue-900 font-english">
+                <div className="text-3xl font-bold text-blue-900 dark:text-neutral-white font-english">
                   {displayYear}
                 </div>
               </div>
@@ -318,17 +319,17 @@ export function PopulationClockPanel({
         <div className="flex flex-col items-center gap-2 min-w-[80px]">
           <button
             onClick={handleMonthUp}
-            className="w-8 h-8 rounded-full bg-gray-600 flex items-center justify-center hover:bg-gray-700 transition-colors"
+            className="w-8 h-8 rounded-full bg-brand-blue  flex items-center justify-center hover:bg-gray-700 transition-colors"
             aria-label="Next month"
           >
             <ChevronUp width={16} height={16} className="text-white" />
           </button>
-          <span className="font-semibold text-gray-700 text-base">
+          <span className="font-semibold text-gray-700 dark:text-neutral-white text-base">
             {displayMonth}
           </span>
           <button
             onClick={handleMonthDown}
-            className="w-8 h-8 rounded-full bg-gray-600 flex items-center justify-center hover:bg-gray-700 transition-colors"
+            className="w-8 h-8 rounded-full bg-brand-blue flex items-center justify-center hover:bg-gray-700 transition-colors"
             aria-label="Previous month"
           >
             <ChevronDown width={16} height={16} className="text-white" />
@@ -339,17 +340,17 @@ export function PopulationClockPanel({
         <div className="flex flex-col items-center gap-2 min-w-[80px]">
           <button
             onClick={handleDayUp}
-            className="w-8 h-8 rounded-full bg-gray-600 flex items-center justify-center hover:bg-gray-700 transition-colors"
+            className="w-8 h-8 rounded-full bg-brand-blue flex items-center justify-center hover:bg-gray-700 transition-colors"
             aria-label="Next day"
           >
             <ChevronUp width={16} height={16} className="text-white" />
           </button>
-          <span className="font-semibold font-english text-gray-700 text-base">
+          <span className="font-semibold font-english text-gray-700 dark:text-neutral-white text-base">
             {displayDate}
           </span>
           <button
             onClick={handleDayDown}
-            className="w-8 h-8 rounded-full bg-gray-600 flex items-center justify-center hover:bg-gray-700 transition-colors"
+            className="w-8 h-8 rounded-full bg-brand-blue flex items-center justify-center hover:bg-gray-700 transition-colors"
             aria-label="Previous day"
           >
             <ChevronDown width={16} height={16} className="text-white" />

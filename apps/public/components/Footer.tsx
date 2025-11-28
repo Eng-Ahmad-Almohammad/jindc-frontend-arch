@@ -1,10 +1,6 @@
 'use client';
 import { useTranslation } from 'react-i18next';
-import {
-  Facebook,
-  Twitter,
-  Linkedin,
-} from 'lucide-react';
+import { Facebook, Twitter, Linkedin } from 'lucide-react';
 import Image from 'next/image';
 export default function Footer(): React.ReactElement {
   const { t } = useTranslation('layout');
@@ -85,7 +81,7 @@ export default function Footer(): React.ReactElement {
   ];
 
   return (
-    <footer className="bg-gradient-to-r from-brand-blue to-neutral-aqua text-white relative z-50">
+    <footer className="bg-gradient-to-r from-brand-blue to-neutral-aqua dark:bg-none dark:bg-background text-white relative z-50 dark:border-border-primary dark:border-t-2 dark:shadow-drop-shadow">
       {/* Upper Section - Four Columns */}
       <div className=" !w-full px-5 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -164,14 +160,14 @@ export default function Footer(): React.ReactElement {
               <div className="flex flex-wrap gap-3">
                 <a
                   href="#"
-                  className="p-3 rounded-lg bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
+                  className="p-3 rounded-lg bg-white/10 dark:border-1 dark:border-border-primary flex items-center justify-center hover:bg-white/20 dark:hover:bg-border-primary transition-colors"
                   aria-label="Apple App Store"
                 >
                   <Twitter className="w-5 h-5 text-white" />
                 </a>
                 <a
                   href="#"
-                  className="p-3 rounded-lg bg-white/10  hover:bg-white/20 transition-colors"
+                  className="p-3 rounded-lg dark:border-1 bg-white/10 dark:border-border-primary hover:bg-white/20 dark:hover:bg-border-primary transition-colors"
                   aria-label="Google Play Store"
                 >
                   <Linkedin className="w-5 h-5 text-white" />
@@ -179,7 +175,7 @@ export default function Footer(): React.ReactElement {
 
                 <a
                   href="#"
-                  className="p-3 rounded-lg bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
+                  className="p-3 rounded-lg bg-white/10 dark:border-1 dark:border-border-primary   flex items-center justify-center hover:bg-white/20 dark:hover:bg-border-primary transition-colors"
                   aria-label="Facebook"
                 >
                   <Facebook className="w-5 h-5 text-white" />

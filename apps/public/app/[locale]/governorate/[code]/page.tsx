@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
+import { useTheme } from 'next-themes';
 import { MapPinned } from 'lucide-react';
 import SearchInput from '@/components/SearchInput';
 import Card from '@/components/Card';
@@ -57,6 +58,8 @@ const getKpiIcon = (kpiId: string): string => {
 export default function GovernorateDetail() {
   const { i18n, t } = useTranslation(['governorate']);
   const language = i18n.language as 'en' | 'ar';
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
 
   // Governorate names mapping
   const governorateNames = {
@@ -170,12 +173,14 @@ export default function GovernorateDetail() {
               <span key={gov.id || index}>
                 <Link
                   href={`/${locale}/governorate/${gov.code}`}
-                  className="text-blue-600 hover:text-blue-800 hover:underline transition-colors"
+                  className="text-blue-600 dark:text-neutral-aqua hover:text-blue-800 dark:hover:text-neutral-aqua/80 hover:underline transition-colors"
                 >
                   {name}
                 </Link>
                 {index < governorates.length - 1 && (
-                  <span className="text-gray-500 mx-1">,</span>
+                  <span className="text-gray-500 dark:text-neutral-white mx-1">
+                    ,
+                  </span>
                 )}
               </span>
             );
@@ -271,7 +276,7 @@ export default function GovernorateDetail() {
       Array.from({ length: 6 }).map((_, index) => (
         <div
           key={`kpi-skeleton-${index}`}
-          className="flex flex-col items-center justify-center h-full gap-2 bg-neutral-white/50 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.08)] p-6 w-full max-w-sm mx-auto"
+          className="flex flex-col items-center justify-center h-full gap-2 bg-neutral-white/50 dark:bg-gradient-dark dark:border-border-primary dark:border-2 dark:shadow-drop-shadow rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.08)] p-6 w-full max-w-sm mx-auto"
         >
           {/* Icon Skeleton */}
           <Skeleton className="h-11 w-11 rounded-full" />
@@ -320,7 +325,7 @@ export default function GovernorateDetail() {
   return (
     <div>
       {/* Header */}
-      <div className="shadow-lg h-[250px] border-b bg-gradient-to-r from-brand-blue to-neutral-aqua rounded-b-xl border-[#DBEAFE]">
+      <div className="shadow-lg h-[250px] border-b bg-gradient-to-r from-brand-blue to-neutral-aqua dark:bg-none dark:bg-background dark:border-border-primary dark:border-b-2 dark:shadow-drop-shadow rounded-b-xl border-[#DBEAFE]">
         <div className="max-w-7xl h-full  px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col gap-6  pt-7 items-start justify-between">
             <Breadcrumb>
@@ -362,7 +367,7 @@ export default function GovernorateDetail() {
         {/* Governorate Map */}
         <div className="flex gap-4  mx-auto">
           <div className="mb-8 w-[70%]">
-            <div className="bg-white rounded-lg shadow overflow-hidden">
+            <div className="bg-white dark:bg-gradient-dark dark:border-border-primary dark:border-2 dark:shadow-drop-shadow rounded-lg shadow overflow-hidden">
               <div className="relative">
                 <GovernorateMap
                   governorateCode={code}
@@ -371,16 +376,16 @@ export default function GovernorateDetail() {
                   showBorders={true}
                   enableHover={true}
                   language={language}
-                  isDark={false}
+                  isDark={isDark}
                   className="rounded-b-lg"
-                  fillColor="#F8F8F8"
+                  fillColor={theme === 'dark' ? '#0077B60D' : '#F8F8F8'}
                   borderColor="#000000"
                   fillOpacity={0.8}
                 />
-                <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-2 shadow-lg z-10">
+                <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-white/90 dark:bg-background/90 backdrop-blur-sm rounded-lg px-3 py-2 shadow-lg z-10">
                   <div className="flex items-center text-sm gap-2">
                     {population > 0 && (
-                      <span className="text-gray-600">
+                      <span className="text-gray-600 dark:text-neutral-white">
                         {t('population')}: {formattedPopulation} {t('people')}
                       </span>
                     )}
@@ -391,11 +396,11 @@ export default function GovernorateDetail() {
           </div>
 
           {/* Key Stats Cards */}
-          <div className="grid grid-cols-1 w-[30%]  rounded-lg shadow-lg bg-neutral-white/50 p-6 gap-5 mb-8">
+          <div className="grid grid-cols-1 w-[30%]  rounded-lg shadow-lg bg-neutral-white/50 dark:bg-gradient-dark dark:border-border-primary dark:border-2 dark:shadow-drop-shadow p-6 gap-5 mb-8">
             <div>
               <div className="flex gap-2 items-center">
                 <MapPinned className="w-6 h-6 text-neutral-aqua" />
-                <span className="text-sm font-bold text-brand-steel-blue">
+                <span className="text-sm font-bold text-brand-steel-blue dark:text-neutral-white">
                   {t('DemographicInformation')}
                 </span>
               </div>
@@ -403,7 +408,10 @@ export default function GovernorateDetail() {
             {isLoadingDetails
               ? // Skeleton loading state
                 Array.from({ length: 5 }).map((_, index) => (
-                  <Card key={`skeleton-${index}`}>
+                  <Card
+                    key={`skeleton-${index}`}
+                    className="dark:bg-gradient-dark dark:border-border-primary dark:border-2 dark:shadow-drop-shadow"
+                  >
                     <div className="flex flex-col gap-2 items-start">
                       <Skeleton className="h-4 w-32" />
                       <Skeleton className="h-4 w-24" />
@@ -411,12 +419,15 @@ export default function GovernorateDetail() {
                   </Card>
                 ))
               : dataPopulation.map((item) => (
-                  <Card key={item.name}>
-                    <div className="flex flex-col gap-2 items-start">
-                      <span className="text-sm font-bold text-brand-steel-blue text-bold">
+                  <Card
+                    key={item.name}
+                    className="dark:bg-gradient-dark dark:border-border-primary dark:border-2 dark:shadow-drop-shadow"
+                  >
+                    <div className="flex flex-col gap-2 items-start ">
+                      <span className="text-sm font-bold text-brand-steel-blue dark:text-neutral-white text-bold">
                         {item.name}
                       </span>
-                      <div className="text-sm font-light text-brand-steel-blue">
+                      <div className="text-sm font-light text-brand-steel-blue dark:text-neutral-white">
                         {typeof item.value === 'string'
                           ? item.value
                           : item.value}
@@ -428,7 +439,7 @@ export default function GovernorateDetail() {
         </div>
         <div className="flex flex-col  gap-2 py-10 ">
           <div className="flex flex-col gap-2 pt-10">
-            <span className="text-2xl font-medium text-brand-steel">
+            <span className="text-2xl font-medium text-brand-steel dark:text-neutral-white">
               {t('mainKpis')}
             </span>
             <div className="flex gap-4 ">

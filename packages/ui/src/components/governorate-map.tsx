@@ -110,10 +110,10 @@ export function GovernorateMap({
 
   // Theme colors
   const theme = {
-    background: isDark ? '#1F2937' : '#F1F5F9',
-    fill: fillColor,
-    borderColor: isDark ? '#1F2937' : borderColor,
-    shadowColor: isDark ? '#000000' : '#000000',
+    background: isDark ? '#021a34' : '#F1F5F9',
+    fill: isDark ? '#0077B60D' : fillColor,
+    borderColor: isDark ? '#00bfff' : borderColor,
+    shadowColor: isDark ? '#00bfff' : '#000000',
   };
 
   useEffect(() => {
@@ -291,7 +291,7 @@ export function GovernorateMap({
           source: 'governorate-districts',
           paint: {
             'fill-color': theme.shadowColor,
-            'fill-opacity': isDark ? 0.2 : 0.03,
+            'fill-opacity': isDark ? 0.03 : 0.03,
             'fill-translate': [5.5, 5.5],
             'fill-translate-anchor': 'viewport',
           },
@@ -303,7 +303,7 @@ export function GovernorateMap({
           source: 'governorate-districts',
           paint: {
             'fill-color': theme.shadowColor,
-            'fill-opacity': isDark ? 0.15 : 0.02,
+            'fill-opacity': isDark ? 0.02 : 0.02,
             'fill-translate': [2.75, 2.75],
             'fill-translate-anchor': 'viewport',
           },
@@ -475,7 +475,7 @@ export function GovernorateMap({
               source: 'governorate-outline',
               paint: {
                 'line-color': theme.borderColor,
-                'line-width': 0.5,
+                'line-width': 0.8,
               },
             });
           } else {
@@ -544,6 +544,87 @@ export function GovernorateMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [governorateCode]);
 
+  // Update map theme when isDark changes
+  useEffect(() => {
+    if (!mapRef.current || !mapReady) return;
+
+    const map = mapRef.current;
+    const currentTheme = {
+      background: isDark ? '#021a34' : '#F1F5F9',
+      fill: isDark ? '#0077B60D' : fillColor,
+      borderColor: isDark ? '#00bfff' : borderColor,
+      shadowColor: isDark ? '#00bfff' : '#000000',
+    };
+
+    // Update mask layer
+    if (map.getLayer('governorate-mask-layer')) {
+      map.setPaintProperty(
+        'governorate-mask-layer',
+        'fill-color',
+        currentTheme.background
+      );
+    }
+
+    // Update shadow layers
+    if (map.getLayer('governorate-shadow-1')) {
+      map.setPaintProperty(
+        'governorate-shadow-1',
+        'fill-color',
+        currentTheme.shadowColor
+      );
+      map.setPaintProperty(
+        'governorate-shadow-1',
+        'fill-opacity',
+        isDark ? 0.03 : 0.03
+      );
+    }
+    if (map.getLayer('governorate-shadow-2')) {
+      map.setPaintProperty(
+        'governorate-shadow-2',
+        'fill-color',
+        currentTheme.shadowColor
+      );
+      map.setPaintProperty(
+        'governorate-shadow-2',
+        'fill-opacity',
+        isDark ? 0.02 : 0.02
+      );
+    }
+
+    // Update districts fill layer
+    if (map.getLayer('governorate-fill')) {
+      map.setPaintProperty('governorate-fill', 'fill-color', currentTheme.fill);
+    }
+
+    // Update border/outline layer
+    if (map.getLayer('governorate-outline')) {
+      map.setPaintProperty(
+        'governorate-outline',
+        'line-color',
+        currentTheme.borderColor
+      );
+    }
+
+    // Update text labels
+    if (map.getLayer('governorate-labels')) {
+      map.setPaintProperty(
+        'governorate-labels',
+        'text-color',
+        isDark ? '#F9FAFB' : '#1f2937'
+      );
+      map.setPaintProperty(
+        'governorate-labels',
+        'text-halo-color',
+        isDark ? '#1F2937' : '#ffffff'
+      );
+    }
+
+    // Update container background
+    if (mapContainer.current) {
+      mapContainer.current.style.backgroundColor = currentTheme.background;
+    }
+  }, [isDark, mapReady, fillColor, borderColor]);
+
   return (
     <>
       <style>{`
@@ -606,7 +687,7 @@ export function GovernorateMap({
       <div style={{ position: 'relative', height, width }}>
         {/* Loading overlay */}
         {!mapReady && (
-          <div className="map-loader">
+          <div className="map-loader dark:bg-none dark:!bg-background">
             <div className="map-loader-content">
               <div className="map-spinner" />
               <div

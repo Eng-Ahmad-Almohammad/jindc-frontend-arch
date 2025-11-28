@@ -53,9 +53,9 @@ export default function MainNavbar(): React.ReactElement {
   };
 
   return (
-    <div className=" h-[123px]   flex flex-col  bg-brand-primary-royal-blue duration-300  w-full">
+    <div className="h-[123px] flex flex-col bg-brand-primary-royal-blue dark:bg-background dark:border-b-2 dark:border-border-primary30 transition-colors duration-300 w-full">
       <Accessibility />
-      <div className="w-full h-full px-4 sm:px-6 lg:px-8">
+      <div className="w-full h-full px-4  sm:px-6 lg:px-8">
         <div className="flex h-full items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="flex items-center">
@@ -129,7 +129,7 @@ export default function MainNavbar(): React.ReactElement {
           </div>
           <div className="flex items-center gap-2 ">
             <div className="flex items-center ">
-              <span className="px-4 py-2 border-2 border-neutral-aqua rounded-md text-sm font-normal text-neutral-white hover:text-gray-700 hover:[box-shadow:0_0_25px_0_rgba(0,191,255,0.6)]">
+              <span className="px-4 py-2 border-2 dark:text-neutral-aqua dark:bg-neutral-icon-bg10 border-neutral-aqua rounded-md text-sm font-normal text-neutral-white hover:text-gray-700 hover:[box-shadow:0_0_25px_0_rgba(0,191,255,0.6)]">
                 {' '}
                 {t('login')}
               </span>

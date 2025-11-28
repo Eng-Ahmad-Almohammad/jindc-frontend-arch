@@ -20,7 +20,7 @@ export default function SearchInput({
   return (
     <div
       className={cn(
-        `relative flex border-2 border-gray-200 rounded-full focus:outline-none focus:border-blue-500 bg-white`,
+        `relative flex border-2 border-gray-200 dark:border-2 dark:border-border-primary rounded-full focus:outline-none focus:border-blue-500 bg-white dark:bg-background`,
         className
       )}
     >
@@ -38,7 +38,7 @@ export default function SearchInput({
 
       {showButton && (
         <button
-          className={`  bg-neutral-aqua text-white m-2 px-8 py-2 rounded-full text-md font-light`}
+          className={`  bg-neutral-aqua dark:bg-neutral-icon text-white m-2 px-8 py-2 rounded-full text-md font-light`}
         >
           {ButtonText}
         </button>

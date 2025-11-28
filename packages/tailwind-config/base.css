@@ -161,6 +161,7 @@
   --sidebar-header-subtitle: #6b7280;
   --sidebar-toggle: linear-gradient(to top, #3b82f6, #1d4ed8);
   --sidebar-toggle-shadow: rgba(0, 0, 0, 0.5);
+  --drop-shadow: 0 0 40px 0 rgba(0, 191, 255, 0.3);
   --main-background: linear-gradient(270deg, #f8fafc 0%, #f1f5f9 100%);
   /* Brand Colors */
   --brand-primary-royal-blue: #086893;
@@ -172,8 +173,9 @@
 }
 
 .dark {
-  --background: #111827;
+  --background: #021a34;
   --foreground: #f9fafb;
+  --main-background: #021a34;
   --card: oklch(0.145 0 0);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.145 0 0);
@@ -211,12 +213,26 @@
 
   /* Sidebar Colors - Dark Mode */
   --sidebar-overlay: rgba(0, 0, 0, 0.6);
-  --sidebar-header: rgba(59, 130, 246, 0.2);
+  --sidebar-header: rgba(59, 202, 246, 0.2);
   --sidebar-header-icon: #3b82f6;
   --sidebar-header-title: #60a5fa;
   --sidebar-header-subtitle: #9ca3af;
   --sidebar-toggle: linear-gradient(to top, #3b82f6, #1d4ed8);
   --sidebar-toggle-shadow: rgba(0, 0, 0, 0.7);
+  --drop-shadow: 0 0 40px 0 rgba(0, 191, 255, 0.3);
+  --border-primary: #0077b6;
+  --border-primary30: #0077b64d;
+  --neutral-aqua: #00bfff;
+  --neutral-icon-dark-bg10: #00bfff1a;
+  --brand-dark-navy: #304090;
+  --gradient-dark: radial-gradient(
+    circle,
+    transparent 0%,
+    #00bfff 40%,
+    transparent 100%
+  );
+  --neutral-white-aqua: #039bad;
+  --drop-hover-shadow: 0 0 60px 10px rgba(0, 191, 255, 0.945);
 }
 
 @theme inline {
@@ -325,6 +341,16 @@
   --color-feedback-warning-yellow: var(--feedback-warning-yellow);
   --color-feedback-error-backgrounds: var(--feedback-error-backgrounds);
   --color-brand-blue-gradient: var(--brand-blue-gradient);
+  /*dark mode colors*/
+  --color-border-primary: var(--border-primary);
+  --color-border-primary30: var(--border-primary30);
+  --color-neutral-aqua: var(--neutral-aqua);
+  --color-neutral-icon-dark-bg10: var(--neutral-icon-dark-bg10);
+  --shadow-drop-shadow: var(--drop-shadow);
+  --color-brand-dark-navy: var(--brand-dark-navy);
+  --color-gradient-dark: var(--gradient-dark);
+  --color-neutral-white-aqua: var(--neutral-white-aqua);
+  --color-drop-hover-shadow: var(--drop-hover-shadow);
 }
 
 @layer base {
@@ -360,6 +386,11 @@
   /* Main Background Gradient */
   .bg-main-background {
     background: var(--main-background);
+  }
+
+  /* Drop Shadow */
+  .drop-shadow-aqua {
+    box-shadow: var(--drop-shadow);
   }
   /* Brand Primary Ring Color */
   .ring-brand-primary {

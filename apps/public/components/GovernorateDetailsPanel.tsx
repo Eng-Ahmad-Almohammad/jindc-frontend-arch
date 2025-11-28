@@ -145,7 +145,7 @@ export function GovernorateDetailsPanel({
       ];
 
   return (
-    <div className="flex-1 lg:flex-[1]  border-2 border-neutral-aqua20  rounded-lg shadow-lg bg-neutral-white/50 p-5  animate-fade-in max-w-[32rem]">
+    <div className="flex-1 lg:flex-[1] dark:bg-gradient-dark dark:border-border-primary dark:border-2 dark:shadow-drop-shadow  border-2 border-neutral-aqua20  rounded-lg shadow-lg bg-neutral-white/50 p-5  animate-fade-in max-w-[32rem]">
       {/* Header with close button */}
       <div className="flex items-center justify-between  mb-6">
         <div className="flex items-center gap-3">
@@ -157,7 +157,7 @@ export function GovernorateDetailsPanel({
             className=" p-3 border-1 border-neutral-aqua bg-neutral-icon-bg10 stroke-1 rounded-xl text-neutral-aqua"
           />
           <div>
-            <h2 className="text-lg font-medium text-brand-steel-blue">
+            <h2 className="text-lg font-medium text-brand-steel-blue dark:text-neutral-white">
               {language === 'ar'
                 ? governorateDetails?.name_ar
                 : governorateDetails?.name_en}
@@ -169,7 +169,7 @@ export function GovernorateDetailsPanel({
           className="text-gray-400 hover:text-gray-600 transition-colors"
           aria-label="Close panel"
         >
-          <X className="w-10 h-10 stroke-1 text-blue-800 " />
+          <X className="w-10 h-10 stroke-1 text-neutral-aqua " />
         </button>
       </div>
       <div className="flex items-center   mb-6">
@@ -205,13 +205,13 @@ export function GovernorateDetailsPanel({
           </div>
         )}
 
-        <div className="text-lg font-light text-brand-steel-blue mx-6 mb-4">
+        <div className="text-lg font-light text-brand-steel-blue dark:text-neutral-white mx-6 mb-4">
           {t('populationGrowth')}
         </div>
 
         {/* Data Fields */}
         <div className="flex flex-col gap-4 pt-6">
-          <span className="text-md text-brand-steel-blue">
+          <span className="text-md text-brand-steel-blue dark:text-neutral-white">
             {t('data2024', { year: currentYear })}
           </span>
 

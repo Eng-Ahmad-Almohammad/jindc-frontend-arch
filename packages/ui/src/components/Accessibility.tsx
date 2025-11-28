@@ -9,7 +9,6 @@ import {
   Languages,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-
 export interface AccessibilityProps {
   /**
    * Current dark mode state
@@ -83,7 +82,6 @@ export default function Accessibility({
 
   const resetSettings = () => {
     setFontScale(1);
-    // setTheme('light');
     setIsHighContrast(false);
     setIsGrayscale(false);
 
@@ -190,7 +188,6 @@ export default function Accessibility({
 
             <button
               onClick={() => {
-                // setTheme('light');
                 if (isDark) {
                   toggleDark();
                 }
@@ -203,7 +200,6 @@ export default function Accessibility({
 
             <button
               onClick={() => {
-                // setTheme('dark');
                 if (!isDark) {
                   toggleDark();
                 }

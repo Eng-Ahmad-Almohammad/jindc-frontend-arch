@@ -81,7 +81,7 @@ export default function MainTopicsPage() {
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
-        <div className="flex flex-col gap-4 bg-white justify-between w-full p-6 pt-9 md:min-h-[349px] rounded-lg  mx-auto">
+        <div className="flex flex-col gap-4 bg-white dark:bg-gradient-dark dark:border-border-primary dark:border-2 dark:shadow-drop-shadow justify-between w-full p-6 pt-9 md:min-h-[349px] rounded-lg mx-auto">
           <div className="flex items-center gap-2">
             <Image
               src="/mainTopic2.png"
@@ -89,7 +89,7 @@ export default function MainTopicsPage() {
               width={35}
               height={35}
             />
-            <span className="text-4xl font-bold text-brand-steel">
+            <span className="text-4xl font-bold text-brand-steel dark:text-neutral-white">
               {t('mainTopics')}
             </span>
           </div>
@@ -100,7 +100,7 @@ export default function MainTopicsPage() {
                   Array.from({ length: 4 }).map((_, index) => (
                     <div
                       key={index}
-                      className="flex flex-col items-center justify-center gap-4 bg-white rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.05)] p-10 text-center"
+                      className="flex flex-col items-center justify-center gap-4 bg-white dark:bg-gradient-dark rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.05)] dark:shadow-drop-shadow dark:border-border-primary30 dark:border p-10 text-center"
                     >
                       <Skeleton className="w-9 h-9 rounded-full" />
                       <Skeleton className="h-4 w-24" />
@@ -110,13 +110,13 @@ export default function MainTopicsPage() {
                 : mainData.map((item) => (
                     <div
                       key={item.name}
-                      className="flex flex-col items-center justify-center gap-4 bg-white rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.05)] p-10 text-center transition-transform duration-200 hover:shadow-lg hover:-translate-y-0.5"
+                      className="flex flex-col items-center justify-center gap-4 bg-white dark:bg-gradient-dark dark:border-2 dark:border-border-primary rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.05)] dark:shadow-drop-shadow  p-10 text-center transition-transform duration-200 hover:shadow-lg dark:hover:shadow-drop-shadow hover:-translate-y-0.5"
                     >
                       {item.icon}
-                      <div className="text-sm font-medium text-neutral-dark-neutral ">
+                      <div className="text-sm font-medium text-neutral-dark-neutral dark:text-neutral-white">
                         {item.name}
                       </div>
-                      <div className="text-3xl font-semibold text-neutral-dark-black ">
+                      <div className="text-3xl font-semibold text-neutral-dark-black dark:text-neutral-white">
                         {item.value}
                       </div>
                     </div>
@@ -126,7 +126,7 @@ export default function MainTopicsPage() {
         </div>
         <div className="flex flex-col items-center justify-centers gap-4 w-full">
           <div className="pt-10">
-            <span className="text-3xl font-bold text-brand-steel ">
+            <span className="text-3xl font-bold text-brand-steel dark:text-neutral-white">
               {' '}
               {t('chooseTopic')}
             </span>
@@ -139,7 +139,7 @@ export default function MainTopicsPage() {
                   key={index}
                   className="w-full group sm:w-[calc(50%-0.75rem)] lg:w-[calc(24%-0.75rem)]"
                 >
-                  <div className="flex flex-col bg-neutral-white/50 h-full min-h-[290px] justify-between rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.08)] overflow-hidden">
+                  <div className="flex flex-col bg-neutral-white/50 dark:bg-gradient-dark dark:border-border-primary dark:border-2 dark:shadow-drop-shadow h-full min-h-[290px] justify-between rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.08)] overflow-hidden">
                     <Skeleton className="w-full h-44" />
                     <div className="flex flex-col items-center text-center px-6 py-8 gap-6">
                       <Skeleton className="h-4 w-full" />
@@ -166,7 +166,7 @@ export default function MainTopicsPage() {
               ))
             ) : (
               <div className="flex flex-col items-center justify-center gap-4">
-                <p className="text-2xl font-bold text-brand-steel">
+                <p className="text-2xl font-bold text-brand-steel dark:text-neutral-white">
                   {i18n.language === 'ar'
                     ? 'لا يوجد بيانات حاليا'
                     : 'No data available currently'}{' '}

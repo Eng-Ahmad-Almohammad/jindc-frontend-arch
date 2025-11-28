@@ -117,13 +117,12 @@ export function JordanMap({
   const mapRef = useRef<maplibregl.Map | null>(null);
   const mapInitialized = useRef(false);
   const [mapReady, setMapReady] = useState(false);
-
   // Theme colors
   const theme = {
-    background: isDark ? '#1F2937' : '#F1F5F9', // Dark gray vs light gray
-    jordanFill: isDark ? fillColor : fillColor, // Lighter blue for dark mode
-    borderColor: isDark ? '#1F2937' : '#000000', // Dark gray vs black
-    shadowColor: isDark ? '#000000' : '#000000', // Black for both
+    background: isDark ? '#021a34' : '#F1F5F9', // Dark gray vs light gray
+    jordanFill: isDark ? '#0077B60D' : fillColor, // Lighter blue for dark mode
+    borderColor: isDark ? '#00bfff' : '#000000', // Dark gray vs black
+    shadowColor: isDark ? '#00bfff' : '#000000', // Black for both
     textColor: isDark ? '#F9FAFB' : '#1f2937', // Light vs dark text
     textHalo: isDark ? '#1F2937' : '#ffffff', // Dark vs light halo
     hoverFill: isDark ? '#DBEAFE' : '#DBEAFE', // Darker blue vs light blue
@@ -225,7 +224,7 @@ export function JordanMap({
         source: 'jordan',
         paint: {
           'fill-color': theme.shadowColor,
-          'fill-opacity': isDark ? 0.2 : 0.03,
+          'fill-opacity': isDark ? 0.03 : 0.03,
           'fill-translate': [5.5, 5.5],
           'fill-translate-anchor': 'viewport',
         },
@@ -236,7 +235,7 @@ export function JordanMap({
         source: 'jordan',
         paint: {
           'fill-color': theme.shadowColor,
-          'fill-opacity': isDark ? 0.15 : 0.02,
+          'fill-opacity': isDark ? 0.02 : 0.02,
           'fill-translate': [2.75, 2.75],
           'fill-translate-anchor': 'viewport',
         },
@@ -315,7 +314,7 @@ export function JordanMap({
           id: 'jordan-outline',
           type: 'line',
           source: 'jordan-outline',
-          paint: { 'line-color': theme.borderColor, 'line-width': 0.5 },
+          paint: { 'line-color': theme.borderColor, 'line-width': 0.8 },
         });
       }
 
@@ -419,6 +418,108 @@ export function JordanMap({
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Update map theme when isDark changes
+  useEffect(() => {
+    if (!mapRef.current || !mapReady) return;
+
+    const map = mapRef.current;
+    const currentTheme = {
+      background: isDark ? '#021a34' : '#F1F5F9',
+      jordanFill: isDark ? '#0077B60D' : fillColor,
+      borderColor: isDark ? '#00bfff' : '#000000',
+      shadowColor: isDark ? '#00bfff' : '#000000',
+      textColor: isDark ? '#F9FAFB' : '#1f2937',
+      textHalo: isDark ? '#1F2937' : '#ffffff',
+      hoverFill: isDark ? '#DBEAFE' : '#DBEAFE',
+    };
+
+    // Update world mask layer
+    if (map.getLayer('world-mask-layer')) {
+      map.setPaintProperty(
+        'world-mask-layer',
+        'fill-color',
+        currentTheme.background
+      );
+    }
+
+    // Update shadow layers
+    if (map.getLayer('jordan-shadow-1')) {
+      map.setPaintProperty(
+        'jordan-shadow-1',
+        'fill-color',
+        currentTheme.shadowColor
+      );
+      map.setPaintProperty(
+        'jordan-shadow-1',
+        'fill-opacity',
+        isDark ? 0.03 : 0.03
+      );
+    }
+    if (map.getLayer('jordan-shadow-2')) {
+      map.setPaintProperty(
+        'jordan-shadow-2',
+        'fill-color',
+        currentTheme.shadowColor
+      );
+      map.setPaintProperty(
+        'jordan-shadow-2',
+        'fill-opacity',
+        isDark ? 0.02 : 0.02
+      );
+    }
+
+    // Update Jordan fill layer
+    if (map.getLayer('jordan-fill')) {
+      map.setPaintProperty(
+        'jordan-fill',
+        'fill-color',
+        currentTheme.jordanFill
+      );
+    }
+
+    // Update border/outline layer
+    if (map.getLayer('jordan-outline')) {
+      map.setPaintProperty(
+        'jordan-outline',
+        'line-color',
+        currentTheme.borderColor
+      );
+    }
+
+    // Update text labels
+    if (map.getLayer('jordan-labels')) {
+      map.setPaintProperty(
+        'jordan-labels',
+        'text-color',
+        currentTheme.textColor
+      );
+      map.setPaintProperty(
+        'jordan-labels',
+        'text-halo-color',
+        currentTheme.textHalo
+      );
+    }
+
+    // Update hover layer
+    if (map.getLayer('hover-governorate-layer')) {
+      map.setPaintProperty(
+        'hover-governorate-layer',
+        'fill-color',
+        currentTheme.hoverFill
+      );
+      map.setPaintProperty(
+        'hover-governorate-layer',
+        'fill-outline-color',
+        currentTheme.hoverFill
+      );
+    }
+
+    // Update container background
+    if (mapContainer.current) {
+      mapContainer.current.style.backgroundColor = currentTheme.background;
+    }
+  }, [isDark, mapReady, fillColor]);
 
   // 3D Fly-in function
   useEffect(() => {

@@ -11,6 +11,7 @@ import MainNavbar from '@/components/MainNavbar';
 import Footer from '@/components/Footer';
 import SidebarWrapper from '@/components/SidebarWrapper';
 import AccessibilityWrapper from '@jindc/ui/components/AccessibilityWrapper';
+import { ThemeProvider } from 'next-themes';
 const geistSans = Geist({
   variable: '--font-geist-sans',
   subsets: ['latin'],
@@ -47,33 +48,36 @@ export default async function RootLayout({
       lang={locale}
       dir={dir(locale)}
       className={`${locale === 'ar' ? 'font-arabic' : 'font-english'}`}
+      suppressHydrationWarning
     >
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased  bg-main-background min-h-screen overflow-x-hidden`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-main-background dark:bg-main-background min-h-screen overflow-x-hidden transition-colors duration-300`}
       >
-        <ReactQueryProvider>
-          <AccessibilityWrapper>
-            <TranslationsProvider
-              namespaces={i18nNamespaces}
-              locale={locale}
-              resources={resources}
-            >
-              <MainNavbar />
-              <div className="relative w-full flex">
-                <SidebarWrapper />
-                <main
-                  className={`${
-                    locale === 'ar' ? 'md:pr-[60px]' : 'md:pl-[60px]'
-                  } flex-1 w-[95%]`}
-                >
-                  {children}
-                </main>
-              </div>
-              <Footer />
-              <Toaster />
-            </TranslationsProvider>
-          </AccessibilityWrapper>
-        </ReactQueryProvider>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+          <ReactQueryProvider>
+            <AccessibilityWrapper>
+              <TranslationsProvider
+                namespaces={i18nNamespaces}
+                locale={locale}
+                resources={resources}
+              >
+                <MainNavbar />
+                <div className="relative w-full flex">
+                  <SidebarWrapper />
+                  <main
+                    className={`${
+                      locale === 'ar' ? 'md:pr-[60px]' : 'md:pl-[60px]'
+                    } flex-1 w-[95%]`}
+                  >
+                    {children}
+                  </main>
+                </div>
+                <Footer />
+                <Toaster />
+              </TranslationsProvider>
+            </AccessibilityWrapper>
+          </ReactQueryProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

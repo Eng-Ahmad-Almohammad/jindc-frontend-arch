@@ -8,16 +8,16 @@ import type {
   SidebarSubmenuItem,
   SidebarSection,
 } from '@jindc/ui/components/Sidebar';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, House, LayoutList } from 'lucide-react';
 import { useContentTree } from '../lib/hooks/useContentTree';
 import type { Topic } from '../lib/types/content';
-
+import { useTheme } from 'next-themes';
 export default function SidebarWrapper(): React.ReactElement {
   const router = useRouter();
   const { t, i18n } = useTranslation('layout');
   const currentLocale = i18n.language;
   const { data: topics, isLoading } = useContentTree();
-
+  const { theme } = useTheme();
   // Transform topics data into sidebar menu items
   const menuItems: SidebarMenuItem[] = useMemo(() => {
     const submenuItems: SidebarSubmenuItem[] = (topics || []).map(
@@ -57,14 +57,18 @@ export default function SidebarWrapper(): React.ReactElement {
       {
         id: 'home',
         label: t('home'),
-        icon: '/home.svg',
+        icon: (
+          <House className="w-6 h-6 text-neutral-dark-neutral dark:text-neutral-aqua" />
+        ),
         onClick: () => router.push('/'),
         showBorder: true,
       },
       {
         id: 'topics',
         label: t('sidebar.topics'),
-        icon: '/list.svg',
+        icon: (
+          <LayoutList className="w-6 h-6 text-neutral-dark-neutral dark:text-neutral-aqua" />
+        ),
         hasSubmenu: true,
         showBorder: true,
         submenuItems,
@@ -98,10 +102,26 @@ export default function SidebarWrapper(): React.ReactElement {
       headerTitle={t('home')}
       headerSubtitle={t('sidebar.details')}
       currentLocale={currentLocale}
-      arrowIconLTR={<ChevronRight className="w-4 h-4 text-white" />}
-      arrowIconRTL={<ChevronLeft className="w-4 h-4 text-white" />}
-      submenuIconLTR={<ChevronRight className="w-4 h-4 text-black" />}
-      submenuIconRTL={<ChevronLeft className="w-4 h-4 text-black" />}
+      arrowIconLTR={
+        <ChevronRight
+          className={`w-4 h-4 ${theme === 'dark' ? 'text-neutral-dark-neutral' : 'text-white'}`}
+        />
+      }
+      arrowIconRTL={
+        <ChevronLeft
+          className={`w-4 h-4 ${theme === 'dark' ? 'text-neutral-dark-neutral' : 'text-white'}`}
+        />
+      }
+      submenuIconLTR={
+        <ChevronRight
+          className={`w-4 h-4 ${theme === 'dark' ? 'text-neutral-aqua' : 'text-black'}`}
+        />
+      }
+      submenuIconRTL={
+        <ChevronLeft
+          className={`w-4 h-4 ${theme === 'dark' ? 'text-neutral-aqua' : 'text-black'}`}
+        />
+      }
       initialCollapsed={true}
       isLoading={isLoading}
     />
