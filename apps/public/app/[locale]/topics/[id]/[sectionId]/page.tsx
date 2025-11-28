@@ -3,12 +3,9 @@
 import { useMemo, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
-import { Eye, X, Copy, Plus } from 'lucide-react';
+import { Eye } from 'lucide-react';
 import SearchInput from '@/components/SearchInput';
-import { Checkbox } from '@jindc/ui/components/checkbox';
-import { Label } from '@jindc/ui/components/label';
 import { useKPIs } from '@/lib/hooks/useKPIs';
-import { Input } from '@jindc/ui/components/input';
 import DashboardsSection from '@/components/DashboardsSection';
 
 import {
@@ -37,18 +34,10 @@ import {
 } from '@jindc/ui/components/breadcrumb';
 import { useSection } from '@/lib/hooks/useSections';
 import { useTopic } from '@/lib/hooks/useTopics';
-import {
-  Dialog,
-  DialogTrigger,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
-  DialogClose,
-} from '@jindc/ui/components/dialog';
-import { Button } from '@jindc/ui/components/button';
 import { Skeleton } from '@jindc/ui/components/skeleton';
+import DatasetDataDialog from '@/components/DatasetDataDialog';
+import MetadataDialog from '@/components/MetadataDialog';
+import ApiDialog from '@/components/ApiDialog';
 // KPI Icons
 const DEFAULT_KPI_ICONS = [
   'chart-line',
@@ -81,7 +70,9 @@ export default function SectionPage() {
   const sectionId = params.sectionId as string;
   const { i18n, t } = useTranslation('sections');
   const language = i18n.language as 'en' | 'ar';
-  const [isSaved, setIsSaved] = useState(false);
+  const [openDatasetDialog, setOpenDatasetDialog] = useState<string | null>(
+    null
+  );
   const { data: section, isLoading } = useSection(
     topicId || null,
     sectionId || null
@@ -368,123 +359,19 @@ export default function SectionPage() {
                                     </p>
                                   </TableCell>
                                   <TableCell className="text-center w-[20%]">
-                                    <Dialog>
-                                      <DialogTrigger>
-                                        <a
-                                          href="#"
-                                          className="text-brand-steel-blue/80 dark:text-neutral-white hover:text-brand-blue dark:hover:text-neutral-aqua underline cursor-pointer"
+                                    <MetadataDialog
+                                      datasetName={dataset.name_en}
+                                      datasetNameAr={dataset.name_ar}
+                                      language={language}
+                                      trigger={
+                                        <button
+                                          type="button"
+                                          className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer bg-transparent border-none p-0"
                                         >
                                           {t('view')}
-                                        </a>
-                                      </DialogTrigger>
-                                      <DialogContent
-                                        showCloseButton={false}
-                                        className="min-w-4xl min-h-[90vh] overflow-y-auto dark:bg-background"
-                                      >
-                                        <DialogHeader className="flex flex-row h-[3rem] justify-between border-b border-neutral-border-grey dark:border-border-primary30">
-                                          <DialogTitle className="text-2xl font-bold text-brand-steel-blue dark:text-neutral-white">
-                                            {t('displayMetadata')}
-                                          </DialogTitle>
-                                          <DialogClose className="flex items-start justify-center cursor-pointer">
-                                            <X className="h-6 w-6 dark:text-neutral-white" />
-                                          </DialogClose>
-                                        </DialogHeader>
-                                        <div className="flex flex-col gap-6 mt-4">
-                                          {/* Specified Table Section */}
-                                          <div className="border-2 border-gray-200 dark:border-border-primary30 rounded-lg p-4 bg-gray-50 dark:bg-card">
-                                            <p className="text-sm font-medium text-gray-600 dark:text-neutral-white mb-2">
-                                              {t('specifiedTable')}
-                                            </p>
-                                            <p className="text-base text-brand-steel-blue dark:text-neutral-white font-medium">
-                                              {i18n.language === 'ar'
-                                                ? dataset.name_ar
-                                                : dataset.name_en}
-                                            </p>
-                                          </div>
-
-                                          {/* Descriptive Data Section */}
-                                          <div className="flex flex-col gap-3">
-                                            <h3 className="text-xl font-bold text-brand-steel-blue dark:text-neutral-white">
-                                              {t('metadata')}
-                                            </h3>
-                                            <DialogDescription className="text-base text-gray-700 dark:text-neutral-white leading-relaxed">
-                                              <p>
-                                                تلعب التجارة الخارجية دوراً
-                                                مهماً في العلاقات الاقتصادية بين
-                                                الدول. تسعى الحكومة الأردنية إلى
-                                                تطوير الأساليب العلمية وتحقيق
-                                                التقدم في هذا المجال. تقوم دائرة
-                                                الإحصاءات العامة والجمارك بتوفير
-                                                بيانات التجارة الخارجية
-                                                (الواردات، الصادرات، إعادة
-                                                التصدير حسب النوع والبلد) وجداول
-                                                إحصائية أخرى متعلقة بالعبور
-                                                والتجارة الخارجية الأردنية.
-                                                يتميز هذا العمل بدقته ووضوحه
-                                                لصانعي القرار والباحثين. تُعَدُّ
-                                                التجارة الخارجية اللغة الأكثر
-                                                وضوحاً التي تعبِّر عن العلاقات
-                                                الاقتصادية بين الدول المبنية على
-                                                أساس المصالح المشتركة، ولذلك فإن
-                                                الحكومات تسعى وبشكل دائم إلى
-                                                استحداث أساليب علمية متطورة ذات
-                                                قدرة على الرقي نحو مستقبلٍ مشرف
-                                                ليبقى شاهداً على مدى اهتمام
-                                                الإنسان بكل ما هو أفضل ليخدم
-                                                الأسلوب البشرية بالأسلوب الأفضل
-                                                والمتميز.لقد سعت الحكومة
-                                                الأردنية جاهدة لتطوير الأساليب
-                                                المتبعة في المؤسسات والدوائر
-                                                التابعة لها لتحقيق أعلى
-                                                المنجزات، ومنها دائرة الإحصاءات
-                                                العامة ودائرة الجمارك العامة
-                                                المرتبطة ارتباطاً وثيقاً مع قسم
-                                                التجارة الخارجية في دائرة
-                                                الإحصاءات العامة، حيث تمت مجموعة
-                                                من الإجراءات الحكومية التي تخدم
-                                                هذه العملية وتسهل الإجراءات على
-                                                العاملين والمواطنين وتفيد في
-                                                عملية التخطيط ودراسة الجدوى
-                                                الاقتصادية للمشاريع، وذلك من
-                                                خلال توفير قاعدة من البيانات عن
-                                                أرقام التجارة الخارجية من
-                                                مستوردات وصادرات ومعاد تصدير حسب
-                                                الصنف وحسب البلد وجداول إحصائية
-                                                أخرى منها ما يتعلق بالترانزيت
-                                                والتجارة الخارجية الأردنية لعدة
-                                                سنوات وغيرها، ضمن قواعد ترميز
-                                                دقيقة وتدقيق معينة وذلك لتزويد
-                                                صانعي القرار والباحثين بقاعدة
-                                                بيانات شاملة على أعلى درجة من
-                                                الدقة والوضوح.
-                                              </p>
-                                            </DialogDescription>
-                                          </div>
-                                        </div>
-
-                                        {/* Action Buttons */}
-                                        <DialogFooter className="flex-row !justify-between gap-4 mt-6 pt-4 border-t border-gray-200 dark:border-border-primary30">
-                                          <Button
-                                            variant="default"
-                                            className="bg-blue-600 hover:bg-blue-700 text-white"
-                                            onClick={() => {
-                                              // Handle PDF download
-                                              console.log('Download PDF');
-                                            }}
-                                          >
-                                            {t('downloadPdf')}
-                                          </Button>
-                                          <DialogClose asChild>
-                                            <Button
-                                              variant="destructive"
-                                              className="bg-red-600 hover:bg-red-700 text-white"
-                                            >
-                                              {t('end')}
-                                            </Button>
-                                          </DialogClose>
-                                        </DialogFooter>
-                                      </DialogContent>
-                                    </Dialog>
+                                        </button>
+                                      }
+                                    />
                                   </TableCell>
                                   <TableCell className="text-center w-[20%]">
                                     <a
@@ -495,118 +382,58 @@ export default function SectionPage() {
                                     </a>
                                   </TableCell>
                                   <TableCell className="text-center w-[20%]">
-                                    <Eye className="w-5 h-5 text-brand-steel-blue/80 dark:text-neutral-white mx-auto" />
+                                    <button
+                                      onClick={() =>
+                                        setOpenDatasetDialog(dataset.id)
+                                      }
+                                      className="mx-auto flex items-center justify-center hover:opacity-70 transition-opacity"
+                                      aria-label={t('viewData', {
+                                        defaultValue: 'View Data',
+                                      })}
+                                    >
+                                      <Eye className="w-5 h-5 text-brand-steel-blue/80" />
+                                    </button>
+                                    {openDatasetDialog === dataset.id && (
+                                      <DatasetDataDialog
+                                        datasetId={dataset.id}
+                                        datasetName={
+                                          language === 'ar'
+                                            ? dataset.name_ar
+                                            : dataset.name_en
+                                        }
+                                        viewDetailsPath={`/${params.locale}/topics/${topicId}/${sectionId}/${dataset.id}`}
+                                        language={language}
+                                        open={openDatasetDialog === dataset.id}
+                                        onOpenChange={(open) => {
+                                          if (!open) {
+                                            setOpenDatasetDialog(null);
+                                          }
+                                        }}
+                                      />
+                                    )}
                                   </TableCell>
                                   <TableCell className="text-center w-[20%]">
-                                    <Dialog>
-                                      <DialogTrigger>
-                                        <a
-                                          href="#"
-                                          className="text-brand-steel-blue/80 dark:text-neutral-white hover:text-brand-blue dark:hover:text-neutral-aqua underline cursor-pointer"
+                                    <ApiDialog
+                                      datasetId={dataset.id}
+                                      datasetName={dataset.name_en}
+                                      datasetNameAr={dataset.name_ar}
+                                      selectedColumns={
+                                        (
+                                          dataset as {
+                                            selected_columns?: string[];
+                                          }
+                                        ).selected_columns
+                                      }
+                                      language={language}
+                                      trigger={
+                                        <button
+                                          type="button"
+                                          className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer bg-transparent border-none p-0"
                                         >
-                                          {t('new')}
-                                        </a>
-                                      </DialogTrigger>
-                                      <DialogContent
-                                        showCloseButton={false}
-                                        className="min-w-4xl  overflow-y-auto dark:bg-background"
-                                      >
-                                        <DialogHeader className="flex flex-row h-[3rem] justify-between border-b border-neutral-border-grey dark:border-border-primary30">
-                                          <DialogTitle className="text-2xl font-bold text-brand-steel-blue dark:text-neutral-white">
-                                            {t('createAPI')}
-                                          </DialogTitle>
-                                          <DialogClose className="flex items-start justify-center cursor-pointer">
-                                            <X className="h-6 w-6 dark:text-neutral-white" />
-                                          </DialogClose>
-                                        </DialogHeader>
-                                        <div className="flex flex-col gap-6 mt-4">
-                                          {/* Specified Table Section */}
-                                          <div className="border-2 border-gray-200 dark:border-border-primary30 rounded-lg p-4 bg-gray-50 dark:bg-card">
-                                            <p className="text-sm font-medium text-gray-600 dark:text-neutral-white mb-2">
-                                              {t('specifiedTable')}
-                                            </p>
-                                            <p className="text-base text-brand-steel-blue dark:text-neutral-white font-medium">
-                                              {i18n.language === 'ar'
-                                                ? dataset.name_ar
-                                                : dataset.name_en}
-                                            </p>
-                                          </div>
-
-                                          {/* Descriptive Data Section */}
-                                          <div className="flex flex-col gap-3">
-                                            <h3 className="text-xl font-bold text-brand-steel-blue dark:text-neutral-white">
-                                              {t('selectCriteria')}:
-                                            </h3>
-                                            <DialogDescription className="text-base text-gray-700 dark:text-neutral-white flex flex-col gap-8 leading-relaxed">
-                                              <div>
-                                                <div className="flex items-center gap-2 mb-2">
-                                                  <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
-                                                  <Label className="text-brand-steel-blue/80 dark:text-neutral-white text-lg font-medium">
-                                                    {t('Male')}
-                                                  </Label>
-                                                </div>
-                                                <div className="flex items-center gap-2 mb-2">
-                                                  <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
-                                                  <Label className="text-brand-steel-blue/80 dark:text-neutral-white text-lg font-medium">
-                                                    {t('Female')}
-                                                  </Label>
-                                                </div>
-                                                <div className="flex items-center gap-2 mb-2">
-                                                  <Checkbox className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white" />
-                                                  <Label className="text-brand-steel-blue/80 dark:text-neutral-white text-lg font-medium">
-                                                    {t('capital')}
-                                                  </Label>
-                                                </div>
-                                              </div>
-                                              {isSaved && (
-                                                <div className="flex relative  flex-col items-start gap-2 mb-2">
-                                                  <Label
-                                                    className={`absolute px-2 top-[-12px] bg-background dark:bg-background text-brand-steel-blue/80 dark:text-neutral-white text-lg font-medium ${i18n.language === 'ar' ? 'right-4' : 'left-4'}`}
-                                                  >
-                                                    {t('callCreatedAPI')}
-                                                  </Label>
-                                                  <Input
-                                                    type="text"
-                                                    className="w-full h-14 border-2 border-brand-steel-blue/80"
-                                                    value={dataset.id}
-                                                  />
-                                                </div>
-                                              )}
-                                            </DialogDescription>
-                                          </div>
-                                        </div>
-
-                                        {/* Action Buttons */}
-                                        <DialogFooter className="flex-row !justify-between gap-4 mt-6 pt-4 border-t border-gray-200 dark:border-border-primary30">
-                                          {!isSaved && (
-                                            <Button
-                                              variant="default"
-                                              className="bg-neutral-aqua hover:bg-neutral-aqua/70 text-white"
-                                              onClick={() => {
-                                                setIsSaved(true);
-                                              }}
-                                            >
-                                              <Plus className="w-5 h-5 text-white" />
-                                              {t('new')}
-                                            </Button>
-                                          )}
-                                          {isSaved && (
-                                            <Button
-                                              variant="default"
-                                              className="bg-blue-600 hover:bg-blue-700 text-white"
-                                              onClick={() => {
-                                                navigator.clipboard.writeText(
-                                                  dataset.id
-                                                );
-                                              }}
-                                            >
-                                              <Copy className="w-5 h-5 text-white" />
-                                              {t('copy')}
-                                            </Button>
-                                          )}
-                                        </DialogFooter>
-                                      </DialogContent>
-                                    </Dialog>
+                                          {t('newAPI')}
+                                        </button>
+                                      }
+                                    />
                                   </TableCell>
                                 </TableRow>
                               ))

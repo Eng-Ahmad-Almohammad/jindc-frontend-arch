@@ -10,25 +10,35 @@ import { useToastHttpHandler } from './useToastHttpHandler';
 /**
  * Hook to fetch dataset data by dataset ID
  * @param datasetId - Dataset ID (null to disable query)
+ * @param options - Optional parameters for pagination
+ * @param options.limit - Maximum number of rows to return
+ * @param options.offset - Number of rows to skip
  */
-export function useDatasetData(datasetId: string | null) {
+export function useDatasetData(
+  datasetId: string | null,
+  options?: { limit?: number; offset?: number }
+) {
   const { t } = useTranslation('layout');
   const { handleResponseLike, handleException, showToast } =
     useToastHttpHandler();
-  console.log('datasetId', datasetId);
-  return useQuery<DatasetDataRow[], Error>({
-    queryKey: ['dataset-data', datasetId],
+  return useQuery<{ data: DatasetDataRow[]; columns: string[] } | null, Error>({
+    queryKey: ['dataset-data', datasetId, options?.limit, options?.offset],
     queryFn: async () => {
       if (!datasetId) {
         throw new Error('Dataset ID is required');
       }
 
       try {
-        const response: DatasetDataApiResponse =
-          await getDatasetData(datasetId);
+        const response: DatasetDataApiResponse = await getDatasetData(
+          datasetId,
+          options
+        );
 
         if (response.status === 200 && response.data) {
-          return response.data;
+          return {
+            data: response.data,
+            columns: response.columns || [],
+          };
         }
 
         // Handle validation errors from API

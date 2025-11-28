@@ -13,7 +13,7 @@ const FlexmonsterPivot = dynamic(() => import('./PivotWrapper'), {
 export default function FlexmonsterPage() {
   const params = useParams();
   const datasetsId = params.datasetsId as string;
-  const { data: datasets, isLoading } = useDatasetData(datasetsId);
+  const { data: queryResult, isLoading } = useDatasetData(datasetsId);
 
   if (isLoading) {
     return (
@@ -35,6 +35,9 @@ export default function FlexmonsterPage() {
       return filteredTabs;
     };
   }
+
+  const datasets = queryResult?.data || [];
+
   return (
     <div dir="ltr" className="w-[96%] m-auto">
       <FlexmonsterPivot
@@ -44,6 +47,11 @@ export default function FlexmonsterPage() {
           dataSource: {
             type: 'json',
             data: datasets,
+          },
+          options: {
+            grid: {
+              type: 'flat',
+            },
           },
         }}
         width="100%"
