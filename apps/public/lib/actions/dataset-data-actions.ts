@@ -1,9 +1,6 @@
 'use server';
 
-import type {
-  DatasetDataResponse,
-  DatasetDataRow,
-} from '../types/dataset';
+import type { DatasetDataResponse, DatasetDataRow } from '../types/dataset';
 
 export interface DatasetDataApiError {
   error?: string;
@@ -15,6 +12,7 @@ export interface DatasetDataApiResponse {
   status: number;
   data?: DatasetDataRow[];
   error?: DatasetDataApiError;
+  columns?: string[];
 }
 
 const API_BASE_URL = `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/superset/datasets`;
@@ -64,13 +62,31 @@ async function handleApiError(
 /**
  * Get dataset data by dataset ID
  * @param datasetId - Dataset ID (ULID format)
+ * @param options - Optional parameters for pagination
+ * @param options.limit - Maximum number of rows to return
+ * @param options.offset - Number of rows to skip
  * @returns Response object with status, data (array of data rows), or error
  */
 export async function getDatasetData(
-  datasetId: string
+  datasetId: string,
+  options?: { limit?: number; offset?: number }
 ): Promise<DatasetDataApiResponse> {
   try {
-    const response = await fetch(`${API_BASE_URL}/${datasetId}/data/`, {
+    // Build query parameters
+    const params = new URLSearchParams();
+    if (options?.limit !== undefined) {
+      params.append('limit', options.limit.toString());
+    }
+    if (options?.offset !== undefined) {
+      params.append('offset', options.offset.toString());
+    }
+
+    const queryString = params.toString();
+    const url = `${API_BASE_URL}/${datasetId}/data/${
+      queryString ? `?${queryString}` : ''
+    }`;
+
+    const response = await fetch(url, {
       method: 'GET',
       headers: { 'Content-Type': 'application/json' },
       cache: 'no-store',
@@ -81,9 +97,9 @@ export async function getDatasetData(
     if (status === 200) {
       const responseData: DatasetDataResponse = await response.json();
       // Extract the data rows from the result array
-      const data: DatasetDataRow[] =
-        responseData.result?.[0]?.data || [];
-      return { status, data };
+      const data: DatasetDataRow[] = responseData.result?.[0]?.data || [];
+      const columns = responseData.result?.[0]?.colnames || [];
+      return { status, data, columns };
     }
 
     // Handle error responses
@@ -93,4 +109,3 @@ export async function getDatasetData(
     return handleNetworkError(error);
   }
 }
-

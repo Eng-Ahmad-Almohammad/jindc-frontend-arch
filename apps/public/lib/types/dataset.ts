@@ -44,6 +44,7 @@ export interface DatasetDataRow {
 
 export interface QueryResult {
   data: DatasetDataRow[];
+  colnames: string[];
   rowcount: number;
   query?: string;
   status: string;
