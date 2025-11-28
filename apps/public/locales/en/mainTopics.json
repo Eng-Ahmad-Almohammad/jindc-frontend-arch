@@ -11,5 +11,6 @@
   "publishedDatasetsCount": "Published Datasets",
   "lastTopicYear": "Last Update",
   "governoratesCount": "Governorates",
-  "chooseTopic": "Choose a topic to explore"
+  "chooseTopic": "Choose a topic to explore",
+  "searchPlaceholder": "You can search by typing words like males, females, statistics... etc"
 }

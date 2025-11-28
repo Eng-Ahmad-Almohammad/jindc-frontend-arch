@@ -352,7 +352,6 @@ export default function GovernorateDetail() {
 
               <div className="relative">
                 <SearchInput
-                  placeholder={t('searchPlaceholder')}
                   showIcon={true}
                   showButton={true}
                   ButtonText={t('search')}

@@ -118,34 +118,32 @@ export default function ApiDialog({
         </DialogHeader>
         <div className="flex flex-col gap-6 mt-4">
           {/* Specified Table Section */}
-          <div className="border-2 border-gray-200 rounded-lg p-4 bg-gray-50">
-            <p className="text-sm font-medium text-gray-600 mb-2">
+          <div className="border-2 border-gray-200 rounded-lg p-4 bg-gray-50 dark:border-border-primary dark:bg-background dark:shadow-drop-shadow">
+            <p className="text-sm font-medium text-gray-600 dark:text-neutral-white/50 mb-2">
               {t('specifiedTable')}
             </p>
-            <p className="text-base text-brand-steel-blue font-medium">
+            <p className="text-base text-brand-steel-blue dark:text-neutral-white font-medium">
               {displayName}
             </p>
           </div>
 
           {/* Descriptive Data Section */}
           <div className="flex flex-col gap-3">
-            <h3 className="text-xl font-bold text-brand-steel-blue">
-              {t('selectCriteria')}:
-            </h3>
+            <h3 className="text-xl font-bold  ">{t('selectCriteria')}:</h3>
             <DialogDescription className="text-base text-gray-700 flex flex-col gap-8 leading-relaxed">
               <div className="max-h-[40vh] overflow-y-auto">
                 {selectedColumns.length > 0 ? (
                   <>
                     {/* Select All Checkbox */}
-                    <div className="flex items-center gap-2 mb-4 pb-2 border-b border-gray-200">
+                    <div className="flex items-center gap-2 mb-4 pb-2 border-b border-gray-200 dark:border-border-primary">
                       <Checkbox
-                        className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white"
+                        className="w-6 h-6 !data-[state=checked]:border-brand-blue  !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white"
                         checked={allSelected}
                         onCheckedChange={(checked) =>
                           handleSelectAll(checked === true)
                         }
                       />
-                      <Label className="text-brand-steel-blue/80 text-lg font-bold">
+                      <Label className="text-brand-steel-blue/80 dark:text-neutral-white/80 text-lg font-bold">
                         {t('selectAll', { defaultValue: 'Select All' })}
                       </Label>
                     </div>
@@ -156,13 +154,13 @@ export default function ApiDialog({
                         className="flex items-center gap-2 mb-2"
                       >
                         <Checkbox
-                          className="w-6 h-6 !data-[state=checked]:border-brand-blue !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white"
+                          className="w-6 h-6 !data-[state=checked]:border-brand-blue dark:text-neutral-aqua !data-[state=checked]:bg-brand-blue !data-[state=checked]:text-white"
                           checked={selectedCheckboxes.has(column)}
                           onCheckedChange={(checked) =>
                             handleCheckboxChange(column, checked === true)
                           }
                         />
-                        <Label className="text-brand-steel-blue/80 text-lg font-medium">
+                        <Label className="text-brand-steel-blue/80 dark:text-neutral-white/80 text-lg font-medium">
                           {column}
                         </Label>
                       </div>
@@ -179,21 +177,21 @@ export default function ApiDialog({
               {apiUrl && (
                 <div className="flex relative  flex-col items-start gap-2 mb-2">
                   <Label
-                    className={`absolute px-2 top-[-12px] bg-background text-brand-steel-blue/80 text-lg font-medium ${currentLanguage === 'ar' ? 'right-4' : 'left-4'}`}
+                    className={`absolute px-2 top-[-12px] bg-background dark:text-neutral-white text-brand-steel-blue/80 text-lg font-medium ${currentLanguage === 'ar' ? 'right-4' : 'left-4'}`}
                   >
                     {t('apiUrl', { defaultValue: 'API URL' })}
                   </Label>
                   <div className="flex items-center gap-2 w-full">
                     <Input
                       type="text"
-                      className="w-full h-14 border-2 border-brand-steel-blue/80"
+                      className="w-full h-14 border-2 border-brand-steel-blue/80 dark:text-neutral-white/50 dark:border-border-primary"
                       value={apiUrl}
                       readOnly
                     />
                     <Button
                       variant="outline"
                       size="icon"
-                      className="h-14 w-14 border-2 border-brand-steel-blue/80"
+                      className="h-14 w-14 border-2 border-brand-steel-blue/80 dark:text-neutral-aqua dark:border-border-primary"
                       onClick={handleCopy}
                       title={t('copy', { defaultValue: 'Copy URL' })}
                     >

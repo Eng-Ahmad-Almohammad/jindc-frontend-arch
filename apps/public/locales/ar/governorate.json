@@ -1,10 +1,11 @@
 {
   "Governorate": "محافظة",
-  "searchPlaceholder": "البحث عن الإحصائيات والتقارير والبيانات داخل المحافظة...",
+  "searchPlaceholder": "يمكنك البحث بكتابة كلمة ذكور، اناث، احصاءات... الخ",
   "homepage": "الصفحة الرئيسية",
   "governorateData": "بيانات محافظة",
   "search": "ابحث",
   "DemographicInformation": "المعلومات الديموغرافيه",
+
   "totalArea": "المساحة الإجمالية",
   "neighboringGovernorates": "المحافظات المجاورة",
   "mainBrigades": "الالويةالرئيسية ",

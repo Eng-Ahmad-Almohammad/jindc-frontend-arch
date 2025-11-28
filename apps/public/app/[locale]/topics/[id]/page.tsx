@@ -198,11 +198,11 @@ export default function ViewTopicPage() {
                   onClick={() => {
                     router.push(`/topics/${id}/${item.id}`);
                   }}
-                  className=" group hover:border-neutral-aqua dark:bg-gradient-dark dark:border-border-primary dark:border-2 dark:shadow-drop-shadow dark"
+                  className=" group hover:border-neutral-white-aqua dark:bg-gradient-dark dark:border-border-primary dark:border-2 dark:shadow-drop-shadow dark"
                   key={item.id}
                 >
                   <div className="  p-10  text-center    transition-all duration-300 cursor-pointer">
-                    <span className="text-xl  font-medium text-brand-steel-blue dark:text-neutral-white  group-hover:underline">
+                    <span className="text-xl  font-medium   group-hover:underline">
                       {language === 'ar' ? item.name_ar : item.name_en}
                     </span>
                   </div>

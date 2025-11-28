@@ -255,7 +255,6 @@ export default function Home() {
           </h1>
           {/* Search Bar */}
           <SearchInput
-            placeholder={t('searchPlaceholder')}
             showButton={true}
             showIcon={true}
             ButtonText={t('search')}

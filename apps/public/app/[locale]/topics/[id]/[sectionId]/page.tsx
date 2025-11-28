@@ -81,7 +81,6 @@ export default function SectionPage() {
     'section',
     sectionId
   );
-
   const { data: topic } = useTopic(topicId);
   const topicName = i18n.language === 'ar' ? topic?.name_ar : topic?.name_en;
   const name = i18n.language === 'ar' ? section?.name_ar : section?.name_en;
@@ -109,6 +108,7 @@ export default function SectionPage() {
     return sectionKpis.map((kpi) => {
       const label = language === 'ar' ? kpi.name_ar : kpi.name_en;
       const value = (kpi.value || kpi.last_value || 'N/A') as string;
+      const lastValue = kpi.last_value;
       // const description =
       //   language === 'ar' ? kpi.description_ar || '' : kpi.description_en || '';
       // Use icon from API, fallback to deterministic icon if not provided
@@ -132,7 +132,7 @@ export default function SectionPage() {
           selectedIcon={icon}
           label={label}
           value={value}
-          // description={description}
+          description={lastValue || ''}
           trend={trend}
         />
       );
@@ -366,7 +366,7 @@ export default function SectionPage() {
                                       trigger={
                                         <button
                                           type="button"
-                                          className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer bg-transparent border-none p-0"
+                                          className="text-brand-steel-blue/80 dark:text-neutral-white hover:text-brand-blue underline cursor-pointer bg-transparent border-none p-0"
                                         >
                                           {t('view')}
                                         </button>
@@ -376,7 +376,7 @@ export default function SectionPage() {
                                   <TableCell className="text-center w-[20%]">
                                     <a
                                       href={`/topics/${topicId}/${sectionId}/${dataset.id}`}
-                                      className="text-brand-steel-blue/80 dark:text-neutral-white hover:text-brand-blue dark:hover:text-neutral-aqua underline cursor-pointer"
+                                      className="text-brand-steel-blue/80 dark:text-neutral-white hover:text-brand-blue  underline cursor-pointer"
                                     >
                                       {t('viewDetails')}
                                     </a>
@@ -391,7 +391,7 @@ export default function SectionPage() {
                                         defaultValue: 'View Data',
                                       })}
                                     >
-                                      <Eye className="w-5 h-5 text-brand-steel-blue/80" />
+                                      <Eye className="w-5 h-5 text-brand-steel-blue/80 dark:text-neutral-white" />
                                     </button>
                                     {openDatasetDialog === dataset.id && (
                                       <DatasetDataDialog
@@ -428,7 +428,7 @@ export default function SectionPage() {
                                       trigger={
                                         <button
                                           type="button"
-                                          className="text-brand-steel-blue/80 hover:text-brand-blue underline cursor-pointer bg-transparent border-none p-0"
+                                          className=" hover:text-brand-blue underline cursor-pointer dark:text-neutral-white bg-transparent border-none p-0"
                                         >
                                           {t('newAPI')}
                                         </button>
@@ -451,9 +451,7 @@ export default function SectionPage() {
           <div className="flex flex-col gap-8 w-full p-10">
             <div className="flex items-center gap-2 h-6">
               <div className="p-[0.20em] bg-gradient-to-b from-brand-blue to-neutral-aqua rounded-2xl h-full" />
-              <span className="text-3xl font-bold text-brand-steel-blue">
-                {t('dashboards')}
-              </span>
+              <span className="text-3xl font-bold ">{t('dashboards')}</span>
             </div>
             <DashboardsSection
               place="section"

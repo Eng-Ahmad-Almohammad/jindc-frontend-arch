@@ -12,5 +12,6 @@
   "publishedDatasetsCount": "تقاير الاحصاء",
   "lastTopicYear": "اخر تحديث",
   "governoratesCount": "محافظة ",
-  "chooseTopic": "اختر موضوعا لاستكشافه"
+  "chooseTopic": "اختر موضوعا لاستكشافه",
+  "searchPlaceholder": "يمكنك البحث بكتابة كلمة ذكور، اناث، احصاءات... الخ"
 }

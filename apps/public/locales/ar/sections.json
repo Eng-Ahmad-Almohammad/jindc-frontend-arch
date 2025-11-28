@@ -1,11 +1,10 @@
 {
   "homepage": "الصفحة الرئيسية",
-  "searchPlaceholder": "البحث عن الإحصائيات والتقارير والبيانات داخل القطاع...",
-  "mainKpis": "أهم المؤشرات ",
+  "searchPlaceholder": "يمكنك البحث بكتابة كلمة ذكور، اناث، احصاءات... الخ",
   "search": "ابحث",
   "overview": "نبذة",
   "popularWords": "الكلمات الاكثر استخداما",
-  "statisticalProducts": "المنتجات الاحصائية",
+  "statisticalProducts": "التصنيفات الاحصائية",
   "tableName": "اسم الجدول",
   "metadata": "البيانات الوصفية",
   "dataInformation": "تشكيل بياناتي",
@@ -27,7 +26,7 @@
   "Female": "انثى",
   "capital": "العاصمة",
   "copy": "انسخ",
-  "dashboards": "لوحات التحكم",
+  "dashboards": "لوحات البيانات",
   "new": "إنشاء",
   "creating": "جاري الإنشاء...",
   "apiCreatedSuccessTitle": "تم إنشاء API",
@@ -42,5 +41,6 @@
     "serverErrorMessage": "حدث خطأ داخلي في الخادم.",
     "noPermissionTitle": "تم رفض الوصول",
     "noPermissionMessage": "ليس لديك صلاحية لتنفيذ هذا الإجراء."
-  }
+  },
+  "mainKpis": "أهم المؤشرات "
 }
