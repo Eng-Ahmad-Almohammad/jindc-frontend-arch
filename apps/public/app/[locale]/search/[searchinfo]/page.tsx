@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 import {
@@ -25,9 +25,14 @@ export default function SearchResultsPage() {
   const { i18n, t } = useTranslation(['homepage', 'sections']);
   const language = i18n.language as 'en' | 'ar';
   const [selectedFilter, setSelectedFilter] = useState<FilterType>('all');
+  const [currentPage, setCurrentPage] = useState(1);
+  const limit = 10; // Results per page
 
   // Decode the search query from URL
   const decodedQuery = decodeURIComponent(searchQuery || '');
+
+  // Calculate offset based on current page
+  const offset = (currentPage - 1) * limit;
 
   // Determine which providers to search based on filter
   const getProviders = (filter: FilterType): string | undefined => {
@@ -59,13 +64,18 @@ export default function SearchResultsPage() {
     error,
   } = useSearch({
     q: decodedQuery,
-    limit: 100, // Get more results for grouping
-    offset: 0,
+    limit: limit,
+    offset: offset,
     providers: getProviders(selectedFilter),
     type: getContentNodeTypes(selectedFilter),
     is_published: 'true', // Only show published content
     enabled: decodedQuery.length > 0,
   });
+
+  // Reset to page 1 when filter changes
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [selectedFilter, decodedQuery]);
 
   // Filter options
   const filterOptions: {
@@ -185,6 +195,36 @@ export default function SearchResultsPage() {
   };
 
   const searchResults = getFilteredResults();
+
+  // Calculate pagination info
+  const totalPages = searchData
+    ? Math.ceil((searchData.count || 0) / limit)
+    : 0;
+  const hasNextPage = !!searchData?.next;
+  const hasPreviousPage = !!searchData?.previous;
+
+  // Handle page navigation
+  const handleNextPage = () => {
+    if (hasNextPage && currentPage < totalPages) {
+      setCurrentPage((prev) => prev + 1);
+      // Scroll to top of results
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handlePreviousPage = () => {
+    if (hasPreviousPage && currentPage > 1) {
+      setCurrentPage((prev) => prev - 1);
+      // Scroll to top of results
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  // Reset page when filter changes
+  const handleFilterChange = (filter: FilterType) => {
+    setSelectedFilter(filter);
+    setCurrentPage(1);
+  };
 
   // Group results by filter type for "all" view
   type GroupedResultsType = {
@@ -325,7 +365,7 @@ export default function SearchResultsPage() {
               return (
                 <button
                   key={filter.value}
-                  onClick={() => setSelectedFilter(filter.value)}
+                  onClick={() => handleFilterChange(filter.value)}
                   className={`
                     px-6 py-2.5 rounded-lg text-sm font-medium transition-all duration-200
                     ${
@@ -377,103 +417,12 @@ export default function SearchResultsPage() {
             </div>
           )}
 
-          {/* Search Results */}
-          {!isLoading && !error && selectedFilter === 'all' ? (
-            // Show grouped sections when "all" is selected
-            <div className="flex flex-col gap-10">
-              {(
-                ['topics', 'tables', 'dashboards', 'services'] as Exclude<
-                  FilterType,
-                  'all'
-                >[]
-              ).map((filterType) => {
-                const sectionResults = groupedResults[filterType];
-                const sectionLabel = filterOptions.find(
-                  (f) => f.value === filterType
-                );
-                if (sectionResults.length === 0) return null;
-
-                return (
-                  <div key={filterType} className="flex flex-col gap-4">
-                    {/* Section Header */}
-                    <div className="flex items-center gap-2 h-6">
-                      <div className="p-[0.20em] bg-gradient-to-b from-brand-blue to-neutral-aqua rounded-2xl h-full" />
-                      <span className="text-3xl font-bold text-brand-steel-blue dark:text-neutral-white">
-                        {language === 'ar'
-                          ? sectionLabel?.labelAr
-                          : sectionLabel?.labelEn}
-                      </span>
-                      <span className="text-sm text-brand-steel-blue/70 dark:text-neutral-white/70">
-                        ({sectionResults.length})
-                      </span>
-                    </div>
-
-                    {/* Section Results */}
-                    <div className="flex flex-col gap-4">
-                      {sectionResults.map(
-                        (result: (typeof allSearchResults)[0]) => (
-                          <Link
-                            key={result.id}
-                            href={result.link}
-                            className="group block"
-                          >
-                            <div className="bg-neutral-white dark:bg-gradient-dark dark:border-border-primary dark:border-2 dark:shadow-drop-shadow shadow-[0_10px_30px_rgba(0,0,0,0.08)] border-2 border-neutral-aqua20 rounded-2xl p-6 hover:shadow-[0_15px_40px_rgba(0,0,0,0.12)] transition-all duration-300 hover:border-brand-blue dark:hover:border-neutral-aqua">
-                              <div className="flex items-start gap-4">
-                                {/* Icon */}
-                                <div className="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-to-b from-brand-blue to-neutral-aqua flex items-center justify-center text-white group-hover:scale-110 transition-transform">
-                                  {getIcon(result.type)}
-                                </div>
-
-                                {/* Content */}
-                                <div className="flex-1 min-w-0">
-                                  <div className="flex items-center gap-3 mb-2">
-                                    <span className="text-xs font-semibold text-neutral-aqua bg-neutral-aqua20 px-3 py-1 rounded-full">
-                                      {getTypeLabel(result.type)}
-                                    </span>
-                                    <span className="text-xs text-brand-steel-blue/60 dark:text-neutral-white/60">
-                                      {result.category}
-                                    </span>
-                                    <span className="text-xs text-brand-steel-blue/60 dark:text-neutral-white/60">
-                                      {result.date}
-                                    </span>
-                                  </div>
-                                  <h3 className="text-xl font-bold text-brand-steel-blue dark:text-neutral-white mb-2 group-hover:text-brand-blue dark:group-hover:text-neutral-aqua transition-colors">
-                                    {result.title}
-                                  </h3>
-                                  <p className="text-brand-steel-blue/80 dark:text-neutral-white/80 leading-6 line-clamp-2">
-                                    {result.description}
-                                  </p>
-                                </div>
-                              </div>
-                            </div>
-                          </Link>
-                        )
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-
-              {allSearchResults.length === 0 && !isLoading && (
-                <div className="flex flex-col items-center justify-center py-16 text-center">
-                  <Search className="w-16 h-16 text-gray-400 mb-4" />
-                  <h3 className="text-2xl font-bold text-brand-steel-blue dark:text-neutral-white mb-2">
-                    {language === 'ar' ? 'لا توجد نتائج' : 'No Results Found'}
-                  </h3>
-                  <p className="text-brand-steel-blue/70 dark:text-neutral-white/70">
-                    {language === 'ar'
-                      ? 'جرب البحث بكلمات مختلفة أو تحقق من الإملاء'
-                      : 'Try searching with different keywords or check your spelling'}
-                  </p>
-                </div>
-              )}
-            </div>
-          ) : (
-            // Show filtered results when a specific filter is selected
+          {/* Search Results - Show paginated results (10 per page) */}
+          {!isLoading && !error && (
             <div className="flex flex-col gap-4">
               {searchResults.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-16 text-center">
-                  <Search className="w-16 h-16 text-gray-400 mb-4" />
+                  <Search className="w-16 h-16 text-gray-400 dark:text-gray-600 mb-4" />
                   <h3 className="text-2xl font-bold text-brand-steel-blue dark:text-neutral-white mb-2">
                     {language === 'ar' ? 'لا توجد نتائج' : 'No Results Found'}
                   </h3>
@@ -529,28 +478,37 @@ export default function SearchResultsPage() {
           {!isLoading &&
             !error &&
             searchData &&
-            (selectedFilter === 'all'
-              ? allSearchResults.length > 0
-              : searchResults.length > 0) && (
-              <div className="flex items-center justify-center gap-2 pt-4">
+            searchResults.length > 0 &&
+            totalPages > 1 && (
+              <div className="flex items-center justify-center gap-4 pt-6">
                 <button
-                  disabled={!searchData.previous}
-                  onClick={() => {
-                    // TODO: Implement pagination navigation
-                  }}
-                  className="px-4 py-2 rounded-lg bg-neutral-aqua20 text-brand-steel-blue dark:text-neutral-white disabled:opacity-50 cursor-not-allowed hover:bg-neutral-aqua30 transition-colors"
+                  disabled={!hasPreviousPage}
+                  onClick={handlePreviousPage}
+                  className="px-6 py-2 rounded-lg bg-neutral-aqua20 dark:bg-background dark:border dark:border-border-primary text-brand-steel-blue dark:text-neutral-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-neutral-aqua30 dark:hover:bg-border-primary30 transition-colors"
                 >
                   {language === 'ar' ? 'السابق' : 'Previous'}
                 </button>
-                <span className="px-4 py-2 text-brand-steel-blue dark:text-neutral-white">
-                  {searchData.count > 0 ? 1 : 0}
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="px-4 py-2 text-sm text-brand-steel-blue dark:text-neutral-white">
+                    {language === 'ar' ? (
+                      <>
+                        صفحة {currentPage} من {totalPages}
+                      </>
+                    ) : (
+                      <>
+                        Page {currentPage} of {totalPages}
+                      </>
+                    )}
+                  </span>
+                  <span className="text-sm text-brand-steel-blue/70 dark:text-neutral-white/70">
+                    ({searchData.count}{' '}
+                    {language === 'ar' ? 'نتيجة إجمالية' : 'total results'})
+                  </span>
+                </div>
                 <button
-                  disabled={!searchData.next}
-                  onClick={() => {
-                    // TODO: Implement pagination navigation
-                  }}
-                  className="px-4 py-2 rounded-lg bg-neutral-aqua20 text-brand-steel-blue dark:text-neutral-white disabled:opacity-50 cursor-not-allowed hover:bg-neutral-aqua30 transition-colors"
+                  disabled={!hasNextPage}
+                  onClick={handleNextPage}
+                  className="px-6 py-2 rounded-lg bg-neutral-aqua20 dark:bg-background dark:border dark:border-border-primary text-brand-steel-blue dark:text-neutral-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-neutral-aqua30 dark:hover:bg-border-primary30 transition-colors"
                 >
                   {language === 'ar' ? 'التالي' : 'Next'}
                 </button>
