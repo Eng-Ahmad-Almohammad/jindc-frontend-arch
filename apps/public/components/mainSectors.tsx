@@ -36,12 +36,11 @@ export default function MainSectors({
     background.startsWith('http://') || background.startsWith('https://');
   const backgroundImage = isUrl ? background : `/${background}`;
 
-  // Limit name to first 2 words
-  const truncatedName = name.split(' ').slice(0, 2).join(' ');
+  // Limit name to 20 characters
+  const truncatedName = name.length > 20 ? name.substring(0, 20) : name;
 
-  // Check if name has more than 10 letters (excluding spaces)
-  const nameLength = name.replace(/\s/g, '').length;
-  const isLongName = nameLength > 20;
+  // Check if name has more than 20 characters
+  const isLongName = name.length > 20;
 
   return (
     <div className="w-full group h-full min-h-[290px] ">

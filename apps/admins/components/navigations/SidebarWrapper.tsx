@@ -3,7 +3,14 @@ import { useTranslation } from 'react-i18next';
 import { useRouter } from 'next/navigation';
 import SidebarMenu from '@jindc/ui/components/Sidebar';
 import type { SidebarMenuItem } from '@jindc/ui/components/Sidebar';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  FileChartColumnIncreasing,
+  House,
+  LayoutList,
+  ChartNetwork,
+} from 'lucide-react';
 
 export default function SidebarWrapper(): React.ReactElement {
   const router = useRouter();
@@ -15,28 +22,36 @@ export default function SidebarWrapper(): React.ReactElement {
     {
       id: 'home',
       label: t('home'),
-      icon: '/home.svg',
+      icon: (
+        <House className="w-6 h-6 text-neutral-dark-neutral dark:text-neutral-aqua" />
+      ),
       onClick: () => router.push('/'),
       showBorder: true,
     },
     {
       id: 'main-topics',
       label: t('sidebar.topics'),
-      icon: '/list.svg',
+      icon: (
+        <LayoutList className="w-6 h-6 text-neutral-dark-neutral dark:text-neutral-aqua" />
+      ),
       onClick: () => router.push('/main-topics'),
       showBorder: true,
     },
     {
       id: 'datasets',
       label: t('sidebar.datasets'),
-      icon: '/file.svg',
+      icon: (
+        <FileChartColumnIncreasing className="w-6 h-6 text-neutral-dark-neutral dark:text-neutral-aqua" />
+      ),
       onClick: () => router.push('/datasets'),
       showBorder: true,
     },
     {
       id: 'dashboards',
       label: t('sidebar.dashboards'),
-      icon: '/file.svg',
+      icon: (
+        <ChartNetwork className="w-6 h-6 text-neutral-dark-neutral dark:text-neutral-aqua" />
+      ),
       onClick: () => router.push('/dashboards'),
       showBorder: false,
     },
