@@ -44,7 +44,7 @@ export function PopulationClockPanel({
 }: PopulationClockPanelProps) {
   const { t, i18n } = useTranslation('homepage');
   const locale = i18n.language === 'ar' ? ar : enUS;
-  const [isChartReady, setIsChartReady] = useState(false);
+  // const [isChartReady, setIsChartReady] = useState(false);
   const { theme } = useTheme();
   // Initialize date state from props
   const [selectedDate, setSelectedDate] = useState(() => {
@@ -249,18 +249,18 @@ export function PopulationClockPanel({
         thickness: 80,
       },
     ];
-  }, [selectedDate, isValidDate, i18n, totalPopulationValue]);
+  }, [selectedDate, isValidDate, i18n, totalPopulationValue, theme]);
 
-  // Track when chart is ready to show the year (only on initial page render)
-  useEffect(() => {
-    // Wait for page and chart to fully render
-    requestAnimationFrame(() => {
-      setTimeout(() => {
-        setIsChartReady(true);
-      }, 1000);
-    });
-    // Empty dependency array - only run once on mount
-  }, []);
+  // // Track when chart is ready to show the year (only on initial page render)
+  // useEffect(() => {
+  //   // Wait for page and chart to fully render
+  //   requestAnimationFrame(() => {
+  //     setTimeout(() => {
+  //       setIsChartReady(true);
+  //     }, 1000);
+  //   });
+  //   // Empty dependency array - only run once on mount
+  // }, []);
 
   return (
     <div className="flex-1 lg:flex-[1] border-2 border-neutral-aqua20  rounded-lg shadow-lg bg-neutral-white/50 animate-fade-in p-6 dark:!bg-gradient-dark dark:border-border-primary dark:shadow-drop-shadow">

@@ -3,7 +3,6 @@
 import type {
   SearchApiResponse,
   SearchParams,
-  AnySearchResult,
 } from '../types/search';
 
 export interface SearchApiError {

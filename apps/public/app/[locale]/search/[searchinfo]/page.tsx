@@ -136,9 +136,16 @@ export default function SearchResultsPage() {
         return `/${locale}/topics/${result.id}`;
       } else if (result.source === 'dashboards') {
         // For dashboards, check if parent is a content node
-        if (result.parent && result.parent.type === 'topic') {
-          return `/${locale}/topics/${result.parent.id}`;
+        if (result.parent && result.parent.type === 'section') {
+          return `/${locale}/topics/${result.parent.parent?.id}/${result.parent.id}#national-statistics`;
         }
+        if (result.parent && result.parent.type === 'mainpage') {
+          return `/${locale}/#national-statistics`;
+        }
+        if (result.parent && result.parent.type === 'governorate') {
+          return `/${locale}/governorate/${result.parent.code as string}#national-statistics`;
+        }
+
         // Default dashboard route (you may need to adjust this)
         return `/${locale}/dashboards/${result.id}`;
       }
@@ -224,21 +231,6 @@ export default function SearchResultsPage() {
   const handleFilterChange = (filter: FilterType) => {
     setSelectedFilter(filter);
     setCurrentPage(1);
-  };
-
-  // Group results by filter type for "all" view
-  type GroupedResultsType = {
-    topics: typeof allSearchResults;
-    tables: typeof allSearchResults;
-    dashboards: typeof allSearchResults;
-    services: typeof allSearchResults;
-  };
-
-  const groupedResults: GroupedResultsType = {
-    topics: allSearchResults.filter((r) => r.filterType === 'topics'),
-    tables: allSearchResults.filter((r) => r.filterType === 'tables'),
-    dashboards: allSearchResults.filter((r) => r.filterType === 'dashboards'),
-    services: [], // Services filter is not supported by API yet
   };
 
   const getIcon = (type: string) => {

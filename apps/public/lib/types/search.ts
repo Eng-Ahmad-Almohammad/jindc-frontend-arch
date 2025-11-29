@@ -8,6 +8,7 @@ export interface SearchResultParent {
   title_ar: string;
   description_en?: string | null;
   description_ar?: string | null;
+  code?: string;
   parent: SearchResultParent | null;
 }
 
@@ -84,4 +85,3 @@ export interface SearchParams {
   type?: string;
   is_published?: string;
 }
-

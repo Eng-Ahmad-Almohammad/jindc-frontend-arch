@@ -12,7 +12,7 @@ import KpiCard from '@/components/KpiCard';
 import EmblaCards from '@jindc/ui/components/slider';
 import { GovernorateMap } from '@jindc/ui/components/governorate-map';
 import { useGovernorateDetails } from '@/lib/hooks/useGovernorateDetails';
-import { useKPIs } from '@/lib/hooks/useKPIs';
+// import { useKPIs } from '@/lib/hooks/useKPIs';
 import { Skeleton } from '@jindc/ui/components/skeleton';
 import DashboardsSection from '@/components/DashboardsSection';
 import type {
@@ -29,38 +29,95 @@ import {
   BreadcrumbPage,
 } from '@jindc/ui/components/breadcrumb';
 
-// Default icons for KPIs (since API doesn't return icons)
-const DEFAULT_KPI_ICONS = [
-  'chart-line',
-  'trending-up',
-  'bar-chart',
-  'pie-chart',
-  'activity',
-  'target',
-  'gauge',
-  'arrow-up-right',
-  'arrow-down-right',
-  'dollar-sign',
-  'users',
-  'building',
-];
+// // Default icons for KPIs (since API doesn't return icons)
+// const DEFAULT_KPI_ICONS = [
+//   'chart-line',
+//   'trending-up',
+//   'bar-chart',
+//   'pie-chart',
+//   'activity',
+//   'target',
+//   'gauge',
+//   'arrow-up-right',
+//   'arrow-down-right',
+//   'dollar-sign',
+//   'users',
+//   'building',
+// ];
 
 // Helper function to get an icon for a KPI based on its ID
-const getKpiIcon = (kpiId: string): string => {
-  // Use the KPI ID to deterministically select an icon
-  const hash = kpiId
-    .split('')
-    .reduce((acc, char) => acc + char.charCodeAt(0), 0);
-  const iconIndex = hash % DEFAULT_KPI_ICONS.length;
-  return DEFAULT_KPI_ICONS[iconIndex] || 'chart-line'; // Fallback to first icon
-};
+// const getKpiIcon = (kpiId: string): string => {
+//   // Use the KPI ID to deterministically select an icon
+//   const hash = kpiId
+//     .split('')
+//     .reduce((acc, char) => acc + char.charCodeAt(0), 0);
+//   const iconIndex = hash % DEFAULT_KPI_ICONS.length;
+//   return DEFAULT_KPI_ICONS[iconIndex] || 'chart-line'; // Fallback to first icon
+// };
 
 export default function GovernorateDetail() {
   const { i18n, t } = useTranslation(['governorate']);
   const language = i18n.language as 'en' | 'ar';
   const { theme } = useTheme();
   const isDark = theme === 'dark';
+  const params = useParams();
+  const code = params.code as string;
+  const locale = params.locale as string;
+  const kpiCards = [
+    <KpiCard
+      key={1}
+      selectedIcon="trash"
+      label={
+        language === 'ar'
+          ? 'حصة الفرد من النفايات الصلبة المجمعة من قبل البلديات'
+          : 'Share of individual from solid waste collected by municipalities'
+      }
+      value={
+        code === 'JO-AM'
+          ? 0.8 + (language === 'ar' ? ' كغ/يوم' : ' kg/day')
+          : 0.3 + (language === 'ar' ? ' كغ/يوم' : ' kg/day')
+      }
+      // description={'%' + (code === 'JO-AM' ? 0.8 : 0.3)}
+      // trend="down"
+    />,
 
+    <KpiCard
+      key={2}
+      selectedIcon="activity"
+      label={
+        language === 'ar'
+          ? 'معدل النشاط الاقتصادي للشباب (15-24)'
+          : 'Youth economic activity rate (15-24)'
+      }
+      value={code === 'JO-AM' ? 12.8 + '%' : 18.5 + '%'}
+      // description={'%' + 12.8}
+      // trend="up"
+    />,
+    <KpiCard
+      key={3}
+      selectedIcon="chart-no-axes-combined"
+      label={
+        language === 'ar'
+          ? 'معدل البطالة للشباب (15-24)'
+          : 'Unemployment rate for youth (15-24)'
+      }
+      value={code === 'JO-AM' ? 50.6 + '%' : 57.05 + '%'}
+      // description={'%' + 50.6}
+      // trend="up"
+    />,
+    <KpiCard
+      key={4}
+      selectedIcon="briefcase-business"
+      label={
+        language === 'ar'
+          ? 'التوزيع النسبي للمشتغلين ممن أعمارهم 15 سنة فأكثر للذكور'
+          : 'Relative distribution of Jordanian workers aged 15 years and over for males'
+      }
+      value={code === 'JO-AM' ? 79.9 + '%' : 78.8 + '%'}
+      // description={'%' + 79.9}
+      // trend="up"
+    />,
+  ];
   // Governorate names mapping
   const governorateNames = {
     'JO-AM': language === 'ar' ? 'عمان' : 'Amman',
@@ -76,9 +133,6 @@ export default function GovernorateDetail() {
     'JO-MN': language === 'ar' ? 'معان' : "Ma'an",
     'JO-AQ': language === 'ar' ? 'العقبة' : 'Aqaba',
   };
-  const params = useParams();
-  const code = params.code as string;
-  const locale = params.locale as string;
 
   // Fetch governorate details from API
   const { data: governorateDetailsList, isLoading: isLoadingDetails } =
@@ -89,13 +143,13 @@ export default function GovernorateDetail() {
   const governorateDetails = governorateDetailsList?.[0];
 
   // Fetch KPIs for this governorate
-  const { data: kpis, isLoading: isLoadingKPIs } = useKPIs(
-    'gov',
-    governorateDetails?.id,
-    {
-      enabled: !!code,
-    }
-  );
+  // const { data: kpis, isLoading: isLoadingKPIs } = useKPIs(
+  //   'gov',
+  //   governorateDetails?.id,
+  //   {
+  //     enabled: !!code,
+  //   }
+  // );
 
   // Generate dataPopulation from API data - includes all fields from populationData2
   const dataPopulation = useMemo(() => {
@@ -223,75 +277,74 @@ export default function GovernorateDetail() {
   }, [governorateDetails, t, language, locale]);
 
   // Helper function to parse numeric value from string (handles formatted numbers like "11,500,000")
-  const parseNumericValue = (
-    value: string | null | undefined
-  ): number | null => {
-    if (!value) return null;
-    // Remove all non-numeric characters except decimal point and minus sign
-    const cleaned = value.toString().replace(/[^\d.-]/g, '');
-    const parsed = parseFloat(cleaned);
-    return isNaN(parsed) ? null : parsed;
-  };
+  // const parseNumericValue = (
+  //   value: string | null | undefined
+  // ): number | null => {
+  //   if (!value) return null;
+  //   // Remove all non-numeric characters except decimal point and minus sign
+  //   const cleaned = value.toString().replace(/[^\d.-]/g, '');
+  //   const parsed = parseFloat(cleaned);
+  //   return isNaN(parsed) ? null : parsed;
+  // };
 
   // Memoize KPI cards to prevent infinite rerenders
-  const kpiCards = useMemo(() => {
-    if (!kpis || kpis.length === 0) return [];
+  // const kpiCards = useMemo(() => {
+  //   if (!kpis || kpis.length === 0) return [];
 
-    return kpis.map((kpi) => {
-      const label = language === 'ar' ? kpi.name_ar : kpi.name_en;
-      const value = (kpi.value || kpi.last_value || 'N/A') as string;
-      const description =
-        language === 'ar' ? kpi.description_ar || '' : kpi.description_en || '';
-      // Use icon from API, fallback to deterministic icon if not provided
-      const icon = kpi.icon || getKpiIcon(kpi.id);
+  //   return kpis.map((kpi) => {
+  //     const label = language === 'ar' ? kpi.name_ar : kpi.name_en;
+  //     const value = (kpi.value || kpi.last_value || 'N/A') as string;
+  //     const description =
+  //       language === 'ar' ? kpi.description_ar || '' : kpi.description_en || '';
+  //     // Use icon from API, fallback to deterministic icon if not provided
+  //     const icon = kpi.icon || getKpiIcon(kpi.id);
 
-      // Determine trend based on has_arrow and value comparison
-      let trend: 'up' | 'down' | null = null;
-      if (kpi.has_arrow && kpi.value && kpi.last_value) {
-        const currentValue = parseNumericValue(kpi.value);
-        const lastValue = parseNumericValue(kpi.last_value);
+  //     // Determine trend based on has_arrow and value comparison
+  //     let trend: 'up' | 'down' | null = null;
+  //     if (kpi.has_arrow && kpi.value && kpi.last_value) {
+  //       const currentValue = parseNumericValue(kpi.value);
+  //       const lastValue = parseNumericValue(kpi.last_value);
 
-        if (currentValue !== null && lastValue !== null) {
-          const difference = currentValue - lastValue;
-          trend = difference > 0 ? 'up' : difference < 0 ? 'down' : null;
-        }
-      }
+  //       if (currentValue !== null && lastValue !== null) {
+  //         const difference = currentValue - lastValue;
+  //         trend = difference > 0 ? 'up' : difference < 0 ? 'down' : null;
+  //       }
+  //     }
 
-      return (
-        <KpiCard
-          key={kpi.id}
-          selectedIcon={icon}
-          label={label}
-          value={value}
-          description={description}
-          trend={trend}
-        />
-      );
-    });
-  }, [kpis, language]);
+  //     return (
+  //       <KpiCard
+  //         key={kpi.id}
+  //         selectedIcon={icon}
+  //         label={label}
+  //         value={value}
+  //         description={description}
+  //         trend={trend}
+  //       />
+  //     );
+  //   });
+  // }, [kpis, language]);
 
   // Create skeleton loaders for KPIs
-  const kpiSkeletons = useMemo(
-    () =>
-      Array.from({ length: 6 }).map((_, index) => (
-        <div
-          key={`kpi-skeleton-${index}`}
-          className="flex flex-col items-center justify-center h-full gap-2 bg-neutral-white/50 dark:bg-gradient-dark dark:border-border-primary dark:border-2 dark:shadow-drop-shadow rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.08)] p-6 w-full max-w-sm mx-auto"
-        >
-          {/* Icon Skeleton */}
-          <Skeleton className="h-11 w-11 rounded-full" />
-          {/* Label Skeleton */}
-          <Skeleton className="h-5 w-32" />
-          {/* Value Skeleton */}
-          <Skeleton className="h-10 w-24" />
-          {/* Description Skeleton */}
-          <Skeleton className="h-4 w-40" />
-        </div>
-      )),
-    []
-  );
+  // const kpiSkeletons = useMemo(
+  //   () =>
+  //     Array.from({ length: 6 }).map((_, index) => (
+  //       <div
+  //         key={`kpi-skeleton-${index}`}
+  //         className="flex flex-col items-center justify-center h-full gap-2 bg-neutral-white/50 dark:bg-gradient-dark dark:border-border-primary dark:border-2 dark:shadow-drop-shadow rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.08)] p-6 w-full max-w-sm mx-auto"
+  //       >
+  //         {/* Icon Skeleton */}
+  //         <Skeleton className="h-11 w-11 rounded-full" />
+  //         {/* Label Skeleton */}
+  //         <Skeleton className="h-5 w-32" />
+  //         {/* Value Skeleton */}
+  //         <Skeleton className="h-10 w-24" />
+  //         {/* Description Skeleton */}
+  //         <Skeleton className="h-4 w-40" />
+  //       </div>
+  //     )),
+  //   []
+  // );
 
-  
   const governorateName =
     governorateNames[code as keyof typeof governorateNames] || 'Unknown';
 
@@ -355,6 +408,7 @@ export default function GovernorateDetail() {
                   showIcon={true}
                   showButton={true}
                   ButtonText={t('search')}
+                  placeholder={t('searchPlaceholder')}
                 />
               </div>
             </div>
@@ -442,11 +496,12 @@ export default function GovernorateDetail() {
               {t('mainKpis')}
             </span>
             <div className="flex gap-4 ">
-              {isLoadingKPIs ? (
+              <EmblaCards data={kpiCards} />
+              {/* {isLoadingKPIs ? (
                 <EmblaCards data={kpiSkeletons} />
               ) : kpiCards.length > 0 ? (
                 <EmblaCards data={kpiCards} />
-              ) : null}
+              ) : null} */}
             </div>
           </div>
           {/* <div className="flex flex-col gap-2 pt-10 ">
@@ -461,7 +516,10 @@ export default function GovernorateDetail() {
 
         {/* Dashboards Section */}
         {governorateDetails?.id && (
-          <div className="flex flex-col gap-2 sm:gap-3 pt-6 sm:pt-8 lg:pt-10">
+          <div
+            className="flex flex-col gap-2 sm:gap-3 pt-6 sm:pt-8 lg:pt-10"
+            id="national-statistics"
+          >
             <span className="text-xl sm:text-2xl font-medium text-brand-steel">
               {t('NationalStatistics')} - {governorateName}
             </span>
