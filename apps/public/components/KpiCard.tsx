@@ -1,6 +1,7 @@
 import React from 'react';
 import { TrendingDown, TrendingUp } from 'lucide-react';
 import * as LucideIcons from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface KpiCardProps {
   selectedIcon: string;
@@ -9,7 +10,7 @@ interface KpiCardProps {
   trend?: 'up' | 'down' | null;
   trendColor?: string;
   date?: string | null;
-  description?: string;
+  description?: string | number;
 }
 
 export default function KpiCard({
@@ -20,6 +21,7 @@ export default function KpiCard({
   description,
   date = null,
 }: KpiCardProps) {
+  const { i18n } = useTranslation('common');
   const SelectedIcon = selectedIcon
     ? // eslint-disable-next-line @typescript-eslint/no-explicit-any
       ((LucideIcons as any)[toComponentName(selectedIcon)] as
@@ -34,7 +36,7 @@ export default function KpiCard({
   }
 
   return (
-    <div className="flex flex-col items-center dark:bg-gradient-dark dark:border-border-primary dark:border-2 dark:shadow-drop-shadow justify-center h-full gap-2 bg-neutral-white/50 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.08)] p-6 w-full max-w-sm mx-auto transition-transform duration-200 hover:shadow-[0_4px_12px_rgba(0,0,0,0.12)] hover:scale-[1.03]">
+    <div className="flex flex-col items-center dark:bg-gradient-dark dark:border-border-primary dark:border-2 dark:shadow-drop-shadow justify-between  h-full gap-2 bg-neutral-white/50 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.08)] p-6 w-full max-w-sm mx-auto transition-transform duration-200 hover:shadow-[0_4px_12px_rgba(0,0,0,0.12)] hover:scale-[1.03]">
       {/* Icon Section */}
       <div className="flex items-center p-2 border-2 border-neutral-aqua bg-neutral-icon-bg10 rounded-full justify-center">
         {SelectedIcon && (
@@ -69,8 +71,11 @@ export default function KpiCard({
           {value}
         </span>
       </div>
-      <div className="border-t border-neutral-rich-black/20">
-        <span className="text-xs text-brand-steel-blue">{description}</span>
+      <div className="border-t border-neutral-rich-black/20 w-full">
+        <span className="text-md text-brand-steel-blue">
+          {i18n.language === 'ar' ? 'القيمة السابقة' : 'Last Value'}:{' '}
+          {description}
+        </span>
       </div>
     </div>
   );

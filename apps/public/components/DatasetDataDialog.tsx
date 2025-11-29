@@ -85,7 +85,7 @@ export default function DatasetDataDialog({
         className="min-w-[80vw] max-h-[90vh] overflow-hidden flex flex-col"
       >
         <DialogHeader className="flex flex-row h-[3rem] justify-between border-b border-neutral-border-grey pb-4">
-          <DialogTitle className="text-2xl font-bold text-brand-steel-blue">
+          <DialogTitle className="text-2xl font-bold text-brand-steel-blue dark:text-neutral-white">
             {datasetName || t('datasetData', { defaultValue: 'Dataset Data' })}
           </DialogTitle>
           <DialogClose className="flex items-start justify-center cursor-pointer">
@@ -129,7 +129,7 @@ export default function DatasetDataDialog({
             </div>
           ) : !data || data.length === 0 ? (
             <div className="flex items-center justify-center p-12">
-              <p className="text-gray-500 text-lg">
+              <p className="text-gray-500 dark:text-neutral-white/50 text-lg">
                 {t('noDataAvailable', { defaultValue: 'No data available' })}
               </p>
             </div>
@@ -139,7 +139,7 @@ export default function DatasetDataDialog({
                 <TableHeader>
                   <TableRow>
                     {columns.map((column) => (
-                      <TableHead key={column} className="font-bold text-center">
+                      <TableHead key={column} className="font-bold text-center dark:text-neutral-white">
                         {column}
                       </TableHead>
                     ))}

@@ -34,9 +34,7 @@ export default function MetadataDialog({
   const { t, i18n } = useTranslation('sections');
   const currentLanguage = language || (i18n.language as 'en' | 'ar');
   const displayName =
-    currentLanguage === 'ar' && datasetNameAr
-      ? datasetNameAr
-      : datasetName;
+    currentLanguage === 'ar' && datasetNameAr ? datasetNameAr : datasetName;
 
   const defaultDescription =
     currentLanguage === 'ar'
@@ -60,21 +58,21 @@ export default function MetadataDialog({
         </DialogHeader>
         <div className="flex flex-col gap-6 mt-4">
           {/* Specified Table Section */}
-          <div className="border-2 border-gray-200 rounded-lg p-4 bg-gray-50">
+          <div className="border-2 border-gray-200 dark:border-border-primary dark:bg-background dark:shadow-drop-shadow rounded-lg p-4 bg-gray-50">
             <p className="text-sm font-medium text-gray-600 mb-2">
               {t('specifiedTable')}
             </p>
-            <p className="text-base text-brand-steel-blue font-medium">
+            <p className="text-base text-brand-steel-blue dark:text-neutral-white font-medium">
               {displayName}
             </p>
           </div>
 
           {/* Descriptive Data Section */}
           <div className="flex flex-col gap-3">
-            <h3 className="text-xl font-bold text-brand-steel-blue">
+            <h3 className="text-xl font-bold text-brand-steel-blue dark:text-neutral-white">
               {t('metadata')}
             </h3>
-            <DialogDescription className="text-base text-gray-700 leading-relaxed">
+            <DialogDescription className="text-base text-gray-700 dark:text-neutral-white/50 leading-relaxed">
               <p>{description || defaultDescription}</p>
             </DialogDescription>
           </div>
@@ -108,4 +106,3 @@ export default function MetadataDialog({
     </Dialog>
   );
 }
-

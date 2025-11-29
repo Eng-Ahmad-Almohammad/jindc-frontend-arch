@@ -1,6 +1,8 @@
 import { Search } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@jindc/ui/lib/utils';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 
 export default function SearchInput({
   placeholder,
@@ -9,14 +11,16 @@ export default function SearchInput({
   ButtonText,
   className,
 }: {
-  placeholder: string;
+  placeholder?: string;
   showIcon?: boolean;
   showButton?: boolean;
   ButtonText?: string;
   className?: string;
 }) {
-  const { i18n } = useTranslation('homepage');
+  const { i18n, t } = useTranslation('homepage');
   const language = i18n.language as unknown as 'en' | 'ar';
+  const router = useRouter();
+  const [searchTerm, setSearchTerm] = useState('');
   return (
     <div
       className={cn(
@@ -31,14 +35,19 @@ export default function SearchInput({
       )}
       <input
         type="text"
-        placeholder={placeholder}
+        placeholder={placeholder || t('searchPlaceholder')}
         className={`w-full ${showIcon ? 'px-10' : 'px-6'} py-4 h-[56px]  text-right focus:outline-none `}
         aria-label="Search"
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
       />
 
       {showButton && (
         <button
-          className={`  bg-neutral-aqua dark:bg-neutral-icon text-white m-2 px-8 py-2 rounded-full text-md font-light`}
+          className={` cursor-pointer hover:shadow-drop-shadow transition-all duration-300 bg-neutral-aqua dark:bg-neutral-icon text-white m-2 px-8 py-2 rounded-full text-md font-light`}
+          onClick={() => {
+            router.push(`/search/${searchTerm}`);
+          }}
         >
           {ButtonText}
         </button>

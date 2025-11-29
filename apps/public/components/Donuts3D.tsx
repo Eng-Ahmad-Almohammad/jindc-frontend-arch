@@ -53,10 +53,11 @@ export default function Donut3DChart({
     setOptions({
       chart: {
         type: 'pie',
+        height: 250,
         backgroundColor: 'transparent',
         options3d: {
           enabled: true,
-          alpha: 60,
+          alpha: 65,
           beta: 0,
           depth: 55,
           viewDistance: 25,
@@ -67,7 +68,7 @@ export default function Donut3DChart({
       subtitle: { text: '' },
       plotOptions: {
         pie: {
-          innerSize: 140,
+          innerSize: 130,
           depth: 55,
 
           dataLabels: {
@@ -93,7 +94,7 @@ export default function Donut3DChart({
         {
           type: 'pie',
           name: 'Medals',
-          size: '65%',
+          size: '100%',
           center: ['50%', '50%'],
 
           data: data.map((item) => ({

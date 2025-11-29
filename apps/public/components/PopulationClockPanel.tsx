@@ -290,16 +290,16 @@ export function PopulationClockPanel({
           />
         </div>
       </div>
-      <div className="text-lg font-light text-brand-steel-blue dark:text-neutral-white  mx-6">
-        {t('populationGrowth')}
+      <div className="text-3xl font-medium text-brand-steel-blue dark:text-neutral-white w-full text-center s">
+        {displayYear}
       </div>
       {/*  Chart */}
-      <div className="relative top-[-30px] ">
-        <div className="min-h-[400px]">
+      <div className="relative  ">
+        <div className="min-h-[250px]">
           {/* <TrendChart /> */}
           <Donut3DChart data={chartData} />
           {/* Center text - only show when chart is ready */}
-          {isChartReady && (
+          {/* {isChartReady && (
             <div className="absolute inset-0 top-9 flex items-center justify-center pointer-events-none">
               <div className="text-center animate-fade-in-opacity">
                 <div className="text-3xl font-bold text-blue-900 dark:text-neutral-white font-english">
@@ -307,7 +307,7 @@ export function PopulationClockPanel({
                 </div>
               </div>
             </div>
-          )}
+          )} */}
         </div>
       </div>
 

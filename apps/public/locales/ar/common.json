@@ -9,5 +9,6 @@
   "learn": "تعلم",
   "examples": "أمثلة",
   "goToNextjs": "اذهب إلى nextjs.org ←",
-  "viewData": "عرض التفاصيل"
+  "viewData": "عرض التفاصيل",
+  "lastValue": "القيمة السابقة"
 }

@@ -29,12 +29,12 @@
     "address": "العنوان",
     "addressValue": "الجبيهة، عمان، الاردن",
     "phone": "الهاتف",
-    "phoneValue": "٦٥۳۰۰۷۰۰ (٩٦٢)",
+    "phoneValue": " (+962) 65300700",
     "email": "البريد الالكتروني",
     "emailValue": "stat@dos.gov.jo",
     "workingHours": "ساعات العمل",
     "workingHoursValue": "الاحد - الخميس",
-    "workingHoursDetail": "٨:٣٠ صباحاً - ٤:٠٠ مساءاً",
+    "workingHoursDetail": "8:30 AM - 4:00 PM",
     "connectWithUs": "تواصل معنا",
     "dosNameAr": "دائرة الإحصاءات العامة",
     "dosNameEn": "Department of Statistics",
@@ -55,8 +55,7 @@
     "serverErrorMessage": "حدث خطأ داخلي في الخادم. يرجى المحاولة مرة أخرى لاحقاً.",
     "noPermissionTitle": "تم رفض الوصول",
     "noPermissionMessage": "ليس لديك صلاحية لتنفيذ هذا الإجراء."
-  }
-  ,
+  },
   "underProcess": "هذه الصفحة قيد التطوير حاليا ",
   "soon": "سيتم اطلاقها قريباْ",
   "backHome": "العودة الى  الرئيسية"

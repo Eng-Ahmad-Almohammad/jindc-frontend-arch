@@ -1,6 +1,5 @@
 {
   "homepage": "Home page",
-  "searchPlaceholder": "Search for statistics, reports and data within the sector...",
   "mainKpis": "Main KPIs",
   "search": "Search",
   "overview": "Overview",
@@ -42,5 +41,6 @@
     "serverErrorMessage": "An internal server error occurred.",
     "noPermissionTitle": "Access Denied",
     "noPermissionMessage": "You do not have permission to perform this action."
-  }
+  },
+  "searchPlaceholder": "You can search by typing words like males, females, statistics... etc"
 }

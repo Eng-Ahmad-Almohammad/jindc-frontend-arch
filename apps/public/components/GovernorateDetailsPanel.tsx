@@ -78,8 +78,109 @@ export function GovernorateDetailsPanel({
       enabled: !!governorateCode,
     }
   );
-  const governorateDetails = governorateDetailsList?.[0];
+  console.log(governorateDetailsList);
+  const governorateDataList = {
+    'JO-MN': {
+      // Ma'an (معان)
+      area: 32832,
+      population: 191100,
+      density: 5.8,
+      unemploymentRate: 23.5,
+      water: 222.2,
+    },
+    'JO-KA': {
+      // Karak (الكرك)
+      area: 3495,
+      population: 381900,
+      density: 109.3,
+      unemploymentRate: 20.7,
+      water: 157.8,
+    },
+    'JO-MD': {
+      // Madaba (مادبا)
+      area: 940,
+      population: 228200,
+      density: 242.8,
+      unemploymentRate: 21,
+      water: 134.5,
+    },
+    'JO-BA': {
+      // Balqa (البلقاء)
+      area: 1120,
+      population: 593200,
+      density: 529.5,
+      unemploymentRate: 23.3,
+      water: 242.5,
+    },
+    'JO-JA': {
+      // Jerash (جرش)
+      area: 410,
+      population: 286000,
+      density: 697.9,
+      unemploymentRate: 22.1,
+      water: 84.3,
+    },
+    'JO-AJ': {
+      // Ajloun (عجلون)
+      area: 420,
+      population: 212500,
+      density: 506.4,
+      unemploymentRate: 21.4,
+      water: 85.1,
+    },
+    'JO-IR': {
+      // Irbid (إربد)
+      area: 1572,
+      population: 2135400,
+      density: 1358.6,
+      unemploymentRate: 23.8,
+      water: 77.6,
+    },
+    'JO-MA': {
+      // Mafraq (المفرق)
+      area: 26551,
+      population: 663400,
+      density: 25,
+      unemploymentRate: 24.3,
+      water: 150.3,
+    },
+    'JO-AT': {
+      // Tafilah (الطفيلة)
+      area: 2210,
+      population: 116200,
+      density: 52.6,
+      unemploymentRate: 23.3,
+      water: 202.8,
+    },
+    'JO-AQ': {
+      // Aqaba (العقبة)
+      area: 6905,
+      population: 227000,
+      density: 32.9,
+      unemploymentRate: 18.5,
+      water: 302.9,
+    },
+    'JO-AM': {
+      // Amman (عمان)
+      area: 7579,
+      population: 4834500,
+      density: 637.9,
+      unemploymentRate: 21.2,
+      water: 125.4,
+    },
+    'JO-AZ': {
+      // Zarqa (الزرقاء)
+      area: 4761,
+      population: 1646600,
+      density: 345.8,
+      unemploymentRate: 21.1,
+      water: 103,
+    },
+  };
 
+  const governorateDetails = governorateDetailsList?.[0];
+  const governorateData =
+    governorateDataList[governorateCode as keyof typeof governorateDataList];
   // Get governorate-specific defaults (population and density)
   const govDefaults = GOVERNORATE_DEFAULTS[governorateCode];
 
@@ -87,16 +188,14 @@ export function GovernorateDetailsPanel({
   const randomDefaults = getRandomDefaults(governorateCode);
 
   // Use API data if available, otherwise fall back to governorate-specific defaults or static data
-  const area = governorateDetails?.area;
-  const density = governorateDetails?.density ?? govDefaults?.density ?? 250; // Fallback average if not in defaults
+  const area = governorateData?.area;
+  const density = governorateData?.density ?? govDefaults?.density ?? 250; // Fallback average if not in defaults
 
-  const birthRate = governorateDetails?.births ?? randomDefaults.birthRate;
+  const population = governorateData?.population ?? randomDefaults.birthRate;
 
-  const malePercentage =
-    governorateDetails?.males ?? randomDefaults.malePercentage;
+  const unemploymentRate = governorateData?.unemploymentRate;
 
-  const femalePercentage =
-    governorateDetails?.females ?? randomDefaults.femalePercentage;
+  const water = governorateData?.water;
 
   // Format total population - priority: API > governorate defaults > calculated
   const totalPopulationValue = governorateDetails?.total_population
@@ -118,28 +217,28 @@ export function GovernorateDetailsPanel({
       ]
     : [
         {
-          label: t('totalArea'),
+          label: t('area'),
           value: `${area?.toLocaleString('en-US')} ${t('km2')}`,
           delay: '0.1s',
         },
         {
-          label: t('populationDensity'),
-          value: `${density.toLocaleString('en-US')} ${t('perKm2')}`,
+          label: t('population'),
+          value: `${population.toLocaleString('en-US')} ${t('perKm2')}`,
           delay: '0.15s',
         },
         {
-          label: t('birthRate'),
-          value: `${birthRate.toFixed(1)}%`,
+          label: t('density'),
+          value: `${density.toFixed(1)}%`,
           delay: '0.2s',
         },
         {
-          label: t('malePercentage'),
-          value: `${malePercentage.toFixed(1)}%`,
+          label: t('unemploymentRate'),
+          value: `${unemploymentRate.toFixed(1)}%`,
           delay: '0.3s',
         },
         {
-          label: t('femalePercentage'),
-          value: `${femalePercentage.toFixed(1)}%`,
+          label: t('water'),
+          value: `${water.toFixed(1)}%`,
           delay: '0.35s',
         },
       ];
@@ -181,29 +280,29 @@ export function GovernorateDetailsPanel({
 
       {/* Total Population */}
       <div className=" pb-7 ">
-        {isLoading ? (
+        {/* {isLoading ? (
           // Skeleton for population display
-          Array.from({ length: 12 }).map((_, index) => (
+          Array.from({ length: 8 }).map((_, index) => (
             <Skeleton
               key={index}
-              className="h-[70px] min-w-[50px] rounded-xl"
+              className="h-[70px] min-w-[50px]  p-2 rounded-xl"
             />
           ))
-        ) : (
-          <div className="mb-6 text-center">
-            <div
-              className="flex items-center justify-center border-b-3 border-neutral-aqua pb-7 gap-1 flex-wrap"
-              dir="ltr"
-            >
-              <NumberCounter
-                to={totalPopulationValue}
-                duration={2}
-                from={0}
-                renderAsBoxes={true}
-              />
-            </div>
+        ) : ( */}
+        <div className="mb-6 text-center">
+          <div
+            className="flex items-center justify-center border-b-3 border-neutral-aqua pb-7 gap-1 flex-wrap"
+            dir="ltr"
+          >
+            <NumberCounter
+              to={totalPopulationValue}
+              duration={2}
+              from={0}
+              renderAsBoxes={true}
+            />
           </div>
-        )}
+        </div>
+        {/* )} */}
 
         <div className="text-lg font-light text-brand-steel-blue dark:text-neutral-white mx-6 mb-4">
           {t('populationGrowth')}
@@ -223,8 +322,8 @@ export function GovernorateDetailsPanel({
                   className="bg-white rounded-lg p-4 border border-gray-200 shadow-sm flex items-center justify-between relative overflow-hidden"
                   style={{ animationDelay: field.delay }}
                 >
-                  <Skeleton className="h-5 w-32" />
-                  <Skeleton className="h-5 w-24" />
+                  <Skeleton className="h-5 w-full" />
+                  <Skeleton className="h-5 w-full" />
                   {/* Vertical gradient bar on right edge */}
                   <div className="absolute right-0 top-0 bottom-0 w-2 rounded-r-lg bg-gradient-to-r from-brand-blue to-neutral-aqua" />
                 </div>
