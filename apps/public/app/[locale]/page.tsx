@@ -15,7 +15,7 @@ import EmblaCards from '@jindc/ui/components/slider';
 import KpiCard from '@/components/KpiCard';
 import MainPageDashboards from '@/components/MainPageDashboards';
 import { useTopics } from '@/lib/hooks/useTopics';
-import { useKPIs } from '@/lib/hooks/useKPIs';
+// import { useKPIs } from '@/lib/hooks/useKPIs';
 import { Skeleton } from '@jindc/ui/components/skeleton';
 import type { Topic } from '@/lib/types/topic';
 
@@ -31,37 +31,37 @@ const JordanMap = dynamic(
 );
 
 // Default icons for KPIs (since API doesn't return icons)
-const DEFAULT_KPI_ICONS = [
-  'chart-line',
-  'trending-up',
-  'bar-chart',
-  'pie-chart',
-  'activity',
-  'target',
-  'gauge',
-  'arrow-up-right',
-  'arrow-down-right',
-  'dollar-sign',
-  'users',
-  'building',
-];
+// const DEFAULT_KPI_ICONS = [
+//   'chart-line',
+//   'trending-up',
+//   'bar-chart',
+//   'pie-chart',
+//   'activity',
+//   'target',
+//   'gauge',
+//   'arrow-up-right',
+//   'arrow-down-right',
+//   'dollar-sign',
+//   'users',
+//   'building',
+// ];
 
 // Helper function to get an icon for a KPI based on its ID
-const getKpiIcon = (kpiId: string): string => {
-  // Use the KPI ID to deterministically select an icon
-  const hash = kpiId
-    .split('')
-    .reduce((acc, char) => acc + char.charCodeAt(0), 0);
-  const iconIndex = hash % DEFAULT_KPI_ICONS.length;
-  return DEFAULT_KPI_ICONS[iconIndex] || 'chart-line'; // Fallback to first icon
-};
+// const getKpiIcon = (kpiId: string): string => {
+//   // Use the KPI ID to deterministically select an icon
+//   const hash = kpiId
+//     .split('')
+//     .reduce((acc, char) => acc + char.charCodeAt(0), 0);
+//   const iconIndex = hash % DEFAULT_KPI_ICONS.length;
+//   return DEFAULT_KPI_ICONS[iconIndex] || 'chart-line'; // Fallback to first icon
+// };
 
 export default function Home() {
   const { t, i18n } = useTranslation('homepage');
   const language = i18n.language as 'en' | 'ar';
   const { theme } = useTheme();
   const { data: topics, isLoading: isLoadingTopics } = useTopics();
-  const { data: kpis, isLoading: isLoadingKPIs } = useKPIs('main');
+  // const { data: kpis, isLoading: isLoadingKPIs } = useKPIs('main');
   // Memoize mainTopics to prevent infinite rerenders
   // This ensures the array is only recreated when topics or language actually change
   const mainTopics: Topic[] = useMemo(() => {
@@ -105,74 +105,115 @@ export default function Home() {
   const [selectedGovernorate, setSelectedGovernorate] = useState<string | null>(
     null
   );
-
+  const kpiCards = [
+    <KpiCard
+      key={1}
+      selectedIcon="chart-no-axes-combined"
+      label={language === 'ar' ? 'معدل البطالة' : 'Unemployment rate'}
+      value={21.3 + '%'}
+      description={'%' + 21.4}
+      trend="down"
+    />,
+    <KpiCard
+      key={2}
+      selectedIcon="hand-coins"
+      label={
+        language === 'ar'
+          ? 'نمو الناتج المحلي الاجمالي بالأسعار الثابتة'
+          : 'GDP growth at constant prices'
+      }
+      value={2.8 + '%'}
+      description={'%' + 2.7}
+      trend="up"
+    />,
+    <KpiCard
+      key={3}
+      selectedIcon="scale"
+      label={
+        language === 'ar'
+          ? 'الميزان التجاري- تراكمي'
+          : 'Trade balance- cumulative'
+      }
+      value={language === 'ar' ? '7.2' + ' م.د' : '7.2' + ' BD'}
+      description={language === 'ar' ? '7.0' + ' م.د' : '7.0' + ' BD'}
+      trend="up"
+    />,
+    <KpiCard
+      key={3}
+      selectedIcon="shopping-cart"
+      label={language === 'ar' ? 'معدل التضخم' : 'Inflation rate'}
+      value={1.87 + '%'}
+      description={'%' + 1.86}
+      trend="down"
+    />,
+  ];
   // Helper function to parse numeric value from string (handles formatted numbers like "11,500,000")
-  const parseNumericValue = (
-    value: string | null | undefined
-  ): number | null => {
-    if (!value) return null;
-    // Remove all non-numeric characters except decimal point and minus sign
-    const cleaned = value.toString().replace(/[^\d.-]/g, '');
-    const parsed = parseFloat(cleaned);
-    return isNaN(parsed) ? null : parsed;
-  };
+  // const parseNumericValue = (
+  //   value: string | null | undefined
+  // ): number | null => {
+  //   if (!value) return null;
+  //   // Remove all non-numeric characters except decimal point and minus sign
+  //   const cleaned = value.toString().replace(/[^\d.-]/g, '');
+  //   const parsed = parseFloat(cleaned);
+  //   return isNaN(parsed) ? null : parsed;
+  // };
 
   // Memoize KPI cards to prevent infinite rerenders
-  const kpiCards = useMemo(() => {
-    if (!kpis || kpis.length === 0) return [];
+  // const kpiCards = useMemo(() => {
+  //   if (!kpis || kpis.length === 0) return [];
 
-    return kpis.map((kpi) => {
-      const label = language === 'ar' ? kpi.name_ar : kpi.name_en;
-      const value = (kpi.value || kpi.last_value || 'N/A') as string;
-      // const description =
-      //   language === 'ar' ? kpi.description_ar || '' : kpi.description_en || '';
-      // Use icon from API, fallback to deterministic icon if not provided
-      const icon = kpi.icon || getKpiIcon(kpi.id);
+  //   return kpis.map((kpi) => {
+  //     const label = language === 'ar' ? kpi.name_ar : kpi.name_en;
+  //     const value = (kpi.value || kpi.last_value || 'N/A') as string;
+  //     // const description =
+  //     //   language === 'ar' ? kpi.description_ar || '' : kpi.description_en || '';
+  //     // Use icon from API, fallback to deterministic icon if not provided
+  //     const icon = kpi.icon || getKpiIcon(kpi.id);
 
-      // Determine trend based on has_arrow and value comparison
-      let trend: 'up' | 'down' | null = null;
-      if (kpi.has_arrow && kpi.value && kpi.last_value) {
-        const currentValue = parseNumericValue(kpi.value);
-        const lastValue = parseNumericValue(kpi.last_value);
+  //     // Determine trend based on has_arrow and value comparison
+  //     let trend: 'up' | 'down' | null = null;
+  //     if (kpi.has_arrow && kpi.value && kpi.last_value) {
+  //       const currentValue = parseNumericValue(kpi.value);
+  //       const lastValue = parseNumericValue(kpi.last_value);
 
-        if (currentValue !== null && lastValue !== null) {
-          const difference = currentValue - lastValue;
-          trend = difference > 0 ? 'up' : difference < 0 ? 'down' : null;
-        }
-      }
+  //       if (currentValue !== null && lastValue !== null) {
+  //         const difference = currentValue - lastValue;
+  //         trend = difference > 0 ? 'up' : difference < 0 ? 'down' : null;
+  //       }
+  //     }
 
-      return (
-        <KpiCard
-          key={kpi.id}
-          selectedIcon={icon}
-          label={label}
-          value={value}
-          // description={description}
-          trend={trend}
-        />
-      );
-    });
-  }, [kpis, language]);
+  //     return (
+  //       <KpiCard
+  //         key={kpi.id}
+  //         selectedIcon={icon}
+  //         label={label}
+  //         value={value}
+  //         // description={description}
+  //         trend={trend}
+  //       />
+  //     );
+  //   });
+  // }, [kpis, language]);
   // Create skeleton loaders for KPIs
-  const kpiSkeletons = useMemo(
-    () =>
-      Array.from({ length: 6 }).map((_, index) => (
-        <div
-          key={`kpi-skeleton-${index}`}
-          className="flex flex-col items-center justify-center h-full gap-2 bg-neutral-white/50 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.08)] p-6 w-full max-w-sm mx-auto"
-        >
-          {/* Icon Skeleton */}
-          <Skeleton className="h-11 w-11 rounded-full" />
-          {/* Label Skeleton */}
-          <Skeleton className="h-5 w-32" />
-          {/* Value Skeleton */}
-          <Skeleton className="h-10 w-24" />
-          {/* Description Skeleton */}
-          <Skeleton className="h-4 w-40" />
-        </div>
-      )),
-    []
-  );
+  // const kpiSkeletons = useMemo(
+  //   () =>
+  //     Array.from({ length: 6 }).map((_, index) => (
+  //       <div
+  //         key={`kpi-skeleton-${index}`}
+  //         className="flex flex-col items-center justify-center h-full gap-2 bg-neutral-white/50 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.08)] p-6 w-full max-w-sm mx-auto"
+  //       >
+  //         {/* Icon Skeleton */}
+  //         <Skeleton className="h-11 w-11 rounded-full" />
+  //         {/* Label Skeleton */}
+  //         <Skeleton className="h-5 w-32" />
+  //         {/* Value Skeleton */}
+  //         <Skeleton className="h-10 w-24" />
+  //         {/* Description Skeleton */}
+  //         <Skeleton className="h-4 w-40" />
+  //       </div>
+  //     )),
+  //   []
+  // );
 
   // Create skeleton loaders for Topics
   const topicSkeletons = useMemo(
@@ -309,11 +350,12 @@ export default function Home() {
             {t('mainKpis')}
           </span>
           <div>
-            {isLoadingKPIs ? (
+            <EmblaCards data={kpiCards} />
+            {/* {isLoadingKPIs ? (
               <EmblaCards data={kpiSkeletons} />
             ) : kpiCards.length > 0 ? (
               <EmblaCards data={kpiCards} />
-            ) : null}
+            ) : null} */}
           </div>
         </div>
         <div className="flex flex-col gap-2 sm:gap-3 pt-6 sm:pt-8 lg:pt-10">
@@ -328,7 +370,10 @@ export default function Home() {
             ) : null}
           </div>
         </div>
-        <div className="flex flex-col gap-2 sm:gap-3 pt-6 sm:pt-8 lg:pt-10">
+        <div
+          className="flex flex-col gap-2 sm:gap-3 pt-6 sm:pt-8 lg:pt-10"
+          id="national-statistics"
+        >
           <span className="text-xl sm:text-2xl font-medium text-brand-steel dark:text-neutral-white">
             {t('NationalStatistics')} - {t('kingdom')}
           </span>

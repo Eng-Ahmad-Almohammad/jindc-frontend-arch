@@ -107,7 +107,7 @@ export default function Donut3DChart({
       ],
       credits: { enabled: false },
     });
-  }, [data, is3DLoaded]);
+  }, [data, is3DLoaded, theme]);
 
   if (!options || !is3DLoaded)
     return <div className="p-8 text-center text-white">Loading chart...</div>;

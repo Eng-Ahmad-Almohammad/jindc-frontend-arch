@@ -16,8 +16,7 @@ export function useUpdateDashboardName(
   options?: UseUpdateDashboardNameOptions
 ) {
   const queryClient = useQueryClient();
-  const { handleResponseLike, handleException, showToast } =
-    useToastHttpHandler();
+  const { handleException, showToast } = useToastHttpHandler();
 
   return useMutation<
     UpdateDashboardNameApiResponse,

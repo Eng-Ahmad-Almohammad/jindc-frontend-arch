@@ -71,12 +71,14 @@ export default function KpiCard({
           {value}
         </span>
       </div>
-      <div className="border-t border-neutral-rich-black/20 w-full">
-        <span className="text-md text-brand-steel-blue">
-          {i18n.language === 'ar' ? 'القيمة السابقة' : 'Last Value'}:{' '}
-          {description}
-        </span>
-      </div>
+      {description && (
+        <div className="border-t border-neutral-rich-black/20 w-full justify-center items-center flex">
+          <span className="text-md text-brand-steel-blue">
+            {i18n.language === 'ar' ? 'القيمة السابقة' : 'Last Value'}:{' '}
+            {description}
+          </span>
+        </div>
+      )}
     </div>
   );
 }

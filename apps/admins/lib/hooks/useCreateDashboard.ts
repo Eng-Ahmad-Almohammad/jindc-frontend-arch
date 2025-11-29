@@ -16,8 +16,7 @@ interface UseCreateDashboardOptions {
 export function useCreateDashboard(options?: UseCreateDashboardOptions) {
   const { t } = useTranslation('dashboards');
   const queryClient = useQueryClient();
-  const { handleResponseLike, handleException, showToast } =
-    useToastHttpHandler();
+  const { handleException, showToast } = useToastHttpHandler();
 
   return useMutation<CreateDashboardApiResponse, Error, CreateDashboardInput>({
     mutationFn: (input) => createDashboard(input),

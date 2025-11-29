@@ -10,8 +10,7 @@ interface UseDeleteDashboardOptions {
 
 export function useDeleteDashboard(options?: UseDeleteDashboardOptions) {
   const queryClient = useQueryClient();
-  const { handleResponseLike, handleException, showToast } =
-    useToastHttpHandler();
+  const { handleException, showToast } = useToastHttpHandler();
 
   return useMutation<
     { status: number; error?: { error: string; detail: string } },

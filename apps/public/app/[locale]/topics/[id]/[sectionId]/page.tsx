@@ -448,7 +448,10 @@ export default function SectionPage() {
             </div>
           </div>
           {/* Dashboards Section */}
-          <div className="flex flex-col gap-8 w-full p-10">
+          <div
+            className="flex flex-col gap-8 w-full p-10"
+            id="national-statistics"
+          >
             <div className="flex items-center gap-2 h-6">
               <div className="p-[0.20em] bg-gradient-to-b from-brand-blue to-neutral-aqua rounded-2xl h-full" />
               <span className="text-3xl font-bold ">{t('dashboards')}</span>
