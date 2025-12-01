@@ -28,6 +28,7 @@ import {
   BreadcrumbSeparator,
   BreadcrumbPage,
 } from '@jindc/ui/components/breadcrumb';
+import HeaderComponent from '@/components/headers';
 
 // // Default icons for KPIs (since API doesn't return icons)
 // const DEFAULT_KPI_ICONS = [
@@ -63,6 +64,7 @@ export default function GovernorateDetail() {
   const params = useParams();
   const code = params.code as string;
   const locale = params.locale as string;
+
   const kpiCards = [
     <KpiCard
       key={1}
@@ -375,46 +377,21 @@ export default function GovernorateDetail() {
 
   // Format population with commas
   const formattedPopulation = population.toLocaleString('en-US');
+  const pageslist = [
+    { name: t('homepage'), href: '/' },
+    {
+      name: governorateName,
+      href: `/governorate/${code}`,
+    },
+  ];
   return (
     <div>
       {/* Header */}
-      <div className="shadow-lg h-[250px] border-b bg-gradient-to-r from-brand-blue to-neutral-aqua dark:bg-none dark:bg-background dark:border-border-primary dark:border-b-2 dark:shadow-drop-shadow rounded-b-xl border-[#DBEAFE]">
-        <div className="max-w-7xl h-full  px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex flex-col gap-6  pt-7 items-start justify-between">
-            <Breadcrumb>
-              <BreadcrumbList>
-                <BreadcrumbItem>
-                  <BreadcrumbLink className="text-neutral-white" href="/">
-                    {t('homepage')}
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-
-                <BreadcrumbSeparator className="text-neutral-white" />
-                <BreadcrumbItem>
-                  <BreadcrumbPage className="text-neutral-white/70">
-                    {governorateName}
-                  </BreadcrumbPage>
-                </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
-            <div className="w-1/2 flex flex-col gap-3">
-              <h1 className="text-4xl font-bold text-neutral-white">
-                {t('governorateData')} {governorateName}
-              </h1>
-              {/* Search Bar */}
-
-              <div className="relative">
-                <SearchInput
-                  showIcon={true}
-                  showButton={true}
-                  ButtonText={t('search')}
-                  placeholder={t('searchPlaceholder')}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <HeaderComponent
+        title={` ${t('governorateData')} ${governorateName}`}
+        pageslist={pageslist}
+        currentPage={governorateName || ''}
+      />
 
       <div className="p-6 mx-6 py-8">
         {/* Governorate Map */}

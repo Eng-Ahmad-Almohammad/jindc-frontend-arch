@@ -42,5 +42,7 @@
     "noPermissionTitle": "Access Denied",
     "noPermissionMessage": "You do not have permission to perform this action."
   },
-  "searchPlaceholder": "You can search by typing words like males, females, statistics... etc"
+  "searchPlaceholder": "You can search by typing words like males, females, statistics... etc",
+  "dashboardName": "Dashboard Name",
+  "datasets": "Datasets"
 }

@@ -331,13 +331,13 @@ export function GovernorateDetailsPanel({
             : dataFields.map((field, index) => (
                 <div
                   key={index}
-                  className="bg-white rounded-lg p-4 border border-gray-200 shadow-sm flex items-center justify-between relative overflow-hidden animate-slide-in hover:shadow-md transition-all"
+                  className="bg-white rounded-lg p-4 border border-gray-200 shadow-sm flex items-center justify-between relative overflow-hidden animate-slide-in hover:shadow-md transition-all dark:bg-gradient-dark dark:border-border-primary dark:border-2 dark:shadow-drop-shadow"
                   style={{ animationDelay: field.delay }}
                 >
                   <span className="text-neutral-aqua font-medium text-base">
                     {field.label}:
                   </span>
-                  <span className="text-neutral-dark-neutral font-light">
+                  <span className="text-neutral-dark-neutral font-light dark:text-neutral-white/80">
                     {field.value}
                   </span>
                   {/* Vertical gradient bar on right edge */}

@@ -232,7 +232,7 @@
     transparent 100%
   );
   --neutral-white-aqua: #039bad;
-  --drop-hover-shadow: 0 0 60px 10px rgba(0, 191, 255, 0.945);
+  --drop-shadow100: 0 0 28px 0 rgba(0, 191, 255, 0.596);
 }
 
 @theme inline {
@@ -350,7 +350,7 @@
   --color-brand-dark-navy: var(--brand-dark-navy);
   --color-gradient-dark: var(--gradient-dark);
   --color-neutral-white-aqua: var(--neutral-white-aqua);
-  --color-drop-hover-shadow: var(--drop-hover-shadow);
+  --color-drop-shadow100: var(--drop-shadow100);
 }
 
 @layer base {

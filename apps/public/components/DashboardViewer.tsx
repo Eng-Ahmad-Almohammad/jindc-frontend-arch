@@ -10,15 +10,15 @@ import { ArrowLeft, RefreshCw, AlertCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 interface DashboardViewerProps {
-  dashboard: SupersetDashboard;
+  dashboardId: string;
   onBack: () => void;
 }
 
 export default function DashboardViewer({
-  dashboard,
+  dashboardId,
   onBack,
 }: DashboardViewerProps) {
-  console.log('DashboardViewer dashboard:', dashboard);
+  console.log('DashboardViewer dashboardId:', dashboardId);
   const { i18n } = useTranslation('common');
   const language = i18n.language as 'en' | 'ar';
   const [isEmbedding, setIsEmbedding] = useState(false);
@@ -29,7 +29,7 @@ export default function DashboardViewer({
     isLoading: tokenLoading,
     error: tokenError,
     refetch: refetchToken,
-  } = useSupersetEmbedToken(dashboard.id);
+  } = useSupersetEmbedToken(dashboardId);
 
   const embedSupersetDashboard = async () => {
     if (!tokenData) return;
@@ -153,28 +153,6 @@ export default function DashboardViewer({
 
   return (
     <div className="w-full h-screen flex flex-col">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <Button onClick={onBack} variant="outline" size="sm">
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            Back to Dashboards
-          </Button>
-          <div>
-            <h1 className="text-xl font-semibold text-gray-900">
-              {language === 'ar' ? dashboard.name_ar : dashboard.name_en}
-            </h1>
-            <p className="text-sm text-gray-600">Published Dashboard</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-2">
-          <Button onClick={handleRefresh} variant="outline" size="sm">
-            <RefreshCw className="h-4 w-4 mr-2" />
-            Refresh
-          </Button>
-        </div>
-      </div>
-
       {/* Dashboard Container */}
       <div className="flex-1 relative">
         {embedError && (
@@ -201,7 +179,7 @@ export default function DashboardViewer({
           id="superset-dashboard-container"
           className="w-screen h-screen"
           style={{
-            width: '100vw',
+            width: '96vw',
             height: '100vh',
             minHeight: '100vh',
           }}

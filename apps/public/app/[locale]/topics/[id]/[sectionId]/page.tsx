@@ -1,13 +1,19 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 import { Eye } from 'lucide-react';
-import SearchInput from '@/components/SearchInput';
 import { useKPIs } from '@/lib/hooks/useKPIs';
 import DashboardsSection from '@/components/DashboardsSection';
-
+import HeaderComponent from '@/components/headers';
+import { useRouter } from 'next/navigation';
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '@jindc/ui/components/tabs';
 import {
   Table,
   TableBody,
@@ -24,20 +30,16 @@ import {
 } from '@jindc/ui/components/accordion';
 import KpiCard from '@/components/KpiCard';
 import EmblaCards from '@jindc/ui/components/slider';
-import {
-  Breadcrumb,
-  BreadcrumbList,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbSeparator,
-  BreadcrumbPage,
-} from '@jindc/ui/components/breadcrumb';
+
 import { useSection } from '@/lib/hooks/useSections';
 import { useTopic } from '@/lib/hooks/useTopics';
 import { Skeleton } from '@jindc/ui/components/skeleton';
 import DatasetDataDialog from '@/components/DatasetDataDialog';
 import MetadataDialog from '@/components/MetadataDialog';
 import ApiDialog from '@/components/ApiDialog';
+import { usePublishedDashboard } from '@/lib/hooks/use-dashboards';
+import DashboardViewer from '@/components/DashboardViewer';
+
 // KPI Icons
 const DEFAULT_KPI_ICONS = [
   'chart-line',
@@ -70,13 +72,19 @@ export default function SectionPage() {
   const sectionId = params.sectionId as string;
   const { i18n, t } = useTranslation('sections');
   const language = i18n.language as 'en' | 'ar';
+
   const [openDatasetDialog, setOpenDatasetDialog] = useState<string | null>(
     null
   );
+  const [selectedDashboardId, setSelectedDashboardId] = useState<string | null>(
+    null
+  );
+  const router = useRouter();
   const { data: section, isLoading } = useSection(
     topicId || null,
     sectionId || null
   );
+  console.log(section);
   const { data: sectionKpis, isLoading: isLoadingSectionKPIs } = useKPIs(
     'section',
     sectionId
@@ -86,12 +94,18 @@ export default function SectionPage() {
   const name = i18n.language === 'ar' ? section?.name_ar : section?.name_en;
   const description =
     i18n.language === 'ar' ? section?.description_ar : section?.description_en;
-  const tableHeader = [
+  const datasetsTableHeader = [
     t('tableName'),
     t('metadata'),
     t('dataInformation'),
     t('viewTable'),
     t('view'),
+  ];
+  const dashboardsTableHeader = [t('dashboardName'), t('view')];
+  const pageslist = [
+    { name: t('homepage'), href: '/' },
+    { name: t('mainTopics'), href: '/topics' },
+    { name: topicName, href: `/topics/${topicId}` },
   ];
   const parseNumericValue = (
     value: string | null | undefined
@@ -102,6 +116,7 @@ export default function SectionPage() {
     const parsed = parseFloat(cleaned);
     return isNaN(parsed) ? null : parsed;
   };
+
   const kpiCards = useMemo(() => {
     if (!sectionKpis || sectionKpis.length === 0) return [];
 
@@ -138,69 +153,40 @@ export default function SectionPage() {
       );
     });
   }, [sectionKpis, language]);
+  // When a dashboard is opened, scroll to top
+  useEffect(() => {
+    if (selectedDashboardId) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [selectedDashboardId]);
+
+  // If a dashboard is selected, keep the header and replace body with the viewer/loading
+  if (selectedDashboardId) {
+    return (
+      <div>
+        <HeaderComponent
+          title={name || ''}
+          pageslist={pageslist}
+          currentPage={name || ''}
+        />
+
+        <DashboardViewer
+          dashboardId={selectedDashboardId}
+          onBack={() => setSelectedDashboardId(null)}
+        />
+      </div>
+    );
+  }
 
   return (
     <div>
       {/* Header */}
-      <div className="shadow-lg h-[250px] sm:px-6 border-b bg-gradient-to-r from-brand-blue to-neutral-aqua dark:bg-none dark:bg-background dark:border-border-primary dark:border-b-2 dark:shadow-drop-shadow rounded-b-xl border-[#DBEAFE]">
-        <div className="max-w-7xl h-full  px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex flex-col gap-6  pt-7 items-start justify-between">
-            <Breadcrumb className="relative top-[-20px]">
-              <BreadcrumbList>
-                <BreadcrumbItem>
-                  <BreadcrumbLink className="text-neutral-white" href="/">
-                    {t('homepage')}
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator className="text-neutral-white" />
-                <BreadcrumbItem>
-                  <BreadcrumbLink className="text-neutral-white" href="/topics">
-                    {t('mainTopics')}
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator className="text-neutral-white" />
-                <BreadcrumbItem>
-                  <BreadcrumbLink
-                    className="text-neutral-white"
-                    href={`/topics/${topicId}`}
-                  >
-                    {topicName}
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator className="text-neutral-white" />
-                <BreadcrumbItem>
-                  <BreadcrumbPage className="text-neutral-white/70">
-                    {name}
-                  </BreadcrumbPage>
-                </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
-            <div className="w-1/2 flex flex-col gap-3">
-              {isLoading ? (
-                <>
-                  <Skeleton className="h-12 w-3/4 bg-white/20" />
-                  <Skeleton className="h-10 w-full bg-white/20" />
-                </>
-              ) : (
-                <>
-                  <h1 className="text-4xl font-bold text-neutral-white">
-                    {name}
-                  </h1>
-                  {/* Search Bar */}
-                  <div className="relative">
-                    <SearchInput
-                      placeholder={t('searchPlaceholder')}
-                      showIcon={true}
-                      showButton={true}
-                      ButtonText={t('search')}
-                    />
-                  </div>
-                </>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
+
+      <HeaderComponent
+        title={name || ''}
+        pageslist={pageslist}
+        currentPage={name || ''}
+      />
 
       <div className="p-6 mx-6 py-8">
         <div className="flex flex-col  gap-2 py-10 ">
@@ -243,24 +229,7 @@ export default function SectionPage() {
               </p>
             )}
           </div>
-          {/* <div className="flex flex-col gap-8 w-full p-10">
-            <div className="flex items-center gap-2 h-6">
-              <div className="p-[0.20em] bg-gradient-to-b from-brand-blue to-neutral-aqua  rounded-2xl h-full" />
-              <span className="text-3xl  font-bold text-brand-steel-blue">
-                {t('popularWords')}
-              </span>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {passedItem?.popularWords?.map((word) => (
-                <p
-                  key={word.namear}
-                  className="text-brand-steel-blue/80 p-2 border-2 border-neutral-aqua20 rounded-md bg-neutral-aqua20/10"
-                >
-                  {word.namear}
-                </p>
-              ))}
-            </div>
-          </div> */}
+
           <div className="flex flex-col gap-8 w-full p-10">
             <div className="flex items-center gap-2 h-6">
               <div className="p-[0.20em] bg-gradient-to-b from-brand-blue to-neutral-aqua  rounded-2xl h-full" />
@@ -319,127 +288,200 @@ export default function SectionPage() {
                         </div>
                       </AccordionTrigger>
                       <AccordionContent className="flex flex-col gap-4 text-balance">
-                        <Table className="rounded-t-4xl">
-                          <TableHeader className="h-[55px]">
-                            <TableRow className="bg-brand-steel-blue p-4 divide-x divide-gray-200">
-                              {tableHeader.map((header) => (
-                                <TableHead
-                                  key={header}
-                                  className="text-center w-[20%] text-neutral-white font-medium"
-                                >
-                                  {header}
-                                </TableHead>
-                              ))}
-                            </TableRow>
-                          </TableHeader>
-                          <TableBody>
-                            {!product?.datasets ||
-                            product.datasets.length === 0 ? (
-                              <TableRow>
-                                <TableCell
-                                  colSpan={tableHeader.length}
-                                  className="text-center py-8 text-gray-500 dark:text-neutral-white"
-                                >
-                                  {i18n.language === 'ar'
-                                    ? 'لا توجد بيانات متاحة'
-                                    : 'No data available'}
-                                </TableCell>
-                              </TableRow>
-                            ) : (
-                              product?.datasets?.map((dataset) => (
-                                <TableRow
-                                  key={dataset.id}
-                                  className="bg-neutral-white dark:bg-background hover:bg-neutral-aqua20 dark:hover:bg-border-primary30 divide-x divide-gray-200 dark:divide-border-primary30"
-                                >
-                                  <TableCell className="text-center break-words w-[20%] text-brand-steel-blue/80 dark:text-neutral-white">
-                                    <p key={dataset.id}>
-                                      {i18n.language === 'ar'
-                                        ? dataset.name_ar
-                                        : dataset.name_en}
-                                    </p>
-                                  </TableCell>
-                                  <TableCell className="text-center w-[20%]">
-                                    <MetadataDialog
-                                      datasetName={dataset.name_en}
-                                      datasetNameAr={dataset.name_ar}
-                                      language={language}
-                                      trigger={
-                                        <button
-                                          type="button"
-                                          className="text-brand-steel-blue/80 dark:text-neutral-white hover:text-brand-blue underline cursor-pointer bg-transparent border-none p-0"
-                                        >
-                                          {t('view')}
-                                        </button>
-                                      }
-                                    />
-                                  </TableCell>
-                                  <TableCell className="text-center w-[20%]">
-                                    <a
-                                      href={`/topics/${topicId}/${sectionId}/${dataset.id}`}
-                                      className="text-brand-steel-blue/80 dark:text-neutral-white hover:text-brand-blue  underline cursor-pointer"
+                        <Tabs
+                          dir={language === 'ar' ? 'rtl' : 'ltr'}
+                          defaultValue="datasets"
+                        >
+                          <TabsList>
+                            <TabsTrigger value="datasets">
+                              {t('datasets')}
+                            </TabsTrigger>
+                            <TabsTrigger value="dashboards">
+                              {t('dashboards')}
+                            </TabsTrigger>
+                          </TabsList>
+                          <TabsContent value="datasets">
+                            <Table className="rounded-t-4xl">
+                              <TableHeader className="h-[55px]">
+                                <TableRow className="bg-brand-steel-blue p-4 divide-x divide-gray-200">
+                                  {datasetsTableHeader.map((header) => (
+                                    <TableHead
+                                      key={header}
+                                      className="text-center w-[20%] text-neutral-white font-medium"
                                     >
-                                      {t('viewDetails')}
-                                    </a>
-                                  </TableCell>
-                                  <TableCell className="text-center w-[20%]">
-                                    <button
-                                      onClick={() =>
-                                        setOpenDatasetDialog(dataset.id)
-                                      }
-                                      className="mx-auto flex items-center justify-center hover:opacity-70 transition-opacity"
-                                      aria-label={t('viewData', {
-                                        defaultValue: 'View Data',
-                                      })}
-                                    >
-                                      <Eye className="w-5 h-5 text-brand-steel-blue/80 dark:text-neutral-white" />
-                                    </button>
-                                    {openDatasetDialog === dataset.id && (
-                                      <DatasetDataDialog
-                                        datasetId={dataset.id}
-                                        datasetName={
-                                          language === 'ar'
-                                            ? dataset.name_ar
-                                            : dataset.name_en
-                                        }
-                                        viewDetailsPath={`/${params.locale}/topics/${topicId}/${sectionId}/${dataset.id}`}
-                                        language={language}
-                                        open={openDatasetDialog === dataset.id}
-                                        onOpenChange={(open) => {
-                                          if (!open) {
-                                            setOpenDatasetDialog(null);
-                                          }
-                                        }}
-                                      />
-                                    )}
-                                  </TableCell>
-                                  <TableCell className="text-center w-[20%]">
-                                    <ApiDialog
-                                      datasetId={dataset.id}
-                                      datasetName={dataset.name_en}
-                                      datasetNameAr={dataset.name_ar}
-                                      selectedColumns={
-                                        (
-                                          dataset as {
-                                            selected_columns?: string[];
-                                          }
-                                        ).selected_columns
-                                      }
-                                      language={language}
-                                      trigger={
-                                        <button
-                                          type="button"
-                                          className=" hover:text-brand-blue underline cursor-pointer dark:text-neutral-white bg-transparent border-none p-0"
-                                        >
-                                          {t('newAPI')}
-                                        </button>
-                                      }
-                                    />
-                                  </TableCell>
+                                      {header}
+                                    </TableHead>
+                                  ))}
                                 </TableRow>
-                              ))
-                            )}
-                          </TableBody>
-                        </Table>
+                              </TableHeader>
+                              <TableBody>
+                                {!product?.datasets ||
+                                product.datasets.length === 0 ? (
+                                  <TableRow>
+                                    <TableCell
+                                      colSpan={datasetsTableHeader.length}
+                                      className="text-center py-8 text-gray-500 dark:text-neutral-white"
+                                    >
+                                      {i18n.language === 'ar'
+                                        ? 'لا توجد جداول متاحة'
+                                        : 'No datasets available'}
+                                    </TableCell>
+                                  </TableRow>
+                                ) : (
+                                  product?.datasets?.map((dataset) => (
+                                    <TableRow
+                                      key={dataset.id}
+                                      className="bg-neutral-white dark:bg-background hover:bg-neutral-aqua20 dark:hover:bg-border-primary30 divide-x divide-gray-200 dark:divide-border-primary30"
+                                    >
+                                      <TableCell className="text-center break-words w-[20%] text-brand-steel-blue/80 dark:text-neutral-white">
+                                        <p key={dataset.id}>
+                                          {i18n.language === 'ar'
+                                            ? dataset.name_ar
+                                            : dataset.name_en}
+                                        </p>
+                                      </TableCell>
+                                      <TableCell className="text-center w-[20%]">
+                                        <MetadataDialog
+                                          datasetName={dataset.name_en}
+                                          datasetNameAr={dataset.name_ar}
+                                          language={language}
+                                          trigger={
+                                            <button
+                                              type="button"
+                                              className="text-brand-steel-blue/80 dark:text-neutral-white hover:text-brand-blue underline cursor-pointer bg-transparent border-none p-0"
+                                            >
+                                              {t('view')}
+                                            </button>
+                                          }
+                                        />
+                                      </TableCell>
+                                      <TableCell className="text-center w-[20%]">
+                                        <a
+                                          href={`/topics/${topicId}/${sectionId}/${dataset.id}`}
+                                          className="text-brand-steel-blue/80 dark:text-neutral-white hover:text-brand-blue  underline cursor-pointer"
+                                        >
+                                          {t('viewDetails')}
+                                        </a>
+                                      </TableCell>
+                                      <TableCell className="text-center w-[20%]">
+                                        <button
+                                          onClick={() =>
+                                            setOpenDatasetDialog(dataset.id)
+                                          }
+                                          className="mx-auto flex items-center justify-center hover:opacity-70 transition-opacity"
+                                          aria-label={t('viewData', {
+                                            defaultValue: 'View Data',
+                                          })}
+                                        >
+                                          <Eye className="w-5 h-5 text-brand-steel-blue/80 dark:text-neutral-white" />
+                                        </button>
+                                        {openDatasetDialog === dataset.id && (
+                                          <DatasetDataDialog
+                                            datasetId={dataset.id}
+                                            datasetName={
+                                              language === 'ar'
+                                                ? dataset.name_ar
+                                                : dataset.name_en
+                                            }
+                                            viewDetailsPath={`/${params.locale}/topics/${topicId}/${sectionId}/${dataset.id}`}
+                                            language={language}
+                                            open={
+                                              openDatasetDialog === dataset.id
+                                            }
+                                            onOpenChange={(open) => {
+                                              if (!open) {
+                                                setOpenDatasetDialog(null);
+                                              }
+                                            }}
+                                          />
+                                        )}
+                                      </TableCell>
+                                      <TableCell className="text-center w-[20%]">
+                                        <ApiDialog
+                                          datasetId={dataset.id}
+                                          datasetName={dataset.name_en}
+                                          datasetNameAr={dataset.name_ar}
+                                          selectedColumns={
+                                            (
+                                              dataset as {
+                                                selected_columns?: string[];
+                                              }
+                                            ).selected_columns
+                                          }
+                                          language={language}
+                                          trigger={
+                                            <button
+                                              type="button"
+                                              className=" hover:text-brand-blue underline cursor-pointer dark:text-neutral-white bg-transparent border-none p-0"
+                                            >
+                                              {t('newAPI')}
+                                            </button>
+                                          }
+                                        />
+                                      </TableCell>
+                                    </TableRow>
+                                  ))
+                                )}
+                              </TableBody>
+                            </Table>
+                          </TabsContent>
+                          <TabsContent value="dashboards">
+                            <Table className="rounded-t-4xl">
+                              <TableHeader className="h-[55px]">
+                                <TableRow className="bg-brand-steel-blue p-4 divide-x divide-gray-200">
+                                  {dashboardsTableHeader.map((header) => (
+                                    <TableHead
+                                      key={header}
+                                      className="text-center w-[20%] text-neutral-white font-medium"
+                                    >
+                                      {header}
+                                    </TableHead>
+                                  ))}
+                                </TableRow>
+                              </TableHeader>
+                              <TableBody>
+                                {!product?.dashboards ||
+                                product.dashboards.length === 0 ? (
+                                  <TableRow>
+                                    <TableCell
+                                      colSpan={dashboardsTableHeader.length}
+                                      className="text-center py-8 text-gray-500 dark:text-neutral-white"
+                                    >
+                                      {i18n.language === 'ar'
+                                        ? 'لا توجد لوحات معلومات متاحة'
+                                        : 'No dashboards available'}
+                                    </TableCell>
+                                  </TableRow>
+                                ) : (
+                                  product?.dashboards?.map((dashboard) => (
+                                    <TableRow key={dashboard.id}>
+                                      <TableCell className="text-center">
+                                        {i18n.language === 'ar'
+                                          ? dashboard.name_ar
+                                          : dashboard.name_en}
+                                      </TableCell>
+                                      <TableCell className="text-center">
+                                        <button
+                                          onClick={() =>
+                                            router.push(
+                                              `/topics/${topicId}/${sectionId}/dashboards/${dashboard.id}`
+                                            )
+                                          }
+                                          className="mx-auto flex items-center justify-center hover:opacity-70 transition-opacity"
+                                          aria-label={t('view', {
+                                            defaultValue: 'View',
+                                          })}
+                                        >
+                                          <Eye className="w-5 h-5 text-brand-steel-blue/80 dark:text-neutral-white" />
+                                        </button>
+                                      </TableCell>
+                                    </TableRow>
+                                  ))
+                                )}
+                              </TableBody>
+                            </Table>
+                          </TabsContent>
+                        </Tabs>
                       </AccordionContent>
                     </AccordionItem>
                   ))}

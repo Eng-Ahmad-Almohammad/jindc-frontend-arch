@@ -277,6 +277,9 @@ importers:
       '@jindc/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@radix-ui/react-tabs':
+        specifier: ^1.1.13
+        version: 1.1.13(@types/react-dom@19.2.1(@types/react@19.2.2))(@types/react@19.2.2)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       echarts:
         specifier: 6.0.0
         version: 6.0.0

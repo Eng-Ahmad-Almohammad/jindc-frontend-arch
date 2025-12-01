@@ -10,6 +10,7 @@ import {
   generateGuestToken,
   generateSupersetEmbedToken,
   DashboardApiError,
+  getDashboardById,
 } from '../actions/dashboard-actions';
 
 // Query Keys
@@ -127,6 +128,21 @@ export function useMainPageDashboards() {
   return useQuery({
     queryKey: [...dashboardKeys.all, 'main-page'],
     queryFn: getMainPageDashboards,
+    staleTime: 5 * 60 * 1000, // 5 minutes
+    retry: (failureCount, error) => {
+      if (error instanceof DashboardApiError && error.status === 404) {
+        return false;
+      }
+      return failureCount < 3;
+    },
+  });
+}
+
+export function useDashboardById(dashboardId: string) {
+  return useQuery({
+    queryKey: [...dashboardKeys.all, 'by-id', dashboardId],
+    queryFn: () => getDashboardById(dashboardId),
+    enabled: !!dashboardId,
     staleTime: 5 * 60 * 1000, // 5 minutes
     retry: (failureCount, error) => {
       if (error instanceof DashboardApiError && error.status === 404) {

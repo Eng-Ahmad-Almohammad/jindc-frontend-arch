@@ -16,6 +16,7 @@ export interface Section {
   dataset_count?: number;
   children_hierarchy?: Section[];
   datasets?: Dataset[];
+  dashboards?: Dashboard[];
 }
 export interface Dataset {
   id: string;
@@ -31,6 +32,13 @@ export interface SectionMetadata {
   methodology_en?: string | null;
   methodology_ar?: string | null;
   metadata_file?: string | null;
+  created_at: string;
+  updated_at: string;
+}
+export interface Dashboard {
+  id: string;
+  name_en: string;
+  name_ar: string;
   created_at: string;
   updated_at: string;
 }

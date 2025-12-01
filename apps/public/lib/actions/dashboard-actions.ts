@@ -119,13 +119,14 @@ export async function getPublishedDashboard(
   dashboardId: string
 ): Promise<PublishedDashboard> {
   try {
-    const response = await fetch(`${API_BASE_URL}/published/${dashboardId}/`, {
+    const response = await fetch(`${API_BASE_URL}/${dashboardId}/`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
       },
       cache: 'no-store',
     });
+    console.log('response', response);
 
     return await handleApiResponse<PublishedDashboard>(response);
   } catch (error) {
@@ -174,6 +175,27 @@ export async function generateSupersetEmbedToken(
       `Failed to generate embed token for dashboard ${dashboardId}:`,
       error
     );
+    throw error;
+  }
+}
+export async function getDashboardById(
+  dashboardId: string
+): Promise<SupersetDashboard> {
+  try {
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_BASE_BACKEND_API}/api/v1/dashboards/${dashboardId}/`,
+      {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        cache: 'no-store',
+      }
+    );
+
+    return await handleApiResponse<SupersetDashboard>(response);
+  } catch (error) {
+    console.error(`Failed to get dashboard by id ${dashboardId}:`, error);
     throw error;
   }
 }

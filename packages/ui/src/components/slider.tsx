@@ -52,13 +52,41 @@ export default function EmblaCards({
 
   // Embla Carousel
   const [emblaRef, emblaApi] = useEmblaCarousel({
-    loop: true,
-    align: 'start',
+    loop: false,
+    align: 'center',
     direction: isRTL ? 'rtl' : 'ltr',
     containScroll: 'trimSnaps', // يحمي من الفراغ
     skipSnaps: false,
     slidesToScroll: responsiveCardsPerSlide,
   });
+
+  // Track scroll state for button enable/disable
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(false);
+
+  // Update scroll state
+  const updateScrollState = useCallback(() => {
+    if (!emblaApi) return;
+    setCanScrollPrev(emblaApi.canScrollPrev());
+    setCanScrollNext(emblaApi.canScrollNext());
+  }, [emblaApi]);
+
+  // Initialize scroll state and listen to scroll events
+  useEffect(() => {
+    if (!emblaApi) return;
+
+    // Set initial state
+    updateScrollState();
+
+    // Listen to scroll events
+    emblaApi.on('select', updateScrollState);
+    emblaApi.on('reInit', updateScrollState);
+
+    return () => {
+      emblaApi.off('select', updateScrollState);
+      emblaApi.off('reInit', updateScrollState);
+    };
+  }, [emblaApi, updateScrollState]);
 
   // Reinitialize carousel when cards per slide changes
   useEffect(() => {
@@ -96,7 +124,7 @@ export default function EmblaCards({
     >
       <button
         onClick={() => (isRTL ? scrollNext() : scrollPrev())}
-        disabled={!hasData}
+        disabled={!hasData || (isRTL ? !canScrollPrev : !canScrollNext)}
         className="bg-neutral-aqua hover:shadow-[0_4px_20px_#0B438133] border-2 border-neutral-white text-gray-700 p-2 sm:p-3 rounded-full shadow transition shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
         aria-label="Previous slide"
       >
@@ -105,11 +133,11 @@ export default function EmblaCards({
         />
       </button>
       <div
-        className="overflow-hidden flex-1 py-2 px-2 sm:px-3"
+        className="overflow-hidden flex-1 py-2 px-2 sm:px-2"
         ref={hasData ? emblaRef : undefined}
       >
         {hasData ? (
-          <div className="flex gap-3 sm:gap-5 pr-3 sm:pr-5">
+          <div className="flex gap-3 sm:gap-3 ">
             {slides.map((slide, index) => (
               <div
                 key={index}
@@ -133,7 +161,7 @@ export default function EmblaCards({
 
       <button
         onClick={() => (isRTL ? scrollPrev() : scrollNext())}
-        disabled={!hasData}
+        disabled={!hasData || (isRTL ? !canScrollNext : !canScrollPrev)}
         className="bg-neutral-aqua hover:shadow-[0_4px_20px_rgba(0,0,0,0.12)] border-2 border-neutral-white text-gray-700 p-2 sm:p-3 rounded-full shadow transition shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
         aria-label="Next slide"
       >
