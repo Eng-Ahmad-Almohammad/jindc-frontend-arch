@@ -4,6 +4,8 @@ import { useRouter } from 'next/navigation';
 import { useGovernorateDetails } from '../lib/hooks/useGovernorateDetails';
 import { Skeleton } from '@jindc/ui/components/skeleton';
 import { NumberCounter } from './counter';
+import Decimal from 'decimal.js';
+import { useMemo } from 'react';
 
 interface GovernorateDetailsPanelProps {
   governorateCode: string;
@@ -27,6 +29,32 @@ const GOVERNORATE_DEFAULTS: Record<
   'JO-AT': { population: 111500, density: 50.48 },
   'JO-MN': { population: 183500, density: 5.589 },
   'JO-AQ': { population: 217900, density: 31.56 },
+};
+
+// Governorate population calculation data
+// D6 = growth rate (per governorate)
+// D7 = population at end of 2024 (per governorate)
+// This object can be filled with real data from API
+const GOVERNORATE_POPULATION_DATA: Record<
+  string,
+  {
+    growthRate: number; // D6: معدل النمو (e.g., 0.019)
+    populationEndOf2024: number; // D7: عدد السكان نهاية 2024 (e.g., 4,920,081)
+  }
+> = {
+  // Empty structure - to be filled with real data
+  'JO-IR': { growthRate: 0.019, populationEndOf2024: 2173212 },
+  'JO-AJ': { growthRate: 0.019, populationEndOf2024: 216230 },
+  'JO-JA': { growthRate: 0.019, populationEndOf2024: 291035 },
+  'JO-MA': { growthRate: 0.019, populationEndOf2024: 675178 },
+  'JO-BA': { growthRate: 0.019, populationEndOf2024: 603670 },
+  'JO-AM': { growthRate: 0.019, populationEndOf2024: 4920081 },
+  'JO-AZ': { growthRate: 0.019, populationEndOf2024: 1675724 },
+  'JO-MD': { growthRate: 0.019, populationEndOf2024: 232259 },
+  'JO-KA': { growthRate: 0.019, populationEndOf2024: 388691 },
+  'JO-AT': { growthRate: 0.019, populationEndOf2024: 118233 },
+  'JO-MN': { growthRate: 0.019, populationEndOf2024: 194516 },
+  'JO-AQ': { growthRate: 0.023, populationEndOf2024: 245205 },
 };
 
 /**
@@ -197,14 +225,73 @@ export function GovernorateDetailsPanel({
 
   const water = governorateData?.water;
 
-  // Format total population - priority: API > governorate defaults > calculated
-  const totalPopulationValue = governorateDetails?.total_population
-    ? governorateDetails.total_population
-    : govDefaults?.population
-      ? govDefaults.population
-      : governorateDetails?.area && governorateDetails?.density
-        ? Math.round(governorateDetails.area * governorateDetails.density)
-        : (govDefaults?.population ?? 0);
+  // Get governorate population calculation data
+  const governoratePopData =
+    GOVERNORATE_POPULATION_DATA[
+      governorateCode as keyof typeof GOVERNORATE_POPULATION_DATA
+    ];
+
+  // Calculate total population using Excel-like formula
+  // Formula: MROUND(EXP(INT((-C9+NOW())*24)/(C8*24)*D6)*D7, 1)
+  // C9 = 1/1/2025 (start of year)
+  // TODAY() = current date
+  // C8 = 365 (days in year)
+  // D6 = growth rate (per governorate)
+  // D7 = population at end of 2024 (per governorate)
+  const totalPopulationValue = useMemo(() => {
+    // If no governorate population data, fall back to existing logic
+    if (!governoratePopData || governoratePopData.populationEndOf2024 === 0) {
+      return governorateDetails?.total_population
+        ? governorateDetails.total_population
+        : govDefaults?.population
+          ? govDefaults.population
+          : governorateDetails?.area && governorateDetails?.density
+            ? Math.round(governorateDetails.area * governorateDetails.density)
+            : (govDefaults?.population ?? 0);
+    }
+
+    // Configure Decimal.js to use 9 digits precision (to match Excel)
+    Decimal.set({ precision: 9, rounding: Decimal.ROUND_HALF_UP });
+
+    const now = new Date();
+    const year = now.getFullYear();
+
+    // C9: start of current year (1/1/{year})
+    const startOfYear = new Date(year, 0, 1);
+
+    const msPerHour = 60 * 60 * 1000; // milliseconds in one hour
+
+    // Excel formula: INT((-C9 + NOW()) * 24)
+    // Calculate hours elapsed from start of year to now
+    const hoursElapsed = Math.floor(
+      (now.getTime() - startOfYear.getTime()) / msPerHour
+    );
+
+    // C8: days in year (handle leap years)
+    const daysInYear =
+      (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0 ? 366 : 365;
+
+    const totalHoursInYear = daysInYear * 24; // C8 * 24
+
+    // Convert to Decimal for precise calculations
+    const hoursElapsedDecimal = new Decimal(hoursElapsed);
+    const totalHoursInYearDecimal = new Decimal(totalHoursInYear);
+
+    // Fraction of year elapsed (up to the current hour)
+    const fractionOfYear = hoursElapsedDecimal.div(totalHoursInYearDecimal);
+
+    // D6: growth rate (per governorate)
+    const growthRate = new Decimal(governoratePopData.growthRate);
+    // D7: population at end of 2024 (per governorate)
+    const basePopulation = new Decimal(governoratePopData.populationEndOf2024);
+
+    // Calculate: EXP(fractionOfYear * growthRate) * basePopulation
+    const exponent = fractionOfYear.mul(growthRate);
+    const expValue = exponent.exp();
+    const population = expValue.mul(basePopulation).round(); // MROUND to nearest integer
+
+    return population.toNumber();
+  }, [governoratePopData, governorateDetails, govDefaults]);
 
   // Prepare data fields with translations (only compute when not loading)
   const dataFields = isLoading
@@ -223,12 +310,12 @@ export function GovernorateDetailsPanel({
         },
         {
           label: t('population'),
-          value: `${population.toLocaleString('en-US')} ${t('perKm2')}`,
+          value: `${population.toLocaleString('en-US')}`,
           delay: '0.15s',
         },
         {
           label: t('density'),
-          value: `${density.toFixed(1)}%`,
+          value: `${density.toFixed(1)}`,
           delay: '0.2s',
         },
         {
@@ -238,7 +325,7 @@ export function GovernorateDetailsPanel({
         },
         {
           label: t('water'),
-          value: `${water.toFixed(1)}%`,
+          value: `${water.toFixed(1)}`,
           delay: '0.35s',
         },
       ];
