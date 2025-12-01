@@ -7,19 +7,10 @@ import { ar, enUS } from 'date-fns/locale';
 import { useTheme } from 'next-themes';
 import Decimal from 'decimal.js';
 interface PopulationClockPanelProps {
-  totalPopulation: number;
-  malePopulation: number;
-  femalePopulation: number;
-  malePercentage: number;
-  femalePercentage: number;
   currentYear: number;
   currentMonth: string;
   currentDay: string;
   currentDate: number;
-  totalPopulationJordan: 8151989;
-  totalPopulationJordanPercentage: 0.019;
-  totalPopulationNonJordan: 3582046;
-  totalPopulationNonJordanPercentage: 0.018;
 }
 import { NumberCounter } from './counter';
 

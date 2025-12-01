@@ -3,11 +3,9 @@
 import { useEffect, useState } from 'react';
 import { embedDashboard } from '@superset-ui/embedded-sdk';
 import { useSupersetEmbedToken } from '../lib/hooks/use-dashboards';
-import { SupersetDashboard } from '../lib/types/dashboard';
 import { Card, CardContent } from '@jindc/ui/components/card';
 import { Button } from '@jindc/ui/components/button';
 import { ArrowLeft, RefreshCw, AlertCircle } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
 
 interface DashboardViewerProps {
   dashboardId: string;
@@ -19,8 +17,6 @@ export default function DashboardViewer({
   onBack,
 }: DashboardViewerProps) {
   console.log('DashboardViewer dashboardId:', dashboardId);
-  const { i18n } = useTranslation('common');
-  const language = i18n.language as 'en' | 'ar';
   const [isEmbedding, setIsEmbedding] = useState(false);
   const [embedError, setEmbedError] = useState<string | null>(null);
 

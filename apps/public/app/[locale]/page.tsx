@@ -310,11 +310,6 @@ export default function Home() {
           <div className="flex flex-col gap-3 w-full dark:bg-gradient-dark lg:w-auto mx-auto lg:mx-0">
             {!selectedGovernorate ? (
               <PopulationClockPanel
-                totalPopulation={totalPopulation}
-                malePopulation={malePopulation}
-                femalePopulation={femalePopulation}
-                malePercentage={malePercentage}
-                femalePercentage={femalePercentage}
                 currentYear={arabicDate.year}
                 currentMonth={arabicDate.month}
                 currentDay={arabicDate.day}

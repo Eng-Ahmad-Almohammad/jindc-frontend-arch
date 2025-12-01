@@ -8,7 +8,7 @@ import Card from '@/components/Card';
 import { useContentSubtree } from '@/lib/hooks/useContentTree';
 import { Skeleton } from '@jindc/ui/components/skeleton';
 // import { useKPIs } from '@/lib/hooks/useKPIs';
-import { useMemo } from 'react';
+// import { useMemo } from 'react';
 
 import {
   Breadcrumb,

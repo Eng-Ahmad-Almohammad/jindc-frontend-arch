@@ -15,17 +15,15 @@ import MetadataDialog from './MetadataDialog';
 export default function TableComponent({
   tableHeader,
   tableData,
-  tableId,
   topicId,
   sectionId,
-  params,
 }: {
   tableHeader: string[];
-  tableData: any[];
+  tableData: any[]; // eslint-disable-line @typescript-eslint/no-explicit-any
   tableId: string;
   topicId: string;
   sectionId: string;
-  params:  string ;
+  params: string;
 }) {
   const { i18n, t } = useTranslation('sections');
   const locale = i18n.language as 'en' | 'ar';
@@ -105,9 +103,7 @@ export default function TableComponent({
                 {openDatasetDialog === item.id && (
                   <DatasetDataDialog
                     datasetId={item.id}
-                    datasetName={
-                      locale === 'ar' ? item.name_ar : item.name_en
-                    }
+                    datasetName={locale === 'ar' ? item.name_ar : item.name_en}
                     viewDetailsPath={`/topics/${topicId}/${sectionId}/${item.id}`}
                     language={locale}
                     open={openDatasetDialog === item.id}

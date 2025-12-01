@@ -1,6 +1,5 @@
 'use client';
 import DashboardEmbed from '@/components/DashboardEmbed';
-import { useRouter } from 'next/navigation';
 
 export default function DashboardPage({
   params,
@@ -14,7 +13,7 @@ export default function DashboardPage({
     topicName: string;
   };
 }) {
-  const { dashboardsId, sectionId, topicName } = params;
+  const { dashboardsId, sectionId } = params;
   console.log('sectionName', sectionId);
   console.log('dashboardsId', dashboardsId);
   return (

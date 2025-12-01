@@ -30,7 +30,6 @@ import KpiCard from '@/components/KpiCard';
 import EmblaCards from '@jindc/ui/components/slider';
 
 import { useSection } from '@/lib/hooks/useSections';
-import { useTopic } from '@/lib/hooks/useTopics';
 import { Skeleton } from '@jindc/ui/components/skeleton';
 import DatasetDataDialog from '@/components/DatasetDataDialog';
 import MetadataDialog from '@/components/MetadataDialog';

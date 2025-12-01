@@ -3,7 +3,6 @@
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { embedDashboard } from '@superset-ui/embedded-sdk';
 import { useSupersetEmbedToken } from '../lib/hooks/use-dashboards';
-import { SupersetDashboard } from '../lib/types/dashboard';
 import { Skeleton } from '@jindc/ui/components/skeleton';
 import { AlertCircle } from 'lucide-react';
 import { iframeResize } from 'iframe-resizer';
