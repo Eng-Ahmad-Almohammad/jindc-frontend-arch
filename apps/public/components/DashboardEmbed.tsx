@@ -6,6 +6,7 @@ import { useSupersetEmbedToken } from '../lib/hooks/use-dashboards';
 import { SupersetDashboard } from '../lib/types/dashboard';
 import { Skeleton } from '@jindc/ui/components/skeleton';
 import { AlertCircle } from 'lucide-react';
+import { iframeResize } from 'iframe-resizer';
 
 interface DashboardEmbedProps {
   dashboard: SupersetDashboard;
@@ -121,6 +122,8 @@ export default function DashboardEmbed({
         iframeSandboxExtras: [
           'allow-top-navigation',
           'allow-popups-to-escape-sandbox',
+          'allow-same-origin',
+          'allow-scripts',
         ],
         referrerPolicy: 'same-origin',
       });
@@ -221,32 +224,42 @@ export default function DashboardEmbed({
     };
   }, [tokenData, refetchToken, dashboard.id]);
 
-  // Additional useEffect to ensure iframe sizing after dashboard is embedded
+  // Initialize iframe-resizer after dashboard is embedded
   useEffect(() => {
-    const handleResize = () => {
+    if (!isEmbeddedRef.current || isEmbedding) return;
+
+    // Wait for iframe to be created by Superset SDK
+    const timer = setTimeout(() => {
       const container = document.getElementById(finalContainerId);
-      if (container) {
-        const iframe = container.querySelector('iframe');
-        if (iframe) {
-          iframe.style.width = '100%';
-          iframe.style.height = height;
-          iframe.style.minHeight = height;
-        }
+      if (!container) return;
+
+      const iframe = container.querySelector('iframe');
+      if (!iframe) return;
+      iframe.style.width = '100%';
+      try {
+        console.log('Trying to initialize iframeResize for', iframe);
+
+        iframeResize(
+          {
+            log: true, // set true to debug
+            checkOrigin: false, // allow dev; set domain in prod
+            heightCalculationMethod: 'max', // best for dashboards
+          },
+          iframe
+        );
+        console.log(`iframe-resizer initialized for dashboard ${dashboard.id}`);
+      } catch (error) {
+        console.warn(
+          `Failed to initialize iframe-resizer for dashboard ${dashboard.id}:`,
+          error
+        );
       }
-    };
-
-    // Set initial size after a short delay to ensure iframe is created
-    const timer = setTimeout(handleResize, 1000);
-
-    // Listen for resize events
-    window.addEventListener('resize', handleResize);
+    }, 1500); // Wait for iframe to be fully created
 
     return () => {
       clearTimeout(timer);
-      window.removeEventListener('resize', handleResize);
     };
-  }, [tokenData, isEmbedding, finalContainerId, height]);
-
+  }, [isEmbedding, finalContainerId, dashboard.id]);
   if (tokenLoading) {
     return (
       <div className="w-full bg-neutral-white/50 rounded-2xl p-6">
@@ -285,8 +298,6 @@ export default function DashboardEmbed({
           className="w-full"
           style={{
             width: '100%',
-            height,
-            minHeight: height,
           }}
         />
 
