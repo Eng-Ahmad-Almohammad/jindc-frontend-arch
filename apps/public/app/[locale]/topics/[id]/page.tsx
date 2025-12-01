@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import Card from '@/components/Card';
 import { useContentSubtree } from '@/lib/hooks/useContentTree';
 import { Skeleton } from '@jindc/ui/components/skeleton';
-import { useKPIs } from '@/lib/hooks/useKPIs';
+// import { useKPIs } from '@/lib/hooks/useKPIs';
 import { useMemo } from 'react';
 
 import {
@@ -25,10 +25,10 @@ export default function ViewTopicPage() {
   const { t, i18n } = useTranslation('mainTopics');
   const language = i18n.language as 'en' | 'ar';
 
-  const { data: topicKpis, isLoading: isLoadingTopicKPIs } = useKPIs(
-    'topic',
-    id
-  );
+  // const { data: topicKpis, isLoading: isLoadingTopicKPIs } = useKPIs(
+  //   'topic',
+  //   id
+  // );
 
   const apiURL = process.env.NEXT_PUBLIC_BASE_BACKEND_API;
   const { data: topic, isLoading } = useContentSubtree(id);
@@ -37,73 +37,114 @@ export default function ViewTopicPage() {
     language === 'ar' ? topic?.description_ar : topic?.description_en;
   const background = `${apiURL}${topic?.metadata?.banner}`;
   const sections = topic?.sections;
-  const getKpiIcon = (kpiId: string): string => {
-    // Use the KPI ID to deterministically select an icon
-    const DEFAULT_KPI_ICONS = [
-      'chart-line',
-      'trending-up',
-      'bar-chart',
-      'pie-chart',
-      'activity',
-      'target',
-      'gauge',
-      'arrow-up-right',
-      'arrow-down-right',
-      'dollar-sign',
-      'users',
-      'building',
-    ];
-    const hash = kpiId
-      .split('')
-      .reduce((acc, char) => acc + char.charCodeAt(0), 0);
-    const iconIndex = hash % DEFAULT_KPI_ICONS.length;
-    return DEFAULT_KPI_ICONS[iconIndex] || 'chart-line'; // Fallback to first icon
-  };
-  const parseNumericValue = (
-    value: string | null | undefined
-  ): number | null => {
-    if (!value) return null;
-    // Remove all non-numeric characters except decimal point and minus sign
-    const cleaned = value.toString().replace(/[^\d.-]/g, '');
-    const parsed = parseFloat(cleaned);
-    return isNaN(parsed) ? null : parsed;
-  };
-  const kpiCards = useMemo(() => {
-    if (!topicKpis || topicKpis.length === 0) return [];
+  // const getKpiIcon = (kpiId: string): string => {
+  //   // Use the KPI ID to deterministically select an icon
+  //   const DEFAULT_KPI_ICONS = [
+  //     'chart-line',
+  //     'trending-up',
+  //     'bar-chart',
+  //     'pie-chart',
+  //     'activity',
+  //     'target',
+  //     'gauge',
+  //     'arrow-up-right',
+  //     'arrow-down-right',
+  //     'dollar-sign',
+  //     'users',
+  //     'building',
+  //   ];
+  //   const hash = kpiId
+  //     .split('')
+  //     .reduce((acc, char) => acc + char.charCodeAt(0), 0);
+  //   const iconIndex = hash % DEFAULT_KPI_ICONS.length;
+  //   return DEFAULT_KPI_ICONS[iconIndex] || 'chart-line'; // Fallback to first icon
+  // };
+  // const parseNumericValue = (
+  //   value: string | null | undefined
+  // ): number | null => {
+  //   if (!value) return null;
+  //   // Remove all non-numeric characters except decimal point and minus sign
+  //   const cleaned = value.toString().replace(/[^\d.-]/g, '');
+  //   const parsed = parseFloat(cleaned);
+  //   return isNaN(parsed) ? null : parsed;
+  // };
+  // const kpiCards = useMemo(() => {
+  //   if (!topicKpis || topicKpis.length === 0) return [];
 
-    return topicKpis.map((kpi) => {
-      const label = language === 'ar' ? kpi.name_ar : kpi.name_en;
-      const value = (kpi.value || kpi.last_value || 'N/A') as string;
-      // const description =
-      //   language === 'ar' ? kpi.description_ar || '' : kpi.description_en || '';
-      // Use icon from API, fallback to deterministic icon if not provided
-      const icon = kpi.icon || getKpiIcon(kpi.id);
+  //   return topicKpis.map((kpi) => {
+  //     const label = language === 'ar' ? kpi.name_ar : kpi.name_en;
+  //     const value = (kpi.value || kpi.last_value || 'N/A') as string;
+  //     // const description =
+  //     //   language === 'ar' ? kpi.description_ar || '' : kpi.description_en || '';
+  //     // Use icon from API, fallback to deterministic icon if not provided
+  //     const icon = kpi.icon || getKpiIcon(kpi.id);
 
-      // Determine trend based on has_arrow and value comparison
-      let trend: 'up' | 'down' | null = null;
-      if (kpi.has_arrow && kpi.value && kpi.last_value) {
-        const currentValue = parseNumericValue(kpi.value);
-        const lastValue = parseNumericValue(kpi.last_value);
+  //     // Determine trend based on has_arrow and value comparison
+  //     let trend: 'up' | 'down' | null = null;
+  //     if (kpi.has_arrow && kpi.value && kpi.last_value) {
+  //       const currentValue = parseNumericValue(kpi.value);
+  //       const lastValue = parseNumericValue(kpi.last_value);
 
-        if (currentValue !== null && lastValue !== null) {
-          const difference = currentValue - lastValue;
-          trend = difference > 0 ? 'up' : difference < 0 ? 'down' : null;
-        }
+  //       if (currentValue !== null && lastValue !== null) {
+  //         const difference = currentValue - lastValue;
+  //         trend = difference > 0 ? 'up' : difference < 0 ? 'down' : null;
+  //       }
+  //     }
+
+  //     return (
+  //       <KpiCard
+  //         key={kpi.id}
+  //         selectedIcon={icon}
+  //         label={label}
+  //         value={value}
+  //         // description={description}
+  //         trend={trend}
+  //       />
+  //     );
+  //   });
+  // }, [topicKpis, language]);
+  const kpiCards = [
+    <KpiCard
+      key={1}
+      selectedIcon="chart-no-axes-combined"
+      label={language === 'ar' ? 'معدل البطالة' : 'Unemployment rate'}
+      value={21.3 + '%'}
+      description={'%' + 21.4}
+      trend="down"
+    />,
+    <KpiCard
+      key={2}
+      selectedIcon="hand-coins"
+      label={
+        language === 'ar'
+          ? 'نمو الناتج المحلي الاجمالي بالأسعار الثابتة'
+          : 'GDP growth at constant prices'
       }
-
-      return (
-        <KpiCard
-          key={kpi.id}
-          selectedIcon={icon}
-          label={label}
-          value={value}
-          // description={description}
-          trend={trend}
-        />
-      );
-    });
-  }, [topicKpis, language]);
-
+      value={2.8 + '%'}
+      description={'%' + 2.7}
+      trend="up"
+    />,
+    <KpiCard
+      key={3}
+      selectedIcon="scale"
+      label={
+        language === 'ar'
+          ? 'الميزان التجاري- تراكمي'
+          : 'Trade balance- cumulative'
+      }
+      value={language === 'ar' ? '7.2' + ' م.د' : '7.2' + ' BD'}
+      description={language === 'ar' ? '7.0' + ' م.د' : '7.0' + ' BD'}
+      trend="up"
+    />,
+    <KpiCard
+      key={3}
+      selectedIcon="shopping-cart"
+      label={language === 'ar' ? 'معدل التضخم' : 'Inflation rate'}
+      value={1.87 + '%'}
+      description={'%' + 1.86}
+      trend="down"
+    />,
+  ];
   return (
     <div className="min-h-screen w-[90%] py-15 mx-auto">
       <Breadcrumb className="relative top-[-20px]">
@@ -165,7 +206,8 @@ export default function ViewTopicPage() {
             </span>
           </div>
           <div className="flex flex-wrap gap-4 w-full">
-            {isLoadingTopicKPIs ? (
+            <EmblaCards data={kpiCards} />
+            {/* {isLoadingTopicKPIs ? (
               <div className="flex gap-4 w-full overflow-x-auto">
                 {Array.from({ length: 6 }).map((_, index) => (
                   <Skeleton key={index} className="h-32 w-48 flex-shrink-0" />
@@ -173,7 +215,7 @@ export default function ViewTopicPage() {
               </div>
             ) : (
               <EmblaCards data={kpiCards} />
-            )}
+            )} */}
           </div>
         </div>
         <div className="flex flex-col gap-8 w-full p-10">
