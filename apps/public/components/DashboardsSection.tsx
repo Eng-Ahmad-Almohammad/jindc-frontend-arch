@@ -67,7 +67,7 @@ export default function DashboardsSection({
       {dashboards.map((dashboard: SupersetDashboard) => (
         <DashboardEmbed
           key={dashboard.id}
-          dashboard={dashboard}
+          dashboardId={dashboard.id}
           height={height}
         />
       ))}

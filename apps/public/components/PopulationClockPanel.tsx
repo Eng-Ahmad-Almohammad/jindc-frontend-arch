@@ -15,6 +15,10 @@ interface PopulationClockPanelProps {
   currentMonth: string;
   currentDay: string;
   currentDate: number;
+  totalPopulationJordan: 8151989;
+  totalPopulationJordanPercentage: 0.019;
+  totalPopulationNonJordan: 3582046;
+  totalPopulationNonJordanPercentage: 0.018;
 }
 import { NumberCounter } from './counter';
 
@@ -170,27 +174,93 @@ export function PopulationClockPanel({
     setSelectedDate(subDays(selectedDate, 1));
   };
 
-  // Calculate total population numeric value based on selected date
+  // Calculate total population numeric value based on current date & hour (Excel-like formula)
   const totalPopulationValue = useMemo(() => {
-    if (!isValidDate) {
-      return 11911620;
-    }
+    // Excel analogue:
+    // = MROUND(
+    //     EXP(INT((-C9+NOW())*24)/(C8*24)*D6)*D7, 1
+    //   ) +
+    //   MROUND(
+    //     EXP(INT((-C9+NOW())*24)/(C8*24)*C6)*C7, 1
+    //   )
+    //
+    // C6 = 0.019 (Jordan growth rate)
+    // D6 = 0.018 (Non‑Jordan growth rate)
+    // C7 = 8,151,989 (Jordan population end of 2024)
+    // D7 = 3,582,046 (Non‑Jordan population end of 2024)
+    // C8 = 365 (days in year)
+    // C9 = start of year (1/1/{year})
 
-    const dayValue = getDate(selectedDate);
-    const monthValue = getMonth(selectedDate) + 1;
-    const yearValue = getYear(selectedDate);
+    const now = new Date();
+    const year = now.getFullYear();
 
-    // Base population
-    const basePopulation = 11911620;
+    // C9: start of current year
+    const startOfYear = new Date(year, 0, 1);
 
-    // Calculate variation based on date
-    // Use day * month * (year % 100) for noticeable differences
-    const dateMultiplier = dayValue * monthValue * ((yearValue % 100) + 1);
-    const variation = dateMultiplier * 100; // Multiply by 100 for more noticeable changes
+    const msPerHour = 60 * 60 * 1000; // milliseconds in one hour
 
-    // Calculate new population
-    return basePopulation + variation;
-  }, [selectedDate, isValidDate]);
+    // Excel formula: INT((-C9 + NOW()) * 24)
+    // Step-by-step explanation:
+    // 1. (-C9 + NOW()) = NOW() - C9 = time difference in DAYS (decimal)
+    //    Example: If today is Jan 15, 2025 at 3:30 PM, and C9 is Jan 1, 2025 at 00:00,
+    //    then (-C9 + NOW()) = 14.6458 days (14 days + 15.5 hours = 14.6458 days)
+    //
+    // 2. (-C9 + NOW()) * 24 = converts days to HOURS (still decimal)
+    //    Example: 14.6458 days * 24 = 351.5 hours (351 hours + 30 minutes)
+    //
+    // 3. INT(...) = rounds DOWN to nearest integer (removes minutes/seconds)
+    //    Example: INT(351.5) = 351 (only full hours count)
+    //
+    // JavaScript equivalent:
+    // - now.getTime() - startOfYear.getTime() = difference in MILLISECONDS
+    // - Dividing by msPerHour converts to hours (decimal)
+    // - Math.floor() = JavaScript equivalent of Excel's INT() function
+    const hoursElapsed = Math.floor(
+      (now.getTime() - startOfYear.getTime()) / msPerHour
+    );
+
+    // C8: days in year (handle leap years)
+    const daysInYear =
+      (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0 ? 366 : 365;
+
+    const totalHoursInYear = daysInYear * 24; // C8 * 24
+
+    // Fraction of year elapsed (up to the current hour)
+    const fractionOfYear = hoursElapsed / totalHoursInYear;
+
+    // Constants from your Excel mapping
+    const jordanGrowthRate = 0.019; // C6
+    const nonJordanGrowthRate = 0.018; // D6
+    const jordanBasePopulation = 8151989; // C7
+    const nonJordanBasePopulation = 3582046; // D7
+    // First term: non‑Jordan population
+
+    const nonJordanPopulation = Math.round(
+      Math.exp(fractionOfYear * nonJordanGrowthRate) * nonJordanBasePopulation
+    );
+    console.log(
+      Math.round(
+        Math.exp(fractionOfYear * nonJordanGrowthRate) * nonJordanBasePopulation
+      )
+    );
+    console.log(fractionOfYear);
+    console.log((fractionOfYear * nonJordanGrowthRate).toFixed(9));
+    console.log(Math.exp(fractionOfYear * nonJordanGrowthRate));
+    console.log(nonJordanPopulation);
+    // Second term: Jordan population
+    const jordanPopulation = Math.round(
+      Math.exp(fractionOfYear * jordanGrowthRate) * jordanBasePopulation
+    );
+    console.log(
+      Math.round(
+        Math.exp(fractionOfYear * jordanGrowthRate) * jordanBasePopulation
+      )
+    );
+    console.log(Math.exp(fractionOfYear * jordanGrowthRate));
+    console.log(jordanPopulation);
+
+    return jordanPopulation + nonJordanPopulation;
+  }, []);
 
   // Calculate chart data based on selected date
   const chartData = useMemo(() => {

@@ -519,7 +519,10 @@ export default function SidebarMenu({
                                                               );
                                                             }}
                                                           >
-                                                            : عرض المزيد
+                                                            {currentLocale ===
+                                                            'en'
+                                                              ? 'View More :'
+                                                              : 'عرض المزيد :'}
                                                           </MenuItem>
                                                         )}
                                                     </>
@@ -545,7 +548,9 @@ export default function SidebarMenu({
                                           item.onClick?.();
                                         }}
                                       >
-                                        : عرض المزيد
+                                        {currentLocale === 'en'
+                                          ? 'View More :'
+                                          : 'عرض المزيد :'}
                                       </MenuItem>
                                     )}
                                 </>

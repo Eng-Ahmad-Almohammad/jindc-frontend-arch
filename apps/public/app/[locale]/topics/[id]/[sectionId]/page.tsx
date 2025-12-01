@@ -37,7 +37,6 @@ import { Skeleton } from '@jindc/ui/components/skeleton';
 import DatasetDataDialog from '@/components/DatasetDataDialog';
 import MetadataDialog from '@/components/MetadataDialog';
 import ApiDialog from '@/components/ApiDialog';
-import { usePublishedDashboard } from '@/lib/hooks/use-dashboards';
 import DashboardViewer from '@/components/DashboardViewer';
 
 // KPI Icons

@@ -1,5 +1,5 @@
 'use client';
-import DashboardViewer from '@/components/DashboardViewer';
+import DashboardEmbed from '@/components/DashboardEmbed';
 import { useRouter } from 'next/navigation';
 
 export default function DashboardPage({
@@ -10,17 +10,16 @@ export default function DashboardPage({
     id: string;
     sectionId: string;
     dashboardsId: string;
+    sectionName: string;
+    topicName: string;
   };
 }) {
-  const { dashboardsId } = params;
+  const { dashboardsId, sectionId, topicName } = params;
+  console.log('sectionName', sectionId);
   console.log('dashboardsId', dashboardsId);
-  const router = useRouter();
   return (
-    <div className="max-w-[90%]">
-      <DashboardViewer
-        dashboardId={dashboardsId}
-        onBack={() => router.back()}
-      />
+    <div className="min-h-screen">
+      <DashboardEmbed dashboardId={dashboardsId} />
     </div>
   );
 }

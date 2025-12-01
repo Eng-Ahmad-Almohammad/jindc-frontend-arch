@@ -291,7 +291,7 @@ export default function Home() {
       {/* Header Section */}
       <header className="py-4 px-4 sm:py-5 sm:px-6 dark:border-b dark:border-border-primary30">
         <div className="max-w-2xl flex flex-col gap-3 mx-auto">
-          <h1 className="text-2xl sm:text-3xl font-medium mx-auto text-brand-primary-royal-blue dark:text-neutral-white mb-2">
+          <h1 className="text-2xl text-center sm:text-3xl font-medium mx-auto text-brand-primary-royal-blue dark:text-neutral-white mb-2">
             {t('welcome')}
           </h1>
           {/* Search Bar */}
