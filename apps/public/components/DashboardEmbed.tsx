@@ -9,19 +9,19 @@ import { AlertCircle } from 'lucide-react';
 import { iframeResize } from 'iframe-resizer';
 
 interface DashboardEmbedProps {
-  dashboard: SupersetDashboard;
+  dashboardId: string;
   containerId?: string;
   height?: string;
 }
 
 export default function DashboardEmbed({
-  dashboard,
+  dashboardId,
   containerId,
   height = '600px',
 }: DashboardEmbedProps) {
   const [isEmbedding, setIsEmbedding] = useState(false);
   const [embedError, setEmbedError] = useState<string | null>(null);
-  const finalContainerId = containerId || `superset-dashboard-${dashboard.id}`;
+  const finalContainerId = containerId || `superset-dashboard-${dashboardId}`;
   const refreshTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const isEmbeddedRef = useRef(false);
 
@@ -30,7 +30,7 @@ export default function DashboardEmbed({
     isLoading: tokenLoading,
     error: tokenError,
     refetch: refetchToken,
-  } = useSupersetEmbedToken(dashboard.id);
+  } = useSupersetEmbedToken(dashboardId);
 
   // Refs to store latest values without causing re-renders
   const tokenDataRef = useRef(tokenData);
@@ -68,7 +68,7 @@ export default function DashboardEmbed({
         } catch (parseError) {
           // If parsing fails, proceed to fetch fresh token
           console.warn(
-            `Failed to parse token expiration for dashboard ${dashboard.id}:`,
+            `Failed to parse token expiration for dashboard ${dashboardId}:`,
             parseError
           );
         }
@@ -85,19 +85,19 @@ export default function DashboardEmbed({
       return result.data.token;
     } catch (error) {
       console.error(
-        `Failed to fetch fresh token for dashboard ${dashboard.id}:`,
+        `Failed to fetch fresh token for dashboard ${dashboardId}:`,
         error
       );
       // Last resort: fallback to cached token if available (even if expired)
       if (currentTokenData?.token) {
         console.warn(
-          `Using cached token as fallback for dashboard ${dashboard.id}`
+          `Using cached token as fallback for dashboard ${dashboardId}`
         );
         return currentTokenData.token;
       }
       throw error;
     }
-  }, [dashboard.id]);
+  }, [dashboardId]);
 
   const embedSupersetDashboard = useCallback(async () => {
     const currentTokenData = tokenDataRef.current;
@@ -129,13 +129,13 @@ export default function DashboardEmbed({
       });
       isEmbeddedRef.current = true;
     } catch (error) {
-      console.error(`Failed to embed dashboard ${dashboard.id}:`, error);
+      console.error(`Failed to embed dashboard ${dashboardId}:`, error);
       setEmbedError('Failed to load dashboard. Please try again.');
       isEmbeddedRef.current = false; // Reset on error so it can retry
     } finally {
       setIsEmbedding(false);
     }
-  }, [getFreshToken, finalContainerId, dashboard.id]);
+  }, [getFreshToken, finalContainerId, dashboardId]);
 
   useEffect(() => {
     // Only embed once - prevent re-embedding when token refreshes
@@ -181,7 +181,7 @@ export default function DashboardEmbed({
       // If token expires soon or already expired, refresh immediately
       if (timeUntilExpiration <= refreshBuffer) {
         console.log(
-          `Token for dashboard ${dashboard.id} expires soon, refreshing immediately`
+          `Token for dashboard ${dashboardId} expires soon, refreshing immediately`
         );
         refetchToken();
         return;
@@ -190,11 +190,11 @@ export default function DashboardEmbed({
       // Set up automatic refresh before expiration
       if (refreshTime > 0) {
         console.log(
-          `Scheduling token refresh for dashboard ${dashboard.id} in ${Math.round(refreshTime / 1000 / 60)} minutes`
+          `Scheduling token refresh for dashboard ${dashboardId} in ${Math.round(refreshTime / 1000 / 60)} minutes`
         );
         refreshTimeoutRef.current = setTimeout(() => {
           console.log(
-            `Refreshing token for dashboard ${dashboard.id} before expiration`
+            `Refreshing token for dashboard ${dashboardId} before expiration`
           );
           // This will update tokenDataRef.current via the useEffect above
           // The SDK will use the fresh token via getFreshToken when needed
@@ -203,7 +203,7 @@ export default function DashboardEmbed({
       }
     } catch (error) {
       console.error(
-        `Failed to parse token expiration for dashboard ${dashboard.id}:`,
+        `Failed to parse token expiration for dashboard ${dashboardId}:`,
         error
       );
       // If parsing fails, refresh after a conservative time (10 minutes)
@@ -222,7 +222,7 @@ export default function DashboardEmbed({
         refreshTimeoutRef.current = null;
       }
     };
-  }, [tokenData, refetchToken, dashboard.id]);
+  }, [tokenData, refetchToken, dashboardId]);
 
   // Initialize iframe-resizer after dashboard is embedded
   useEffect(() => {
@@ -236,6 +236,8 @@ export default function DashboardEmbed({
       const iframe = container.querySelector('iframe');
       if (!iframe) return;
       iframe.style.width = '100%';
+      iframe.style.height = '100%';
+      
       try {
         console.log('Trying to initialize iframeResize for', iframe);
 
@@ -247,10 +249,10 @@ export default function DashboardEmbed({
           },
           iframe
         );
-        console.log(`iframe-resizer initialized for dashboard ${dashboard.id}`);
+        console.log(`iframe-resizer initialized for dashboard ${dashboardId}`);
       } catch (error) {
         console.warn(
-          `Failed to initialize iframe-resizer for dashboard ${dashboard.id}:`,
+          `Failed to initialize iframe-resizer for dashboard ${dashboardId}:`,
           error
         );
       }
@@ -259,7 +261,7 @@ export default function DashboardEmbed({
     return () => {
       clearTimeout(timer);
     };
-  }, [isEmbedding, finalContainerId, dashboard.id]);
+  }, [isEmbedding, finalContainerId, dashboardId]);
   if (tokenLoading) {
     return (
       <div className="w-full bg-neutral-white/50 rounded-2xl p-6">

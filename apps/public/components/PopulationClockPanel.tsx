@@ -5,6 +5,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { addDays, subDays, format, getYear, getDate, getMonth } from 'date-fns';
 import { ar, enUS } from 'date-fns/locale';
 import { useTheme } from 'next-themes';
+import Decimal from 'decimal.js';
 interface PopulationClockPanelProps {
   totalPopulation: number;
   malePopulation: number;
@@ -15,6 +16,10 @@ interface PopulationClockPanelProps {
   currentMonth: string;
   currentDay: string;
   currentDate: number;
+  totalPopulationJordan: 8151989;
+  totalPopulationJordanPercentage: 0.019;
+  totalPopulationNonJordan: 3582046;
+  totalPopulationNonJordanPercentage: 0.018;
 }
 import { NumberCounter } from './counter';
 
@@ -170,62 +175,124 @@ export function PopulationClockPanel({
     setSelectedDate(subDays(selectedDate, 1));
   };
 
-  // Calculate total population numeric value based on selected date
+  // Calculate total population numeric value based on selected date & current hour (Excel-like formula)
   const totalPopulationValue = useMemo(() => {
-    if (!isValidDate) {
-      return 11911620;
-    }
+    // Excel analogue:
+    // = MROUND(
+    //     EXP(INT((-C9+NOW())*24)/(C8*24)*D6)*D7, 1
+    //   ) +
+    //   MROUND(
+    //     EXP(INT((-C9+NOW())*24)/(C8*24)*C6)*C7, 1
+    //   )
+    //
+    // C6 = 0.019 (Jordan growth rate)
+    // D6 = 0.018 (Non‑Jordan growth rate)
+    // C7 = 8,151,989 (Jordan population end of 2024)
+    // D7 = 3,582,046 (Non‑Jordan population end of 2024)
+    // C8 = 365 (days in year)
+    // C9 = start of year (1/1/{year})
 
-    const dayValue = getDate(selectedDate);
-    const monthValue = getMonth(selectedDate) + 1;
-    const yearValue = getYear(selectedDate);
+    // Configure Decimal.js to use 9 digits precision (to match Excel)
+    Decimal.set({ precision: 9, rounding: Decimal.ROUND_HALF_UP });
 
-    // Base population
-    const basePopulation = 11911620;
+    // Use selected date with current hour of the day
+    const now = new Date();
+    const selectedDateWithTime = new Date(selectedDate);
+    selectedDateWithTime.setHours(
+      now.getHours(),
+      now.getMinutes(),
+      now.getSeconds(),
+      now.getMilliseconds()
+    );
 
-    // Calculate variation based on date
-    // Use day * month * (year % 100) for noticeable differences
-    const dateMultiplier = dayValue * monthValue * ((yearValue % 100) + 1);
-    const variation = dateMultiplier * 100; // Multiply by 100 for more noticeable changes
+    const year = selectedDateWithTime.getFullYear();
 
-    // Calculate new population
-    return basePopulation + variation;
-  }, [selectedDate, isValidDate]);
+    // C9: start of selected year
+    const startOfYear = new Date(year, 0, 1);
+
+    const msPerHour = 60 * 60 * 1000; // milliseconds in one hour
+
+    // Excel formula: INT((-C9 + NOW()) * 24)
+    // Step-by-step explanation:
+    // 1. (-C9 + NOW()) = NOW() - C9 = time difference in DAYS (decimal)
+    //    Example: If selected date is Jan 15, 2025 at 3:30 PM, and C9 is Jan 1, 2025 at 00:00,
+    //    then (-C9 + NOW()) = 14.6458 days (14 days + 15.5 hours = 14.6458 days)
+    //
+    // 2. (-C9 + NOW()) * 24 = converts days to HOURS (still decimal)
+    //    Example: 14.6458 days * 24 = 351.5 hours (351 hours + 30 minutes)
+    //
+    // 3. INT(...) = rounds DOWN to nearest integer (removes minutes/seconds)
+    //    Example: INT(351.5) = 351 (only full hours count)
+    //
+    // JavaScript equivalent:
+    // - selectedDateWithTime.getTime() - startOfYear.getTime() = difference in MILLISECONDS
+    // - Dividing by msPerHour converts to hours (decimal)
+    // - Math.floor() = JavaScript equivalent of Excel's INT() function
+    const hoursElapsed = Math.floor(
+      (selectedDateWithTime.getTime() - startOfYear.getTime()) / msPerHour
+    );
+
+    // C8: days in year (handle leap years)
+    const daysInYear =
+      (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0 ? 366 : 365;
+
+    const totalHoursInYear = daysInYear * 24; // C8 * 24
+
+    // Convert to Decimal for precise calculations
+    const hoursElapsedDecimal = new Decimal(hoursElapsed);
+    const totalHoursInYearDecimal = new Decimal(totalHoursInYear);
+
+    // Fraction of year elapsed (up to the current hour)
+    const fractionOfYear = hoursElapsedDecimal.div(totalHoursInYearDecimal);
+    // Constants from your Excel mapping (using Decimal for precision)
+    const jordanGrowthRate = new Decimal(0.019); // C6
+    const nonJordanGrowthRate = new Decimal(0.018); // D6
+    const jordanBasePopulation = new Decimal(8151989); // C7
+    const nonJordanBasePopulation = new Decimal(3582046); // D7
+
+    // First term: non‑Jordan population
+    // EXP(fractionOfYear * nonJordanGrowthRate) * nonJordanBasePopulation
+    const nonJordanExponent = fractionOfYear.mul(nonJordanGrowthRate);
+    const nonJordanExpValue = nonJordanExponent.exp();
+    const nonJordanPopulation = nonJordanExpValue
+      .mul(nonJordanBasePopulation)
+      .round(); // MROUND to nearest integer
+
+    // Second term: Jordan population
+    // EXP(fractionOfYear * jordanGrowthRate) * jordanBasePopulation
+    const jordanExponent = fractionOfYear.mul(jordanGrowthRate);
+    const jordanExpValue = jordanExponent.exp();
+    const jordanPopulation = jordanExpValue.mul(jordanBasePopulation).round(); // MROUND to nearest integer
+
+    // Return the sum as a number
+    return nonJordanPopulation.plus(jordanPopulation).toNumber();
+  }, [selectedDate]);
 
   // Calculate chart data based on selected date
   const chartData = useMemo(() => {
-    // Calculate dynamic values based on date
-    const dayValue = isValidDate ? getDate(selectedDate) : new Date().getDate();
-    const monthValue = isValidDate
-      ? getMonth(selectedDate) + 1
-      : new Date().getMonth() + 1;
-    const yearValue = isValidDate
-      ? getYear(selectedDate)
-      : new Date().getFullYear();
+    // Configure Decimal.js to use 9 digits precision (to match Excel)
+    Decimal.set({ precision: 9, rounding: Decimal.ROUND_HALF_UP });
 
-    // Calculate male percentage based on date
-    // Base percentage around 51% (typical male/female ratio)
-    // Variation based on date components
-    const dayVariation = ((dayValue % 31) / 31) * 4; // 0-4% variation based on day
-    const monthVariation = ((monthValue - 1) / 12) * 3; // 0-3% variation based on month
-    const yearVariation = ((yearValue % 100) / 100) * 2; // 0-2% variation based on year
+    // Convert total population to Decimal for precise calculations
+    const totalPopulationDecimal = new Decimal(totalPopulationValue);
 
-    // Base male percentage (typically around 51%)
-    const baseMalePercent = 51;
-    // Total variation: -2% to +9% from base
-    const totalVariation = dayVariation + monthVariation + yearVariation - 2;
+    // Male percentage: 0.529 (52.9%)
+    const malePercentage = new Decimal(0.529);
+    // Female percentage: 0.471 (47.1%)
+    const femalePercentage = new Decimal(0.471);
 
-    // Calculate male percentage (between 49% and 60% for realistic variation)
-    const malePercentage = Math.max(
-      49,
-      Math.min(60, baseMalePercent + totalVariation)
-    );
+    // Calculate male and female populations using Decimal.js for precision
+    // Male = total * 0.529, rounded to nearest integer
+    const malePopulation = totalPopulationDecimal
+      .mul(malePercentage)
+      .round()
+      .toNumber();
 
-    // Calculate actual population numbers based on total population
-    const malePopulation = Math.round(
-      (totalPopulationValue * malePercentage) / 100
-    );
-    const femalePopulation = totalPopulationValue - malePopulation;
+    // Female = total * 0.471, rounded to nearest integer
+    const femalePopulation = totalPopulationDecimal
+      .mul(femalePercentage)
+      .round()
+      .toNumber();
 
     // Format values for display (rounded to nearest thousand)
     const maleValue = Math.round(malePopulation / 1000).toString();
@@ -249,7 +316,7 @@ export function PopulationClockPanel({
         thickness: 80,
       },
     ];
-  }, [selectedDate, isValidDate, i18n, totalPopulationValue, theme]);
+  }, [i18n, totalPopulationValue, theme]);
 
   // // Track when chart is ready to show the year (only on initial page render)
   // useEffect(() => {

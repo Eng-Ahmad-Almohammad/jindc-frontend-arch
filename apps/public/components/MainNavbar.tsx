@@ -91,7 +91,7 @@ export default function MainNavbar(): React.ReactElement {
                             <ul className="flex justify-between  gap-2 md:w-[400px] lg:w-[500px] ">
                               {item.children.map((child) => (
                                 <NavigationMenuLink
-                                  className="text-end w-full"
+                                  className="text-end w-full focus:text-neutral-aqua/70"
                                   href={child.path}
                                   onClick={(
                                     e: React.MouseEvent<HTMLAnchorElement>
@@ -129,7 +129,7 @@ export default function MainNavbar(): React.ReactElement {
           </div>
           <div className="flex items-center gap-2 ">
             <div className="flex items-center ">
-              <span className="px-4 py-2 border-2 dark:text-neutral-aqua dark:bg-neutral-icon-bg10 border-neutral-aqua rounded-md text-sm font-normal text-neutral-white hover:text-gray-700 hover:[box-shadow:0_0_25px_0_rgba(0,191,255,0.6)]">
+              <span className="px-4 py-2 border-2 dark:text-neutral-aqua dark:bg-neutral-icon-bg10 border-neutral-aqua rounded-md text-sm font-normal text-neutral-white  hover:[box-shadow:0_0_25px_0_rgba(0,191,255,0.6)]">
                 {' '}
                 {t('login')}
               </span>

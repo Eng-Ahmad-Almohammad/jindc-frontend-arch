@@ -42,5 +42,7 @@
     "noPermissionTitle": "تم رفض الوصول",
     "noPermissionMessage": "ليس لديك صلاحية لتنفيذ هذا الإجراء."
   },
-  "mainKpis": "أهم المؤشرات "
+  "mainKpis": "أهم المؤشرات ",
+  "dashboardName": "اسم لوحة المعلومات",
+  "datasets": "الجداول"
 }
