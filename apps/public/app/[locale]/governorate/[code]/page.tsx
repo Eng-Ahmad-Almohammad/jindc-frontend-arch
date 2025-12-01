@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from 'next-themes';
 import { MapPinned } from 'lucide-react';
-import SearchInput from '@/components/SearchInput';
 import Card from '@/components/Card';
 import KpiCard from '@/components/KpiCard';
 import EmblaCards from '@jindc/ui/components/slider';
@@ -20,14 +19,6 @@ import type {
   NearestGovernorate,
   Region,
 } from '@/lib/types/governorate';
-import {
-  Breadcrumb,
-  BreadcrumbList,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbSeparator,
-  BreadcrumbPage,
-} from '@jindc/ui/components/breadcrumb';
 import HeaderComponent from '@/components/headers';
 
 // // Default icons for KPIs (since API doesn't return icons)
